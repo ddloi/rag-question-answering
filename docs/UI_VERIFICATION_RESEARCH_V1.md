@@ -1,6 +1,6 @@
 # Xác minh giao diện research_v1
 
-Ngày 01/11/2026, self-verification bằng trình duyệt in-app thật và API local. Dùng đúng artifact research_v1; không thay output bằng nhãn chuẩn. Máy chủ chạy nền ẩn; mở http://127.0.0.1:8001/research. Nếu máy chủ đã dừng, chạy python app.py trong thư mục RAG.
+Ngày 01/11/2026, self-verification bằng trình duyệt in-app thật và API local. Dùng đúng artifact research_v1; không thay output bằng nhãn chuẩn. Máy chủ chạy nền ẩn; tại thời điểm audit, giao diện nằm ở `http://127.0.0.1:8001/research` (sau này được gộp về đường dẫn gốc `http://127.0.0.1:8001/`). Nếu máy chủ đã dừng, chạy `python app.py` trong thư mục `RAG`.
 
 | Kiểm tra | Kết quả | Phạm vi |
 | --- | --- | --- |

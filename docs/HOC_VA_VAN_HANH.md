@@ -127,7 +127,7 @@ Web demo:
 python app.py
 ```
 
-Mở `http://127.0.0.1:8001/research`, nạp ba hệ rồi chạy. Trang này dùng đúng artifact và lớp inference của research_v1; các mẫu minh họa lấy từ run dev đầy đủ. Trang gốc chọn research khi đủ hai model; `/legacy` dành cho demo v3 lịch sử. Không nạp model demo trong khi đang train hoặc evaluate trên GPU 6GB. Nếu replay corpus ở thư mục khác, đặt `$env:RAG_RESEARCH_DATA_DIR='data/research_colab_v1'` trước khi chạy app; cặp model phải khớp manifest dữ liệu đó.
+Mở `http://127.0.0.1:8001/`, chờ trạng thái **Sẵn sàng** (trang tự gọi `POST /api/load` để nạp các mô hình) rồi chọn câu hỏi mẫu hoặc tự nhập câu hỏi. Trang này dùng đúng artifact và lớp inference của `research_v1`, so sánh ba hệ chính cạnh nhau và hiển thị thêm phần **RAG cải tiến** ở cuối nếu có checkpoint reranker và `rag_retrieved`. Không nạp model demo trong khi đang train hoặc evaluate trên GPU 6GB. Nếu replay corpus ở thư mục khác, đặt `$env:RAG_RESEARCH_DATA_DIR='data/research_colab_v1'` trước khi chạy app; cặp model phải khớp manifest dữ liệu đó.
 
 ## 7. Đọc kết quả đúng cách
 

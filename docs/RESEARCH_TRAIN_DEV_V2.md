@@ -24,7 +24,7 @@ Corpus chứa văn bản tri thức khác với việc đưa nhãn test vào tra
 
 ## Kết quả đã chạy local
 
-Đã hoàn tất huấn luyện, đánh giá 200 câu dev và đánh giá lại đủ 300 câu test nội bộ trên corpus mới. [Analysis JSON](../results/research_train_dev_v2_analysis.json) có trạng thái `complete`, kiểm tra hash và tính lại EM/F1 từ các dự đoán đã lưu. [Báo cáo Word](../reports/Nhom04_Rag-question-answering_v14.docx) trình bày các pipeline và kết quả.
+Đã hoàn tất huấn luyện, đánh giá 200 câu dev và đánh giá lại đủ 300 câu test nội bộ trên corpus mới. [Analysis JSON](../results/research_train_dev_v2_analysis.json) có trạng thái `complete`, kiểm tra hash và tính lại EM/F1 từ các dự đoán đã lưu.
 
 | Pipeline trên 300 câu test | Official EM (%) | Official F1 (%) |
 | --- | ---: | ---: |
@@ -48,7 +48,7 @@ Cả ba T5 đều dùng 1.865 QA train và 200 QA dev, chạy 3 epoch, chọn ch
 
 [Chấm tự động theo rubric](../results/research_train_dev_v2_review_summary.json) trên 50 câu mỗi nhánh ghi nhận bằng chứng hỗ trợ đáp án ở **5/50 Dense RAG (10%)** và **8/50 Hybrid RAG (16%)**; Hybrid có thêm một trường hợp chưa rõ. Đây là `agent_self_review`, **chưa có chấm của người** và chưa chấm biến thể reranker + T5 cải tiến. Không dùng EM/F1 thay cho đánh giá hỗ trợ bằng chứng.
 
-Đợt kiểm tra giao thức và mã nghiên cứu ghi nhận **86 tests PASS**. Các lượt trên chạy local; demo web và bằng chứng Colab hiện vẫn thuộc `research_v1`.
+Đợt kiểm tra giao thức và mã nghiên cứu ghi nhận **86 tests PASS** trong [research_train_dev_v2_checks.json](../results/research_train_dev_v2_checks.json). Các lượt trên chạy local; demo web và bằng chứng Colab hiện vẫn thuộc `research_v1`.
 
 ## Train dev và test dùng dữ liệu gì
 

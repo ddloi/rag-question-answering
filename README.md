@@ -1,6 +1,6 @@
 # RAG Question Answering
 
-Đồ án hỏi–đáp trên controlled TriviaQA subset, so sánh **T5 closed-book**, **Dense + DistilBERT extractive** và **Dense + T5 RAG**; Hybrid và reranker là các biến thể đối chiếu. Giao thức **research_train_dev_v2** chỉ xây corpus từ tài liệu train/dev và đã chạy đầy đủ local. Xem [kết quả và cách tái lập](docs/RESEARCH_TRAIN_DEV_V2.md), [báo cáo Word](reports/Nhom04_Rag-question-answering_v14.docx). Demo web và bằng chứng Colab vẫn thuộc **research_v1 lịch sử**.
+Đồ án hỏi–đáp trên controlled TriviaQA subset, so sánh **T5 closed-book**, **Dense + DistilBERT extractive** và **Dense + T5 RAG**; Hybrid và reranker là các biến thể đối chiếu. Giao thức **research_train_dev_v2** chỉ xây corpus từ tài liệu train/dev và đã chạy đầy đủ local. Xem [kết quả và cách tái lập](docs/RESEARCH_TRAIN_DEV_V2.md) và [analysis JSON](results/research_train_dev_v2_analysis.json). Demo web và bằng chứng Colab vẫn thuộc **research_v1 lịch sử**.
 
 ## Bắt đầu ở đâu?
 
@@ -70,7 +70,7 @@ Corpus gồm **2.761 tài liệu / 81.205 chunks**, chỉ từ train/dev. Giữ 
 
 Biến thể kết hợp tăng **8,33 điểm EM**, paired bootstrap 95% CI **[4,33; 12,33]** so với Dense RAG. Thực nghiệm chỉ có **một seed (42)**; đây là đánh giá lại trên test từng được phân tích, không phải test mới giữ kín. So sánh với v1 thay cả giao thức corpus và checkpoint nên không phải đối chiếu riêng một cải tiến mô hình.
 
-Chấm tự động `agent_self_review` trên 50 câu mỗi nhánh: **5/50 Dense RAG**, **8/50 Hybrid RAG** có bằng chứng hỗ trợ; **chưa có người chấm**. Xem [rubric summary](results/research_train_dev_v2_review_summary.json). Kết quả này không áp dụng cho nhánh reranker cải tiến chưa được chấm. Đợt kiểm tra giao thức và mã nghiên cứu: **86 tests PASS**. [Báo cáo Word v14](reports/Nhom04_Rag-question-answering_v14.docx).
+Chấm tự động `agent_self_review` trên 50 câu mỗi nhánh: **5/50 Dense RAG**, **8/50 Hybrid RAG** có bằng chứng hỗ trợ; **chưa có người chấm**. Xem [rubric summary](results/research_train_dev_v2_review_summary.json). Kết quả này không áp dụng cho nhánh reranker cải tiến chưa được chấm. Đợt kiểm tra giao thức và mã nghiên cứu ([biên bản](results/research_train_dev_v2_checks.json)): **86 tests PASS**.
 
 ## Kết quả research_v1 lịch sử và giới hạn
 
@@ -98,11 +98,12 @@ Trên dev v1 còn có ablation số passage và token budget: với 512 token, p
 
 ```powershell
 python -m pip install -r requirements/test.txt
+python -m pytest --ignore=outputs -q
 python -m unittest discover -s tests -v
 python -m experiments --list
 ```
 
-Đợt kiểm tra cập nhật giao thức v2 đã chạy **86 tests PASS** trong phạm vi nghiên cứu và các thay đổi liên quan. Các test demo lịch sử khác cần corpus local; test cấu hình mô hình cần thư viện ML. Trên clone chỉ có source, có thể chạy các nhóm nghiên cứu:
+Đợt kiểm tra cập nhật giao thức v2 đã ghi nhận **86 tests PASS** ở nhóm nghiên cứu và báo cáo (`results/research_train_dev_v2_checks.json`); bộ test đầy đủ hiện tại gồm 168 tests PASS (chạy qua `pytest --ignore=outputs` hoặc `unittest discover`). Trên clone chỉ có source, có thể chạy các nhóm nghiên cứu:
 
 ```powershell
 python -m unittest discover -s tests -p 'test_research*.py' -v

@@ -1,6 +1,6 @@
 # Cải tiến sau research_v1: ablation, reranker, train với context truy hồi
 
-Phần điểm cộng của đề bài. Mọi số liệu đo trên **200 câu dev** với dataset, FAISS index và closed-book T5 của research_v1. Tập test vẫn khóa, nên đây là kết quả chẩn đoán trên dev; bảng test chính thức trong README vẫn là research_v1.
+Phần điểm cộng của đề bài. Các bước khảo sát/ablation dưới đây được thực hiện trên **200 câu dev** với dataset, FAISS index và closed-book T5 của research_v1 để chốt cấu hình trước khi chạy một lần duy nhất trên test theo biên bản khóa (xem mục Kết quả test bên dưới).
 
 ## Kết quả test (chạy một lần theo biên bản chốt)
 
@@ -98,7 +98,7 @@ So sánh từng câu với T5 v1, cùng câu hỏi và cùng retrieval:
 | Dense, 2 passage (mốc) | 51,5% | **59,0%** | **+7,5 [+3,0; +12,5]** | 20 / 5 | 57,8% → 64,7% |
 | Dense, 1 passage | 51,0% | 55,0% | +4,0 [+1,0; +7,0] | 10 / 2 | 56,7% → 60,0% |
 | Dense, 2 passage, 1024 token | 53,5% | 56,5% | +3,0 [−1,5; +8,0] | 15 / 9 | 59,0% → 62,1% |
-| Dense + reranker, 2 passage | 57,5% | **63,0%** | **+5,5 [+1,0; +10,0]** | 17 / 6 | 63,2% → 67,6% |
+| Dense + reranker, 2 passage | 57,5% | **63,0%** | **+5,5 [+1,0; +10,0]** | 17 / 6 | 63,3% → 67,6% |
 
 Canonical EM cho cùng xu hướng: 47,5% → 54,5% (Dense) và 51,5% → 56,0% (có reranker).
 
@@ -135,12 +135,12 @@ python -m experiments.research_ablation --rag checkpoints/research_v1/rag_retrie
 python -m scripts.compare_ablation_runs --base results/research_v1_ablation_dev --candidate results/<run_moi> --output results/<run_moi>/comparison_vs_v1.json
 ```
 
-Reranker cần ở `checkpoints/rerankers/ms-marco-MiniLM-L6-v2/`; tải `cross-encoder/ms-marco-MiniLM-L6-v2` revision `233902d25c440f23af6f7d6e94d2946bac0bee0a` bằng `huggingface_hub.snapshot_download(..., local_dir=...)`. T5 mới lưu ở `checkpoints/research_v1/rag_retrieved/`. Cả hai nằm trong `checkpoints/` nên Git bỏ qua; khi bàn giao phải gửi kèm. Có hai model này, demo `/research` hiện thêm lựa chọn **Dense + Reranker** và **T5 train với context truy hồi**.
+Reranker cần ở `checkpoints/rerankers/ms-marco-MiniLM-L6-v2/`; tải `cross-encoder/ms-marco-MiniLM-L6-v2` revision `233902d25c440f23af6f7d6e94d2946bac0bee0a` bằng `huggingface_hub.snapshot_download(..., local_dir=...)`. T5 mới lưu ở `checkpoints/research_v1/rag_retrieved/`. Cả hai nằm trong `checkpoints/` nên Git bỏ qua; khi bàn giao phải gửi kèm. Khi có đủ hai model này, trang demo (`http://127.0.0.1:8001/`) tự động bật phần so sánh **RAG cải tiến** (Dense 30 → reranker → top 2 + T5 train với context truy hồi) bên dưới ba mô hình chính.
 
 ## Giới hạn
 
 - Kết quả trên dev, 7 cấu hình so cùng một mốc, chưa hiệu chỉnh cho so sánh nhiều lần. Dev cũng được dùng để chọn checkpoint (theo dev loss) cho cả v1 lẫn model mới, nên con số tuyệt đối có thể lạc quan một chút; so sánh giữa hai model vẫn công bằng vì cùng quy trình.
 - Một seed, một lần train; CI chỉ phản ánh biến thiên theo câu hỏi.
-- Muốn có bằng chứng test, cần chốt trước một cấu hình duy nhất (ví dụ Dense + reranker + T5 mới), ghi vào biên bản khóa, rồi chạy test một lần.
+- Cấu hình cải tiến cuối cùng đã được chốt trước trong [biên bản khóa](../results/research_v1_improvements_test_lock.json) và chạy một lần trên 300 câu test ở mục Kết quả test phía trên; các biến thể ablation còn lại chỉ mang tính chẩn đoán trên dev.
 - 22% câu train vẫn dùng passage gold, nên model chưa học trường hợp context không có đáp án (khi đó nó vẫn đoán thay vì từ chối).
 - Phân rã lỗi dựa trên trùng chuỗi từ vựng, không thay cho chấm faithfulness của người. Closed-book T5 không được train lại.

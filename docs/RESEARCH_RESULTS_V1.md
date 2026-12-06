@@ -42,4 +42,4 @@ Hai probe Antigonus/Fivestones vẫn sai ở research_v1; xem manual_probes và 
 
 ## Học và trình bày
 
-Đọc [học/vận hành](HOC_VA_VAN_HANH.md), sau đó [casebook](CASES_RESEARCH_V1.md) và [15 câu phản biện](PHAN_BIEN_VA_TAP_TRINH_BAY.md). Mở `/research`, nạp ba hệ, chọn một case đúng và một case sai, rồi đối chiếu context thực dùng. T5 vẫn có thể sinh sai; không thay output bằng ground truth để demo đẹp hơn.
+Đọc [học/vận hành](HOC_VA_VAN_HANH.md), sau đó [casebook](CASES_RESEARCH_V1.md) và [15 câu phản biện](PHAN_BIEN_VA_TAP_TRINH_BAY.md). Mở `http://127.0.0.1:8001/`, chờ nạp các hệ, chọn một case đúng và một case sai, rồi đối chiếu context thực dùng. T5 vẫn có thể sinh sai; không thay output bằng ground truth để demo đẹp hơn.

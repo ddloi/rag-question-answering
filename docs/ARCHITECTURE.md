@@ -31,9 +31,10 @@ flowchart LR
 | Tệp | Trách nhiệm |
 | --- | --- |
 | app.py | Điểm mở web; hỗ trợ python app.py và uvicorn app:app |
-| ragqa/web.py | FastAPI, static files, route nghiên cứu và demo lịch sử; chỉ mở 127.0.0.1 trừ khi đặt RAG_HOST |
+| ragqa/web.py | FastAPI, static files và router demo; chỉ mở 127.0.0.1 trừ khi đặt RAG_HOST |
 | ragqa/research_web.py | Nạp ba hệ, nhận câu hỏi, gắn reference dev sau inference; reranker và T5 mới là tùy chọn |
-| ragqa/static/research.* | Giao diện nghiên cứu |
+| ragqa/static/index.html, app.js, style.css | Giao diện một trang so sánh ba mô hình và phần cải tiến |
+| ragqa/engine.py, ragqa/rag_engine.py | Adapter suy luận dùng lại cho pipeline đánh giá/lịch sử và hàm `clean_tokens` |
 | experiments/research_data.py | Chọn split, chunking, embedding và index |
 | experiments/research_pipeline.py | Template, token budget, retrieval, generation, extraction |
 | experiments/research_train.py | Fine-tune hai T5 riêng |
@@ -44,7 +45,7 @@ flowchart LR
 | configs/research_v1.json | Cấu hình chung đã chốt |
 | scripts/ | Preflight, báo cáo, đối chiếu replay, so sánh run ablation, công cụ chấm (review_tool.html) và ghép/tổng hợp phiếu chấm, đóng gói |
 
-Các module lịch sử vẫn ở experiments/ và ragqa/ vì còn import hoặc phục vụ /legacy. Xem [bản đồ experiments](../experiments/README.md). Không đổi các đường dẫn phương pháp đã khóa trong lượt sắp xếp này.
+Các module lịch sử vẫn ở experiments/ và ragqa/ vì còn import bởi script/test và các phép đối chiếu. Xem [bản đồ experiments](../experiments/README.md). Không đổi các đường dẫn phương pháp đã khóa trong lượt sắp xếp này.
 
 ## Những lệnh dùng hằng ngày
 
@@ -57,7 +58,7 @@ python -m unittest discover -s tests -v
 python -m experiments --list
 ```
 
-Mở http://127.0.0.1:8001/research. POST /api/research/load nạp MiniLM, hai T5 và DistilBERT ở nền; GET /api/research/info cho biết ready/loading/error. POST /api/research/execute chạy ba hệ, mỗi tiến trình chỉ xử lý một yêu cầu suy luận tại một thời điểm.
+Mở http://127.0.0.1:8001/. `POST /api/load` nạp MiniLM, hai/ba T5, DistilBERT và reranker (nếu có) ở nền; `GET /api/info` cho biết trạng thái `idle`/`loading`/`ready`/`error`. `POST /api/execute` chạy các mô hình với timeout cấu hình qua `RAG_INFERENCE_TIMEOUT_SECONDS` (mặc định 60 giây), mỗi tiến trình chỉ xử lý một yêu cầu suy luận tại một thời điểm.
 
 Dựng dữ liệu, train và evaluate theo [hướng dẫn vận hành](HOC_VA_VAN_HANH.md). Không cần chạy lại chúng để mở demo. Các run mới phải có đường dẫn mới; giữ nguyên kết quả đã chốt.
 

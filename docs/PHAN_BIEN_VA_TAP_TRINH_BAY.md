@@ -6,7 +6,7 @@
 
 1. Trong 5 phút, tự vẽ hai luồng: train cập nhật T5; inference tìm passage rồi sinh. Đánh dấu vị trí ground truth: train/evaluation, không đi vào inference prompt.
 2. Trong 5 phút, đọc `configs/research_v1.json`, manifest dữ liệu và hai model manifests. Nói được dataset revision, 2.000 train candidates, 1.865 QA dùng train, 200 dev/300 test, seed, số epoch và checkpoint nào đang dùng.
-3. Trong 10 phút, mở `/research`, nạp ba hệ, chọn một câu dev đúng và một câu sai. Đọc context thực dùng, so với full passage và nhãn; phân biệt truy hồi thiếu với sinh sai. Đổi Dense/Hybrid và chạy lại; đừng giải thích theo điểm cosine/RRF như xác suất đúng.
+3. Trong 10 phút, mở `http://127.0.0.1:8001/`, chờ nạp các hệ, chọn một câu dev đúng và một câu sai. Đọc context thực dùng, so với full passage và nhãn; phân biệt truy hồi thiếu với sinh sai. So sánh thêm phần **RAG cải tiến** (Dense 30 → reranker → T5 mới) ở cuối trang; đừng giải thích theo điểm cosine/reranker như xác suất đúng.
 4. Trong 5 phút, đọc bảng EM/F1, doc hit/recall và CI Hybrid–Dense trong báo cáo. Nói được đâu là phần trăm, đâu là chênh điểm phần trăm, đâu là proxy lexical.
 5. Trong 5 phút, đóng tài liệu và trả lời các câu dưới. Nếu vướng, quay lại module phụ trách đúng bước đó.
 
