@@ -3,16 +3,59 @@
 const $ = id => document.getElementById(id);
 const SYSTEMS = ['generator_only', 'retrieval_only', 'rag'];
 const SHORT = {generator_only: 'Generator', retrieval_only: 'Retrieval-only', rag: 'RAG', improved: 'RAG cải tiến'};
-let ready = false, busy = false, available = false, autoLoadTried = false, polling = null;
+let ready = false, busy = false, available = false, autoLoadTried = false, polling = null, pollErrors = 0;
 let cases = [], last = null, selectedCase = null;
 
-async function request(url, options = {}) {
-    const response = await fetch(url, options);
+async function request(url, options = {}, timeoutMs = 15000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let response;
+    try {
+        response = await fetch(url, {...options, signal: controller.signal});
+    } catch (err) {
+        if (err.name === 'AbortError') {
+            throw new Error('Yêu cầu quá thời gian chờ. Máy chủ có thể đang bận, vui lòng thử lại.');
+        }
+        throw new Error('Không kết nối được tới máy chủ. Kiểm tra máy chủ rồi thử lại.');
+    } finally {
+        clearTimeout(timer);
+    }
     let data = null;
     try { data = await response.json(); } catch { data = null; }
-    if (!response.ok) throw new Error(typeof data?.detail === 'string' ? data.detail : `Máy chủ trả lỗi ${response.status}. Kiểm tra log máy chủ rồi thử lại.`);
+    if (!response.ok) {
+        const detail = typeof data?.detail === 'string'
+            ? data.detail
+            : Array.isArray(data?.detail) && data.detail[0]?.msg
+                ? data.detail[0].msg
+                : `Máy chủ trả lỗi ${response.status}. Kiểm tra log máy chủ rồi thử lại.`;
+        const err = new Error(detail);
+        err.status = response.status;
+        throw err;
+    }
     if (data === null) throw new Error('Máy chủ trả dữ liệu không đọc được. Tải lại trang rồi thử lại.');
     return data;
+}
+
+function setQuestionError(message) {
+    const box = $('question-error');
+    if (!box) return;
+    if (message) {
+        box.textContent = message;
+        box.hidden = false;
+        $('question').setAttribute('aria-invalid', 'true');
+    } else {
+        box.textContent = '';
+        box.hidden = true;
+        $('question').removeAttribute('aria-invalid');
+    }
+}
+
+function validateQuestion(raw) {
+    const query = raw.trim();
+    if (!query) return {ok: false, message: 'Vui lòng nhập câu hỏi (không chỉ khoảng trắng).'};
+    if (query.length > 2000) return {ok: false, message: 'Câu hỏi tối đa 2.000 ký tự.'};
+    if (!/[\p{L}\p{N}]/u.test(query)) return {ok: false, message: 'Câu hỏi phải chứa ít nhất một chữ cái hoặc chữ số.'};
+    return {ok: true, query};
 }
 
 function show(state) {
@@ -35,7 +78,8 @@ function setModelState(text, dot) {
 
 async function refresh() {
     try {
-        const data = await request('/api/info');
+        const data = await request('/api/info', {}, 10000);
+        pollErrors = 0;
         available = data.available;
         ready = data.status === 'ready';
         if (ready) {
@@ -52,13 +96,17 @@ async function refresh() {
             $('empty-text').textContent = 'Máy này chưa có đủ dữ liệu và checkpoint của ba mô hình. Xem README phần chuẩn bị artifact.';
         } else {
             setModelState('Chưa nạp', '');
+            $('empty-text').textContent = 'Bấm “Nạp mô hình” để khởi động các mô hình.';
         }
-        $('load-button').hidden = data.status !== 'error';
+        const canRetryLoad = data.status === 'error' || (available && data.status === 'idle' && autoLoadTried);
+        $('load-button').hidden = !canRetryLoad;
+        $('load-button').textContent = data.status === 'error' ? 'Nạp lại mô hình' : 'Nạp mô hình';
         $('device-tag').textContent = `Thiết bị: ${data.device || (ready ? '—' : 'chưa nạp')}`;
         const c = data.counts || {};
         $('corpus-counts').textContent = c.documents
             ? `${c.documents.toLocaleString('vi-VN')} trang · ${c.chunks.toLocaleString('vi-VN')} đoạn · dev ${c.dev} câu`
             : '—';
+        if (c.chunks && $('heading-chunks')) $('heading-chunks').textContent = c.chunks.toLocaleString('vi-VN');
         $('improved-missing').hidden = data.improved_available;
         if (!cases.length && data.cases?.length) { cases = data.cases; buildFilter(); showCases(); }
         else if (!data.cases?.length) $('samples-list').textContent = 'Chưa có danh sách câu hỏi mẫu.';
@@ -67,17 +115,31 @@ async function refresh() {
         else if (polling) { clearInterval(polling); polling = null; }
         controls();
     } catch (e) {
+        pollErrors += 1;
+        ready = false;
+        if (polling && pollErrors >= 3) { clearInterval(polling); polling = null; }
         setModelState('Mất kết nối', 'offline');
         $('empty-text').textContent = `Không đọc được trạng thái máy chủ: ${e.message}`;
+        $('load-button').hidden = false;
+        $('load-button').textContent = 'Thử kết nối lại';
+        controls();
     }
 }
 
 async function load() {
     $('load-button').disabled = true;
-    try { await request('/api/load', {method: 'POST'}); }
-    catch (e) { setModelState('Lỗi khi nạp', 'offline'); $('empty-text').textContent = e.message; }
-    finally { $('load-button').disabled = false; }
-    await refresh();
+    try {
+        await request('/api/load', {method: 'POST'}, 15000);
+        await refresh();
+    } catch (e) {
+        setModelState('Lỗi khi nạp', 'offline');
+        $('empty-text').textContent = e.message;
+        $('load-button').hidden = false;
+        $('load-button').textContent = 'Nạp lại mô hình';
+    } finally {
+        $('load-button').disabled = false;
+        controls();
+    }
 }
 
 function buildFilter() {
@@ -119,6 +181,7 @@ function showCases() {
         b.addEventListener('click', () => {
             selectedCase = item.id;
             $('question').value = item.question;
+            setQuestionError('');
             showCases();
             stale();
             if (ready && !busy) run(); else $('question').focus();
@@ -181,7 +244,7 @@ function chunkList(id, passages, readCount, scoreName) {
         meta.textContent = p.dense_rank ? `Hạng Dense trước khi xếp lại: ${p.dense_rank}` : (p.rank <= readCount ? 'Được mô hình đọc' : 'Không được đưa vào mô hình');
         heading.append(title, meta);
         const score = document.createElement('span'); score.className = 'chunk-score';
-        score.textContent = `${scoreName} ${p.score.toFixed(4)}`;
+        score.textContent = `${scoreName} ${typeof p.score === 'number' ? p.score.toFixed(4) : '—'}`;
         summary.append(heading, score);
         const body = document.createElement('div'); body.className = 'chunk-body'; body.textContent = p.text;
         item.append(summary, body);
@@ -200,7 +263,7 @@ function render(data, seconds, device) {
     $('no-reference').hidden = !!ref;
     if (ref) {
         $('reference-answer').textContent = ref.answer;
-        $('reference-aliases').textContent = ref.official_answer_aliases.join('; ');
+        $('reference-aliases').textContent = (ref.official_answer_aliases || []).join('; ');
         $('reference-note').hidden = !ref.audit_note;
         $('reference-note').textContent = ref.audit_note || '';
     }
@@ -210,7 +273,7 @@ function render(data, seconds, device) {
         fillAnswer(`answer-${key}`, result, empty[key]);
         setBadge(`badge-${key}`, result.scores);
         $(`score-${key}`).textContent = scoreText(result.scores);
-        $(`latency-${key}`).textContent = `⏱ ${(result.latency_ms / 1000).toFixed(2)} giây`;
+        $(`latency-${key}`).textContent = `⏱ ${typeof result.latency_ms === 'number' ? (result.latency_ms / 1000).toFixed(2) + ' giây' : '—'}`;
         if (key !== 'generator_only') fillContexts(`context-${key}`, result.used_passages);
     }
     const rag = data.systems.rag, improved = data.systems.improved;
@@ -224,7 +287,7 @@ function render(data, seconds, device) {
         fillAnswer('answer-improved', improved, empty.rag);
         setBadge('badge-improved', improved.scores);
         $('score-improved').textContent = scoreText(improved.scores);
-        $('latency-improved').textContent = `⏱ ${(improved.latency_ms / 1000).toFixed(2)} giây`;
+        $('latency-improved').textContent = `⏱ ${typeof improved.latency_ms === 'number' ? (improved.latency_ms / 1000).toFixed(2) + ' giây' : '—'}`;
         fillContexts('context-improved', improved.used_passages);
     }
     const body = $('rerank-body');
@@ -232,7 +295,7 @@ function render(data, seconds, device) {
     for (const p of data.retrieval.rerank || []) {
         const tr = document.createElement('tr');
         if (p.rank <= 2) tr.className = 'is-read';
-        for (const value of [p.rank, p.dense_rank, p.title, p.score.toFixed(2)]) {
+        for (const value of [p.rank, p.dense_rank, p.title, typeof p.score === 'number' ? p.score.toFixed(2) : '—']) {
             const td = document.createElement('td'); td.textContent = value; tr.append(td);
         }
         body.append(tr);
@@ -246,16 +309,26 @@ function render(data, seconds, device) {
 }
 
 async function run() {
-    const query = $('question').value.trim();
-    if (busy || !ready || !query) return;
+    if (busy || !ready) return;
+    const validation = validateQuestion($('question').value);
+    if (!validation.ok) {
+        setQuestionError(validation.message);
+        $('question').focus();
+        return;
+    }
+    setQuestionError('');
+    const query = validation.query;
     busy = true; controls(); show('loading-state');
     $('step-retrieval').className = 'step-node active';
     $('step-generation').className = 'step-node active';
     $('pipeline-status').textContent = 'Đang truy hồi và sinh câu trả lời…';
     const start = performance.now();
     try {
-        const data = await request('/api/execute', {
-            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query})});
+        const data = await request(
+            '/api/execute',
+            {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query})},
+            90000,
+        );
         render(data, (performance.now() - start) / 1000, $('device-tag').textContent.replace('Thiết bị: ', ''));
         show('results-content');
         $('step-retrieval').className = 'step-node completed';
@@ -269,6 +342,7 @@ async function run() {
         $('step-generation').className = 'step-node';
         $('pipeline-status').textContent = 'Lần chạy chưa hoàn tất';
         $('result-status').textContent = 'Có lỗi';
+        if (e.status === 409) refresh();
     } finally {
         busy = false; controls();
     }
@@ -285,7 +359,7 @@ function selectTab(name) {
 }
 
 $('question-form').addEventListener('submit', e => { e.preventDefault(); run(); });
-$('question').addEventListener('input', () => { selectedCase = null; stale(); });
+$('question').addEventListener('input', () => { selectedCase = null; setQuestionError(''); stale(); });
 $('question').addEventListener('keydown', e => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });

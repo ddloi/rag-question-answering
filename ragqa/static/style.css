@@ -94,7 +94,9 @@ h1 { font-size: 26px; font-weight: 650; letter-spacing: -.025em; line-height: 1.
 .section-heading, .results-header, .sources-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .section-heading { margin-bottom: 12px; }
 textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--border-strong); border-radius: 8px; padding: 11px 13px; color: var(--ink); background: var(--surface); line-height: 1.55; font-size: 14.5px; }
+textarea[aria-invalid="true"] { border-color: var(--danger); }
 textarea::placeholder { color: var(--muted); opacity: 1; }
+.field-error { color: var(--danger); font-size: 12px; line-height: 1.5; margin-top: 6px; font-weight: 500; }
 .field-help { color: var(--muted); font-size: 12px; line-height: 1.55; margin-top: 6px; }
 select { width: 100%; min-height: 42px; margin: 6px 0 4px; padding: 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
 
