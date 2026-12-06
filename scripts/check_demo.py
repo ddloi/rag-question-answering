@@ -1,69 +1,51 @@
-"""Read-only preflight. Run from RAG: python -m scripts.check_demo [--neural]."""
+"""Read-only preflight for the demo page. Run from RAG: python -m scripts.check_demo [--neural].
+
+Checks that the page and its API answer, the sample questions are valid, and the dataset and
+checkpoints of the three models (plus the optional improved Model 3) are present. With --neural it
+loads every model and runs one sample question, comparing the answers with the saved dev run.
+"""
 import argparse
 import json
 import sys
-from pathlib import Path
-
-from ragqa.paths import DATA_DIR, PROJECT_ROOT
-
-
-def read_jsonl(path: Path):
-    with path.open(encoding="utf-8") as stream:
-        return [json.loads(line) for line in stream if line.strip()]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--neural", action="store_true", help="Load cached models and run one real RAG query; no downloads")
+    parser.add_argument('--neural', action='store_true', help='Load the models and run one sample question; no downloads')
     args = parser.parse_args()
     try:
-        from ragqa.rag_engine import RAGNeuralEngine
         from fastapi.testclient import TestClient
-        from ragqa.web import app, DEMO_DATA_DIR
-
-        chunks = read_jsonl(DEMO_DATA_DIR / "chunk_metadata.jsonl")
-        samples = read_jsonl(DEMO_DATA_DIR / "test_qa.jsonl")
-        if not chunks or not samples:
-            raise ValueError("Empty corpus or test questions")
-        ids = [row["chunk_id"] for row in chunks]
-        if len(ids) != len(set(ids)):
-            raise ValueError("Duplicate chunk_id in metadata")
-        documents = {row["doc_id"] for row in chunks}
-        if any(row["gold_doc_id"] not in documents for row in samples):
-            raise ValueError("Test question references a missing source document")
-        training = DATA_DIR / "training_pairs.jsonl"
-        if training.exists():
-            train_questions = {row["question"].strip().casefold() for row in read_jsonl(training)}
-            if train_questions & {row["question"].strip().casefold() for row in samples}:
-                raise ValueError("Question overlap between training and test files")
+        from ragqa import research_web
+        from ragqa.web import app
 
         with TestClient(app) as client:
-            for path in ("/", "/static/app.js", "/static/style.css", "/api/pipeline/info", "/api/pipeline/samples"):
+            for path in ('/', '/static/app.js', '/static/style.css', '/api/info'):
                 if client.get(path).status_code != 200:
-                    raise RuntimeError(f"Endpoint failed: {path}")
-            query = "Proteus and Nereid are moons of which planet?"
-            response = client.post("/api/pipeline/execute", json={"query": query, "run_rag": False})
-            response.raise_for_status()
-            if not response.json()["result"]["top_chunks"]:
-                raise RuntimeError("BM25 smoke query returned no source")
-        print(f"PASS web/BM25: {len(chunks)} chunks, {len(samples)} test questions; root={PROJECT_ROOT}")
-        neural = RAGNeuralEngine(data_dir=DEMO_DATA_DIR)
-        print(f"Neural artifacts present: {neural.is_available()} (cached models/dependencies checked only with --neural)")
+                    raise RuntimeError(f'Endpoint failed: {path}')
+            info = client.get('/api/info').json()
+        cases = info['cases']
+        if not cases or any(not {'id', 'label', 'question', 'saved'} <= set(c) for c in cases):
+            raise ValueError('ragqa/demo_cases.json is missing or malformed; run python -m scripts.select_demo_cases')
+        print(f"PASS page and API: {len(cases)} sample questions; corpus {info['counts'].get('chunks', '?')} chunks")
+        print(f"Three models available: {info['available']} · improved Model 3 available: {info['improved_available']}")
+        if not info['available']:
+            raise RuntimeError('Dataset or the two T5 checkpoints of research_v1 are missing')
         if args.neural:
-            neural.load_sync()
-            if not neural.is_loaded:
-                raise RuntimeError(neural.load_error)
-            result = neural.execute_rag(query)
-            if not result["available"] or not result.get("answer"):
-                raise RuntimeError("RAG smoke query produced no answer")
-            print(json.dumps({"device": neural.device_name, "answer": result["answer"],
-                              "extractive_answer": result["extractive_answer"], "latency": result["latency"]}, ensure_ascii=False))
-            print("PASS neural execution (not a dataset quality evaluation)")
+            runtime = research_web.DemoRuntime()
+            sample = next(c for c in cases if c['saved'].get('improved')) if runtime.improved else cases[0]
+            result = runtime.answer(sample['question'])
+            answers = {k: v['answer'] for k, v in result['systems'].items()}
+            saved = {k: v['answer'] for k, v in sample['saved'].items() if k in answers}
+            print(json.dumps({'question': sample['question'], 'device': runtime.rag.device, 'answers': answers},
+                             ensure_ascii=False))
+            if answers != saved:
+                raise RuntimeError(f'Answers differ from the saved dev run: {saved}')
+            print('PASS neural run matches the saved dev answers')
         return 0
     except Exception as exc:
-        print(f"FAIL: {exc}", file=sys.stderr)
+        print(f'FAIL: {exc}', file=sys.stderr)
         return 1
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())
