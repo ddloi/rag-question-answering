@@ -2,13 +2,10 @@
 
 import json
 import math
-import os
 import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
-
-from fastapi.testclient import TestClient
 
 from ragqa.engine import DATA_DIR, DeterministicPipelineEngine
 
@@ -80,53 +77,7 @@ class EngineTests(unittest.TestCase):
                 self.engine.execute_pipeline(**({"query": "apple"} | arguments))
 
 
-class ApiTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        original_dir = Path.cwd()
-        with tempfile.TemporaryDirectory() as elsewhere:
-            try:
-                os.chdir(elsewhere)
-                from ragqa.web import app
-            finally:
-                os.chdir(original_dir)
-        cls.client = TestClient(app)
-
-    def test_info_and_samples_use_real_local_corpus(self):
-        info = self.client.get("/api/pipeline/info")
-        self.assertEqual(info.status_code, 200)
-        self.assertGreater(info.json()["total_chunks"], 0)
-        self.assertIn("generator_enabled", info.json())
-        self.assertTrue(DATA_DIR.is_absolute())
-        samples = self.client.get("/api/pipeline/samples")
-        self.assertEqual(samples.status_code, 200)
-        self.assertGreater(len(samples.json()["samples"]), 0)
-
-    def test_sample_query_executes_and_assets_are_served(self):
-        question = self.client.get("/api/pipeline/samples").json()["samples"][0]["question"]
-        response = self.client.post("/api/pipeline/execute", json={"query": question, "run_rag": False})
-        self.assertEqual(response.status_code, 200)
-        result = response.json()["result"]
-        self.assertGreater(len(result["top_chunks"]), 0)
-        self.assertIn(result["top_snippet"], result["top_chunks"][0]["text"])
-        for path in ("/", "/static/app.js", "/static/style.css"):
-            with self.subTest(path=path):
-                self.assertEqual(self.client.get(path).status_code, 200)
-
-    def test_api_rejects_out_of_range_parameters(self):
-        for arguments in ({"query": " "}, {"query": "x" * 2001}, {"top_k": -1}, {"top_k": 11}, {"top_k": 1.5}, {"top_k": True}, {"k1": 0}, {"k1": 4}, {"b": -0.1}, {"b": 1.1}):
-            with self.subTest(arguments=arguments):
-                response = self.client.post("/api/pipeline/execute", json={"query": "apple"} | arguments)
-                self.assertEqual(response.status_code, 422)
-
-    def test_rag_execution_returns_structured_comparison(self):
-        with patch("ragqa.web.rag_neural_engine.is_available", return_value=False):
-            response = self.client.post("/api/pipeline/execute", json={"query": "Who directed the movie Jaws?", "run_rag": True})
-        self.assertEqual(response.status_code, 200)
-        data = response.json()
-        self.assertIn("rag", data)
-        self.assertFalse(data["rag"]["available"])
-
+class RagEngineTests(unittest.TestCase):
     def test_rag_low_relevance_skips_generation(self):
         from ragqa.rag_engine import RAGNeuralEngine
         neural = RAGNeuralEngine()

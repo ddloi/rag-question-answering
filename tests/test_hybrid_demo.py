@@ -2,8 +2,7 @@
 import unittest
 from unittest.mock import Mock
 
-from ragqa.rag_engine import RAGNeuralEngine
-from ragqa.web import rare_query_anchor
+from ragqa.rag_engine import RAGNeuralEngine, rare_query_anchor
 
 
 class FakeVector:
