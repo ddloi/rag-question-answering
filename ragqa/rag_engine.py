@@ -375,5 +375,16 @@ class RAGNeuralEngine:
         }
 
 
+def rare_query_anchor(normalization, total_chunks):
+    """A corpus-based heuristic; no reference answers or question-specific rules."""
+    terms = sorted((row for row in normalization['term_analysis']
+                    if row['active'] and row['df'] > 0 and len(row['term']) >= 3),
+                   key=lambda row: row['idf'], reverse=True)
+    if (len(terms) >= 2 and terms[0]['df'] <= total_chunks * 0.01
+            and terms[0]['idf'] >= 1.5 * terms[1]['idf']):
+        return terms[0]['term']
+    return None
+
+
 # Global singleton instance
 rag_neural_engine = RAGNeuralEngine()

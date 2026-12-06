@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fa">
-    <meta name="description" content="RAG Lab — Nghiên cứu & So sánh trực tiếp BM25 Retrieval với Hệ thống RAG (FAISS Dense + T5 Generator) trên TriviaQA.">
-    <title>RAG Lab · So sánh BM25 vs RAG (FAISS + T5)</title>
+    <meta name="description" content="RAG Lab — so sánh generator không retrieval, retrieval-only (extractive) và RAG trên TriviaQA; phần cải tiến RAG ở cuối trang.">
+    <title>RAG Lab · So sánh ba mô hình hỏi đáp</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230369a1'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h6' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/app.js" defer></script>
+    <link rel="stylesheet" href="/static/style.css?v=one-page-2">
+    <script src="/static/app.js?v=one-page-2" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -17,167 +17,86 @@
             <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4z"/><path d="M14 8a3 3 0 0 1 3-3h3v13h-2a4 4 0 0 0-4 2"/><path d="M7 9h3m-3 4h3"/></svg></span>
             <span>RAG <b>Lab</b></span>
             <span class="brand-divider" aria-hidden="true"></span>
-            <span class="brand-caption">Nghiên cứu & Đối chiếu Hỏi–Đáp</span>
+            <span class="brand-caption">Hỏi đáp TriviaQA · So sánh ba mô hình</span>
         </a>
         <div class="system-status-group">
-            <a href="/research">Đối chiếu ba hệ research_v1</a>
-            <div class="system-status" id="bm25-status-pill">
-                <span class="status-dot online" aria-hidden="true"></span>
-                <span>BM25: <strong id="bm25-state">Đang kết nối…</strong></span>
+            <div class="system-status">
+                <span class="status-dot" id="model-dot" aria-hidden="true"></span>
+                <span>Mô hình: <strong id="model-state">Đang kiểm tra…</strong></span>
             </div>
-            <div class="system-status" id="rag-status-pill">
-                <span class="status-dot" id="rag-dot" aria-hidden="true"></span>
-                <span>T5 + FAISS: <strong id="rag-state">Đang kết nối…</strong></span>
-            </div>
+            <button type="button" id="load-button" class="btn-secondary btn-small" hidden>Nạp lại mô hình</button>
         </div>
     </header>
     <main id="main" class="workspace">
         <div class="page-heading">
             <div>
-                <h1>So sánh Thực nghiệm: BM25 vs RAG (FAISS + T5)</h1>
-                <p>Đối chiếu trực quan giữa Truy hồi từ khóa cổ điển (BM25) và Hệ thống RAG nơ-ron (Dense Retrieval + Sinh đáp án).</p>
+                <h1>So sánh ba mô hình hỏi đáp</h1>
+                <p>Cùng một câu hỏi, cùng kho 90.667 đoạn Wikipedia. Phần cải tiến của Mô hình 3 được so sánh riêng ở cuối trang.</p>
             </div>
-            <div class="badge-cluster">
-                <span class="mode-badge mode-sparse">BM25 Sparse</span>
-                <span class="mode-badge-vs">vs</span>
-                <span class="mode-badge mode-dense">FAISS + T5-base</span>
+            <div class="badge-cluster" aria-hidden="true">
+                <span class="mode-badge mode-m1">Generator không retrieval</span>
+                <span class="mode-badge mode-m2">Retrieval-only</span>
+                <span class="mode-badge mode-m3">RAG</span>
             </div>
         </div>
-        <section class="pipeline" aria-label="Quy trình xử lý">
+
+        <section class="pipeline" aria-labelledby="pipeline-title">
             <div class="pipeline-caption">
-                <h2>Các bước và thời gian của nhánh BM25</h2>
-                <span id="pipeline-status-text" role="status">Sẵn sàng khi bạn đặt câu hỏi</span>
+                <h2 id="pipeline-title">Pipeline chung: chunking → embedding/index → retrieval → generation</h2>
+                <span id="pipeline-status" role="status">Chunking và lập chỉ mục đã làm sẵn (offline)</span>
             </div>
             <ol class="stepper-track">
-                <li class="step-node" id="node-stage-1">
-                    <span class="step-number">1</span>
-                    <div>
-                        <h3>Phân tích câu hỏi</h3>
-                        <p>Chuẩn hóa và tách từ khóa</p>
-                    </div>
-                    <span class="node-latency" id="lat-stage-1">—</span>
-                </li>
-                <li class="step-node" id="node-stage-2">
-                    <span class="step-number">2</span>
-                    <div>
-                        <h3>Xếp hạng BM25</h3>
-                        <p>Tính điểm từ khóa</p>
-                    </div>
-                    <span class="node-latency" id="lat-stage-2">—</span>
-                </li>
-                <li class="step-node" id="node-stage-3">
-                    <span class="step-number">3</span>
-                    <div>
-                        <h3>Chọn câu trích</h3>
-                        <p>Chọn câu nguyên văn</p>
-                    </div>
-                    <span class="node-latency" id="lat-stage-3">—</span>
-                </li>
-                <li class="step-node" id="node-stage-4">
-                    <span class="step-number">4</span>
-                    <div>
-                        <h3>Ghi nhận kết quả</h3>
-                        <p>Nguồn và thời gian xử lý</p>
-                    </div>
-                    <span class="node-latency" id="lat-stage-4">—</span>
-                </li>
+                <li class="step-node completed"><span class="step-number">1</span><div><h3>Chunking</h3><p>Đoạn 200 từ, chồng 40 từ</p></div></li>
+                <li class="step-node completed"><span class="step-number">2</span><div><h3>Embedding / Index</h3><p>MiniLM 384 chiều · FAISS</p></div></li>
+                <li class="step-node" id="step-retrieval"><span class="step-number">3</span><div><h3>Retrieval</h3><p>Dense tìm đoạn gần câu hỏi</p></div></li>
+                <li class="step-node" id="step-generation"><span class="step-number">4</span><div><h3>Generation</h3><p>T5 sinh hoặc DistilBERT trích</p></div></li>
             </ol>
         </section>
+
         <div class="workspace-grid">
-            <aside class="control-panel" aria-label="Đặt câu hỏi và cấu hình">
-                <form id="pipeline-form">
+            <aside class="control-panel" aria-label="Đặt câu hỏi và chọn câu mẫu">
+                <form id="question-form">
                     <div class="section-heading">
-                        <h2>Câu hỏi nghiên cứu</h2>
-                        <span class="small-tag">TriviaQA · EN</span>
+                        <h2>Câu hỏi</h2>
+                        <span class="small-tag">TriviaQA · tiếng Anh</span>
                     </div>
-                    <label class="sr-only" for="query-input">Nhập câu hỏi tiếng Anh</label>
-                    <textarea id="query-input" rows="3" maxlength="2000" placeholder="Ví dụ: In what year did Edward Vlll abdicate?" aria-describedby="query-help" required></textarea>
-                    <p id="query-help" class="field-help">Dữ liệu nguồn bằng tiếng Anh. Dùng câu hỏi tiếng Anh để có kết quả chính xác nhất.</p>
-                    
-                    <div class="option-toggle-group">
-                        <label class="checkbox-label" for="param-run-rag">
-                            <input type="checkbox" id="param-run-rag" checked>
-                            <span class="checkbox-text">Kích hoạt RAG (FAISS + T5-base)</span>
-                        </label>
-                        <span class="option-hint" id="rag-engine-hint" role="status">Đang kiểm tra trạng thái…</span>
-                        <button type="button" id="load-rag-button" class="text-button" hidden>Nạp mô hình RAG</button>
-                    </div>
-
-                    <label for="param-retrieval">Truy hồi cho RAG</label>
-                    <select id="param-retrieval" aria-describedby="retrieval-help">
-                        <option value="hybrid">Hybrid · ngữ nghĩa + từ khóa</option>
-                        <option value="dense">Dense · chỉ ngữ nghĩa</option>
-                    </select>
-                    <p class="field-help" id="retrieval-help">Hybrid kết hợp xếp hạng và ưu tiên từ khóa hiếm. Chọn Dense để đối chiếu.</p>
-
-                    <div class="topk-control">
-                        <label for="param-topk">Số đoạn truy hồi <span class="muted">(Top-K)</span></label>
-                        <output id="val-topk" for="param-topk">5</output>
-                    </div>
-                    <input type="range" id="param-topk" min="1" max="10" value="5">
-                    <div class="range-ends" aria-hidden="true"><span>1 đoạn</span><span>10 đoạn</span></div>
-                    
-                    <details class="advanced-settings">
-                        <summary>Tham số BM25 <span class="summary-hint">Nâng cao</span></summary>
-                        <div class="advanced-body">
-                            <div class="topk-control">
-                                <label for="param-k1">Độ bão hòa từ khóa <span class="muted">k₁</span></label>
-                                <output id="val-k1" for="param-k1">1.5</output>
-                            </div>
-                            <input type="range" id="param-k1" min="0.5" max="3" step="0.1" value="1.5">
-                            <p class="field-help">Tác động khi một từ xuất hiện nhiều lần.</p>
-                            <div class="topk-control">
-                                <label for="param-b">Chuẩn hóa độ dài <span class="muted">b</span></label>
-                                <output id="val-b" for="param-b">0.75</output>
-                            </div>
-                            <input type="range" id="param-b" min="0" max="1" step="0.05" value="0.75">
-                            <p class="field-help">Mức ảnh hưởng của độ dài đoạn tài liệu.</p>
-                            <button type="button" id="reset-params" class="text-button">Khôi phục mặc định</button>
-                        </div>
-                    </details>
-                    <button type="submit" id="btn-run" class="btn-primary">
+                    <label class="sr-only" for="question">Nhập câu hỏi tiếng Anh</label>
+                    <textarea id="question" rows="3" maxlength="2000" required aria-describedby="question-help"
+                              placeholder="Ví dụ: Tallahassee is the capital of which US state?"></textarea>
+                    <p id="question-help" class="field-help">Kho tài liệu là Wikipedia tiếng Anh. Câu hỏi thuộc tập dev sẽ được chấm đúng/sai tự động.</p>
+                    <button type="submit" id="run-button" class="btn-primary" disabled>
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-                        <span id="run-label">So sánh & Tìm bằng chứng</span>
+                        <span id="run-label">So sánh ba mô hình</span>
                         <span aria-hidden="true">→</span>
                     </button>
-                    <p class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> để chạy · Enter để xuống dòng</p>
+                    <p class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> để chạy</p>
                 </form>
+
                 <section class="sample-presets" aria-labelledby="sample-heading">
-                    <div class="section-heading">
-                        <h2 id="sample-heading">Câu hỏi mẫu tiêu biểu</h2>
-                    </div>
-                    <p class="field-help">Nhóm theo kết quả quan sát trong lần chạy trước; kết quả hiện tại có thể khác. Chọn câu hỏi rồi bấm chạy để đối chiếu.</p>
+                    <div class="section-heading"><h2 id="sample-heading">Câu hỏi mẫu theo trường hợp</h2></div>
+                    <p class="field-help" id="sample-source">Lấy từ tập dev. Dòng nhỏ dưới mỗi câu là kết quả khi đánh giá; bấm chạy để xem lại trực tiếp.</p>
                     <label for="sample-filter" class="field-help">Lọc trường hợp</label>
-                    <select id="sample-filter" aria-label="Lọc câu hỏi theo trường hợp">
-                        <option value="all">Tất cả trường hợp</option>
-                        <option value="correct">Lần trước trả lời đúng</option>
-                        <option value="generation">Có bằng chứng, sinh sai</option>
-                        <option value="missing">Lần trước thiếu từ khóa</option>
-                        <option value="context">Context chưa đủ hoặc sinh sai</option>
-                    </select>
-                    <div id="samples-list" class="samples-list" aria-live="polite">
-                        <p class="muted">Đang tải câu hỏi mẫu…</p>
-                    </div>
-                    <button type="button" id="sample-retry" class="text-button" hidden>Tải lại câu hỏi mẫu</button>
-                    <button type="button" id="samples-toggle" class="text-button" aria-expanded="false" hidden>Xem tất cả câu hỏi</button>
+                    <select id="sample-filter"><option value="all">Tất cả trường hợp</option></select>
+                    <div id="samples-list" class="samples-list" aria-live="polite"><p class="muted">Đang tải câu hỏi mẫu…</p></div>
                 </section>
+
                 <div class="corpus-info">
                     <span class="corpus-icon" aria-hidden="true">▤</span>
                     <div>
-                        <b>Kho tri thức TriviaQA</b>
-                        <p><span id="hdr-corpus">—</span> đoạn chunks · <span id="hdr-vocab">—</span> từ vựng</p>
-                        <p class="device-tag" id="hdr-device">Thiết bị: Đang kiểm tra…</p>
+                        <b>Kho tài liệu TriviaQA (Wikipedia)</b>
+                        <p id="corpus-counts">—</p>
+                        <p class="device-tag" id="device-tag">Thiết bị: —</p>
                     </div>
                 </div>
             </aside>
+
             <section id="results-panel" class="results-panel" aria-labelledby="results-heading" aria-busy="false">
                 <div class="results-header">
-                    <h2 id="results-heading" tabindex="-1">Kết quả So sánh Đối chiếu</h2>
-                    <span id="result-status" class="small-tag">Chưa có truy vấn</span>
+                    <h2 id="results-heading" tabindex="-1">Kết quả so sánh</h2>
+                    <span id="result-status" class="small-tag">Chưa có câu hỏi</span>
                 </div>
-                <div id="stale-notice" class="inline-notice" role="status" hidden>Câu hỏi hoặc tham số đã thay đổi. Chạy lại để cập nhật kết quả.</div>
-                
-                <!-- Trạng thái trống -->
+                <div id="stale-notice" class="inline-notice" role="status" hidden>Câu hỏi đã thay đổi. Bấm chạy để cập nhật kết quả.</div>
+
                 <div id="empty-state" class="empty-state">
                     <div class="document-illustration" aria-hidden="true">
                         <svg viewBox="0 0 112 112" fill="none">
@@ -187,198 +106,155 @@
                             <path d="m72 77 4 4 8-9" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <h3>Bắt đầu so sánh từ một câu hỏi</h3>
-                    <p>Chọn câu hỏi mẫu bên trái hoặc nhập câu hỏi của bạn.<br>BM25 chạy ngay. Khi mô hình RAG đã sẵn sàng, bật RAG để so sánh câu trả lời T5 với nguồn truy hồi.</p>
+                    <h3>Chọn một câu hỏi mẫu hoặc tự nhập câu hỏi</h3>
+                    <p id="empty-text">Mô hình đang được nạp tự động. Khi trạng thái là “Sẵn sàng”, bấm “So sánh ba mô hình”.</p>
                     <div class="empty-guide">
-                        <span>So sánh T5 Generator vs BM25</span>
-                        <span>Ghi nhận kết quả</span>
-                        <span>So sánh tài liệu Dense vs Sparse</span>
+                        <span>Ba mô hình chạy cùng một câu hỏi</span>
+                        <span>Chấm đúng/sai cho câu dev</span>
+                        <span>Phần cải tiến ở cuối</span>
                     </div>
                 </div>
 
-                <!-- Trạng thái đang tải -->
                 <div id="loading-state" class="loading-state" role="status" hidden>
-                    <p id="loading-text">Đang truy hồi vector FAISS và sinh câu trả lời bằng T5-base…</p>
+                    <p>Đang truy hồi đoạn văn và chạy ba mô hình…</p>
                     <div class="skeleton skeleton-short"></div>
-                    <div class="skeleton"></div>
                     <div class="skeleton"></div>
                     <div class="skeleton skeleton-medium"></div>
                     <div class="skeleton-block"></div>
                 </div>
 
-                <!-- Trạng thái không có kết quả -->
-                <div id="no-results" class="empty-state" hidden>
-                    <span class="empty-symbol" aria-hidden="true">⌕</span>
-                    <h3>Chưa tìm thấy đoạn phù hợp</h3>
-                    <p>Thử tên riêng, từ khóa cụ thể hoặc câu hỏi mẫu bằng tiếng Anh trong kho TriviaQA.</p>
-                </div>
-
-                <!-- Trạng thái lỗi -->
                 <div id="error-state" class="error-state" role="alert" hidden>
-                    <h3>Chưa thể hoàn tất truy vấn</h3>
+                    <h3>Chưa chạy được câu hỏi</h3>
                     <p id="error-message"></p>
                     <button type="button" id="retry-button" class="btn-secondary">Thử lại</button>
                 </div>
 
-                <!-- Nội dung kết quả so sánh -->
                 <div id="results-content" hidden>
                     <p id="result-query" class="result-query"></p>
                     <div class="result-metrics">
-                        <span id="badge-total-latency" class="metric">Tổng xử lý: —</span>
-                        <span id="badge-rag-latency" class="metric metric-neural">T5 Sinh câu: —</span>
-                        <span id="badge-coverage" class="metric">BM25 Khớp từ: —</span>
-                        <span id="badge-device" class="metric">Thiết bị: —</span>
+                        <span id="metric-latency" class="metric">Thời gian: —</span>
+                        <span id="metric-device" class="metric">Thiết bị: —</span>
                     </div>
+                    <div id="reference-box" class="reference-box" hidden>
+                        <span class="reference-label">Đáp án chuẩn (tập dev)</span>
+                        <strong id="reference-answer"></strong>
+                        <details>
+                            <summary>Các cách viết được chấp nhận</summary>
+                            <p id="reference-aliases" class="field-help"></p>
+                        </details>
+                        <p id="reference-note" class="field-help" hidden></p>
+                    </div>
+                    <p id="no-reference" class="field-help" hidden>Câu hỏi không thuộc tập dev nên không chấm đúng/sai tự động.</p>
 
-                    <!-- BẢNG 3 KHỐI SO SÁNH TRỰC DIỆN -->
+                    <h3 class="block-title">So sánh ba mô hình</h3>
                     <div class="comparison-grid">
-                        <!-- Khối 1: Hệ RAG nơ-ron (T5 + FAISS) -->
-                        <article class="model-card card-rag">
+                        <article class="model-card" data-system="generator_only">
                             <div class="model-card-header">
-                                <div class="card-title-group">
-                                    <span class="card-icon neural-icon">🤖</span>
-                                    <div class="card-title-text">
-                                        <h3>Hệ RAG Đầy Đủ</h3>
-                                        <span class="card-subtitle" id="rag-method-label">Hybrid + T5-base</span>
-                                    </div>
-                                </div>
-                                <span class="model-badge neural-badge">RAG Full</span>
+                                <div class="card-title-text"><h4>Mô hình 1 · Generator không retrieval</h4><span class="card-subtitle">T5 closed book</span></div>
+                                <span class="model-badge" id="badge-generator_only">—</span>
                             </div>
                             <div class="model-card-body">
-                                <div class="answer-label">Câu trả lời do T5 sinh ra:</div>
-                                <div class="generated-answer-box" id="rag-answer-box">—</div>
-                                
-                                <div class="contrast-row">
-                                    <span class="contrast-label">T5 không có ngữ cảnh:</span>
-                                    <strong class="contrast-val" id="rag-gen-only-box">—</strong>
-                                </div>
-                                <div class="contrast-row" id="extractive-row">
-                                    <span class="contrast-label">Trích xuất DistilBERT:</span>
-                                    <strong class="contrast-val" id="rag-extractive-box">—</strong>
-                                </div>
-                                <p class="result-caveat" id="rag-explanation">Sinh đáp án dựa trên ngữ cảnh từ FAISS.</p>
-                                <div class="card-stats">
-                                    <span id="rag-latency-stat">⏱ T5: —</span>
-                                    <span id="rag-retrieval-stat">🌐 FAISS: —</span>
-                                </div>
+                                <div class="answer-label">Câu trả lời</div>
+                                <div class="answer-box" id="answer-generator_only">—</div>
+                                <p class="score-line" id="score-generator_only"></p>
+                                <p class="pipe-line">Chunking, embedding/index, retrieval: <b>không dùng</b> · Generation: <b>T5 sinh từ câu hỏi</b></p>
+                                <details class="context-details"><summary>Đoạn văn mô hình đã đọc</summary><div class="contexts" id="context-generator_only">Không đọc đoạn nào: mô hình chỉ nhận câu hỏi.</div></details>
+                                <div class="card-stats"><span id="latency-generator_only">⏱ —</span></div>
                             </div>
                         </article>
-
-                        <!-- Khối 2: Baseline BM25 -->
-                        <article class="model-card card-bm25">
+                        <article class="model-card" data-system="retrieval_only">
                             <div class="model-card-header">
-                                <div class="card-title-group">
-                                    <span class="card-icon lexical-icon">📄</span>
-                                    <div class="card-title-text">
-                                        <h3>Hệ Baseline BM25</h3>
-                                        <span class="card-subtitle">Truy hồi từ khóa</span>
-                                    </div>
-                                </div>
-                                <span class="model-badge lexical-badge">BM25</span>
+                                <div class="card-title-text"><h4>Mô hình 2 · Retrieval-only (extractive)</h4><span class="card-subtitle">Dense + DistilBERT</span></div>
+                                <span class="model-badge" id="badge-retrieval_only">—</span>
                             </div>
                             <div class="model-card-body">
-                                <div class="answer-label">Câu trích nguyên văn:</div>
-                                <blockquote class="verbatim-answer-box" id="bm25-answer-box">—</blockquote>
-                                <div class="contrast-row">
-                                    <span class="contrast-label">Nguồn trích:</span>
-                                    <span class="contrast-val" id="bm25-source-ref">—</span>
-                                </div>
-                                <p class="result-caveat">Trích nguyên văn theo từ khóa, chưa phải đáp án tóm lược.</p>
-                                <div class="card-stats">
-                                    <span id="bm25-latency-stat">⏱ BM25: —</span>
-                                    <span id="bm25-coverage-stat">📊 Phủ từ: —</span>
-                                </div>
+                                <div class="answer-label">Câu trả lời (chép từ đoạn văn)</div>
+                                <div class="answer-box" id="answer-retrieval_only">—</div>
+                                <p class="score-line" id="score-retrieval_only"></p>
+                                <p class="pipe-line">Retrieval: <b>Dense lấy 3 đoạn</b> · Generation: <b>DistilBERT trích span</b></p>
+                                <details class="context-details"><summary>Đoạn văn mô hình đã đọc</summary><div class="contexts" id="context-retrieval_only">—</div></details>
+                                <div class="card-stats"><span id="latency-retrieval_only">⏱ —</span></div>
                             </div>
                         </article>
-
-                        <!-- Khối 3: Ground Truth -->
-                        <article class="model-card card-gt">
+                        <article class="model-card card-main" data-system="rag">
                             <div class="model-card-header">
-                                <div class="card-title-group">
-                                    <span class="card-icon gt-icon">🎯</span>
-                                    <div class="card-title-text">
-                                        <h3>Đáp án Tham Chiếu</h3>
-                                        <span class="card-subtitle">Nhãn chuẩn TriviaQA</span>
-                                    </div>
-                                </div>
-                                <span class="model-badge gt-badge" id="gt-match-badge">Ground Truth</span>
+                                <div class="card-title-text"><h4>Mô hình 3 · RAG</h4><span class="card-subtitle">Dense + T5</span></div>
+                                <span class="model-badge" id="badge-rag">—</span>
                             </div>
                             <div class="model-card-body">
-                                <div class="answer-label">Đáp án đúng trong dataset:</div>
-                                <div class="gt-answer-box" id="gt-answer-box">Chưa chọn câu hỏi mẫu</div>
-                                <div class="contrast-row">
-                                    <span class="contrast-label">Tài liệu chuẩn:</span>
-                                    <span class="contrast-val" id="gt-doc-box">—</span>
-                                </div>
-                                <p class="result-caveat" id="gt-explanation">So khớp chuỗi không phân biệt hoa/thường; không phải điểm EM/F1 trên tập test.</p>
-                                <div class="card-stats">
-                                    <span id="gt-status-stat">Đối chiếu tự động</span>
-                                </div>
+                                <div class="answer-label">Câu trả lời (T5 sinh từ đoạn văn)</div>
+                                <div class="answer-box" id="answer-rag">—</div>
+                                <p class="score-line" id="score-rag"></p>
+                                <p class="pipe-line">Retrieval: <b>Dense lấy 2 đoạn</b> · Generation: <b>T5 RAG sinh, tối đa 512 token</b></p>
+                                <details class="context-details"><summary>Đoạn văn mô hình đã đọc</summary><div class="contexts" id="context-rag">—</div></details>
+                                <div class="card-stats"><span id="latency-rag">⏱ —</span></div>
                             </div>
                         </article>
                     </div>
 
-                    <!-- SO SÁNH TÀI LIỆU NGUỒN: FAISS DENSE VS BM25 SPARSE -->
+                    <section class="improvement" aria-labelledby="improvement-title">
+                        <h3 class="block-title" id="improvement-title">Phần cải tiến: RAG so với RAG cải tiến (Mô hình 3 cải tiến)</h3>
+                        <p class="field-help">Bản cải tiến giữ chunking và embedding/index; retrieval lấy 30 đoạn Dense rồi reranker chọn 2 đoạn; generation dùng T5 được huấn luyện trên đoạn truy hồi.</p>
+                        <p id="improved-missing" class="inline-notice" hidden>Máy này chưa có checkpoint của bản cải tiến (reranker và T5 cải tiến), nên phần này không chạy.</p>
+                        <div class="comparison-grid two-up" id="improvement-grid">
+                            <article class="model-card">
+                                <div class="model-card-header">
+                                    <div class="card-title-text"><h4>Mô hình 3 · RAG</h4><span class="card-subtitle">Dense top 2 + T5 RAG</span></div>
+                                    <span class="model-badge" id="badge-rag-compare">—</span>
+                                </div>
+                                <div class="model-card-body">
+                                    <div class="answer-box" id="answer-rag-compare">—</div>
+                                    <p class="score-line" id="score-rag-compare"></p>
+                                </div>
+                            </article>
+                            <article class="model-card card-improved" data-system="improved">
+                                <div class="model-card-header">
+                                    <div class="card-title-text"><h4>RAG cải tiến (Mô hình 3 cải tiến)</h4><span class="card-subtitle">Dense 30 → reranker → top 2 + T5 cải tiến</span></div>
+                                    <span class="model-badge" id="badge-improved">—</span>
+                                </div>
+                                <div class="model-card-body">
+                                    <div class="answer-box" id="answer-improved">—</div>
+                                    <p class="score-line" id="score-improved"></p>
+                                    <details class="context-details"><summary>Đoạn văn mô hình đã đọc</summary><div class="contexts" id="context-improved">—</div></details>
+                                    <div class="card-stats"><span id="latency-improved">⏱ —</span></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="table-responsive" id="rerank-table-wrap" hidden>
+                            <table>
+                                <caption>Reranker sắp xếp lại 30 đoạn Dense (5 đoạn đầu sau khi xếp lại)</caption>
+                                <thead><tr><th scope="col">Hạng mới</th><th scope="col">Hạng Dense</th><th scope="col">Trang</th><th scope="col">Điểm reranker</th></tr></thead>
+                                <tbody id="rerank-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
                     <div class="sources-section">
                         <div class="sources-heading">
-                            <h3>Tài liệu nguồn đã truy hồi</h3>
-                            <div class="source-tabs" role="tablist">
-                                <button type="button" class="tab-btn active" id="tab-btn-faiss" role="tab" aria-selected="true" aria-controls="tab-pane-faiss">
-                                    <span id="neural-source-label">Nguồn cho RAG</span> (<span id="faiss-chunks-count">0</span>)
-                                </button>
-                                <button type="button" class="tab-btn" id="tab-btn-bm25" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-pane-bm25">
-                                    🔍 BM25 Sparse Search (<span id="bm25-chunks-count">0</span>)
-                                </button>
+                            <h3>Đoạn văn đã truy hồi</h3>
+                            <div class="source-tabs" role="tablist" aria-label="Danh sách đoạn văn">
+                                <button type="button" class="tab-btn active" id="tab-dense" role="tab" aria-selected="true" aria-controls="pane-dense">Dense top 5</button>
+                                <button type="button" class="tab-btn" id="tab-rerank" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-rerank">Sau reranker top 5</button>
                             </div>
                         </div>
-
-                        <!-- Pane 1: FAISS Dense Chunks (used by T5) -->
-                        <div class="tab-pane active" id="tab-pane-faiss" role="tabpanel" aria-labelledby="tab-btn-faiss" tabindex="0">
-                            <p class="field-help" id="neural-source-help">T5 dùng tối đa hai đoạn đầu, giới hạn tổng đầu vào 512 token. Cosine là độ tương đồng, không phải xác suất đúng.</p>
-                            <div id="faiss-chunks-list" class="chunks-list"></div>
+                        <div class="tab-pane" id="pane-dense" role="tabpanel" aria-labelledby="tab-dense" tabindex="0">
+                            <p class="field-help">Điểm là cosine giữa câu hỏi và đoạn văn, không phải xác suất đúng. Mô hình 2 đọc 3 đoạn đầu, Mô hình 3 đọc 2 đoạn đầu.</p>
+                            <div id="list-dense" class="chunks-list"></div>
                         </div>
-
-                        <!-- Pane 2: BM25 Sparse Chunks -->
-                        <div class="tab-pane" id="tab-pane-bm25" role="tabpanel" aria-labelledby="tab-btn-bm25" tabindex="0" hidden>
-                            <p class="field-help">Top đoạn xếp hạng theo điểm từ khóa BM25 (dựa trên tần suất TF-IDF).</p>
-                            <div id="bm25-chunks-list" class="chunks-list"></div>
+                        <div class="tab-pane" id="pane-rerank" role="tabpanel" aria-labelledby="tab-rerank" tabindex="0" hidden>
+                            <p class="field-help">Điểm do cross-encoder chấm lại. Mô hình 3 cải tiến đọc 2 đoạn đầu.</p>
+                            <div id="list-rerank" class="chunks-list"></div>
                         </div>
                     </div>
-
-                    <!-- CHI TIẾT KỸ THUẬT -->
-                    <details id="technical-details" class="technical-details">
-                        <summary>Chi tiết kỹ thuật & Phân tích BM25 <span class="summary-hint">Mở rộng</span></summary>
-                        <div class="technical-body">
-                            <h4>Từ khóa trong câu hỏi</h4>
-                            <div id="term-tags" class="term-tags"></div>
-                            
-                            <h4>Phân rã điểm BM25 của đoạn xếp hạng #1</h4>
-                            <div class="table-responsive">
-                                <table>
-                                    <caption>Đóng góp BM25 theo từng từ khóa</caption>
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Từ khóa</th>
-                                            <th scope="col">Số lần (TF)</th>
-                                            <th scope="col">IDF</th>
-                                            <th scope="col">Điểm BM25</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="breakdown-tbody"></tbody>
-                                </table>
-                            </div>
-                            <p class="field-help">Từ khớp trong câu trích BM25: <span id="span-matched-terms"></span></p>
-                        </div>
-                    </details>
                 </div>
                 <footer class="results-footer">
                     <span class="footer-dot" aria-hidden="true"></span>
-                    <span>Hệ thống RAG Đề tài 20: FAISS + T5 fine-tuned (tùy chọn) · BM25 IDF dương + trích câu</span>
+                    <span>Đúng/Sai theo official EM: chuẩn hóa chuỗi rồi so với đáp án chuẩn và các cách viết được chấp nhận.</span>
                 </footer>
             </section>
         </div>
         <footer class="page-footer">
-            <span>RAG Lab · Đồ án Hỏi–Đáp (Đề tài 20)</span>
+            <span>RAG Lab · Đồ án hỏi đáp RAG trên TriviaQA</span>
             <span>Tác giả: Đặng Đại Lợi (@ddloi)</span>
         </footer>
     </main>

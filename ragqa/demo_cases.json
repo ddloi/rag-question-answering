@@ -1,0 +1,255 @@
+{
+ "source": "Lần chạy đánh giá trên tập dev (official EM)",
+ "cases": [
+  {
+   "id": "qb_8111",
+   "case": "all_correct",
+   "label": "Cả ba mô hình đều đúng",
+   "question": "Tallahassee is the capital of which US state?",
+   "answer": "Florida",
+   "saved": {
+    "generator_only": {
+     "answer": "Florida",
+     "correct": true
+    },
+    "retrieval_only": {
+     "answer": "Florida",
+     "correct": true
+    },
+    "rag": {
+     "answer": "Florida",
+     "correct": true
+    },
+    "improved": {
+     "answer": "Florida",
+     "correct": true
+    }
+   }
+  },
+  {
+   "id": "qb_4391",
+   "case": "all_correct",
+   "label": "Cả ba mô hình đều đúng",
+   "question": "What is the medical term for high blood pressure?",
+   "answer": "Hypertension",
+   "saved": {
+    "generator_only": {
+     "answer": "Hypertension",
+     "correct": true
+    },
+    "retrieval_only": {
+     "answer": "Hypertension",
+     "correct": true
+    },
+    "rag": {
+     "answer": "Hypertension",
+     "correct": true
+    },
+    "improved": {
+     "answer": "Hypertension",
+     "correct": true
+    }
+   }
+  },
+  {
+   "id": "qb_5157",
+   "case": "all_correct",
+   "label": "Cả ba mô hình đều đúng",
+   "question": "Who created the Star Wars series of films?",
+   "answer": "George Lucas",
+   "saved": {
+    "generator_only": {
+     "answer": "George Lucas",
+     "correct": true
+    },
+    "retrieval_only": {
+     "answer": "George Lucas",
+     "correct": true
+    },
+    "rag": {
+     "answer": "George Lucas",
+     "correct": true
+    },
+    "improved": {
+     "answer": "George Lucas",
+     "correct": true
+    }
+   }
+  },
+  {
+   "id": "qb_4281",
+   "case": "only_rag",
+   "label": "Chỉ RAG đúng",
+   "question": "Elliot Carver is the villain in which James Bond film?",
+   "answer": "Tomorrow Never Dies",
+   "saved": {
+    "generator_only": {
+     "answer": "James Bond",
+     "correct": false
+    },
+    "retrieval_only": {
+     "answer": "Spectre",
+     "correct": false
+    },
+    "rag": {
+     "answer": "Tomorrow Never Dies",
+     "correct": true
+    },
+    "improved": {
+     "answer": "Tomorrow Never Dies",
+     "correct": true
+    }
+   }
+  },
+  {
+   "id": "qb_9568",
+   "case": "extractive_beats_rag",
+   "label": "Retrieval-only đúng, RAG sai",
+   "question": "In January 1973, who defeated Joe Frazier to win the Heavyweight World Boxing Championship?",
+   "answer": "George Foreman",
+   "saved": {
+    "generator_only": {
+     "answer": "Roberto Martinez",
+     "correct": false
+    },
+    "retrieval_only": {
+     "answer": "George Foreman",
+     "correct": true
+    },
+    "rag": {
+     "answer": "Jimmy Ellis",
+     "correct": false
+    },
+    "improved": {
+     "answer": "Muhammad Ali",
+     "correct": false
+    }
+   }
+  },
+  {
+   "id": "qb_6762",
+   "case": "only_generator",
+   "label": "Chỉ generator không retrieval đúng",
+   "question": "A ‘Beaver Moon’ is the first full moon which occurs during which month of the year?",
+   "answer": "November",
+   "saved": {
+    "generator_only": {
+     "answer": "November",
+     "correct": true
+    },
+    "retrieval_only": {
+     "answer": "",
+     "correct": false
+    },
+    "rag": {
+     "answer": "Lunar",
+     "correct": false
+    },
+    "improved": {
+     "answer": "January",
+     "correct": false
+    }
+   }
+  },
+  {
+   "id": "qb_9451",
+   "case": "all_wrong",
+   "label": "Cả ba sai: truy hồi trượt",
+   "question": "The Goya Gate is located at which European museum?",
+   "answer": "Prado Museum",
+   "saved": {
+    "generator_only": {
+     "answer": "Amsterdam",
+     "correct": false
+    },
+    "retrieval_only": {
+     "answer": "",
+     "correct": false
+    },
+    "rag": {
+     "answer": "Madrid",
+     "correct": false
+    },
+    "improved": {
+     "answer": "Rome",
+     "correct": false
+    }
+   }
+  },
+  {
+   "id": "qb_4219",
+   "case": "generation_error",
+   "label": "RAG sinh sai dù context có đáp án",
+   "question": "Who was British Prime Minister between Winston Churchill’s two terms in office?",
+   "answer": "Clement Attlee",
+   "saved": {
+    "generator_only": {
+     "answer": "David Cameron",
+     "correct": false
+    },
+    "retrieval_only": {
+     "answer": "Lord Beaverbrook",
+     "correct": false
+    },
+    "rag": {
+     "answer": "Herbert Morrison",
+     "correct": false
+    },
+    "improved": {
+     "answer": "Neville Chamberlain",
+     "correct": false
+    }
+   }
+  },
+  {
+   "id": "qb_7781",
+   "case": "improved_fixes",
+   "label": "Cải tiến sửa đúng câu RAG sai",
+   "question": "In our solar system, the sun is composed of mostly which gas?",
+   "answer": "Hydrogen",
+   "saved": {
+    "generator_only": {
+     "answer": "Nitrogen",
+     "correct": false
+    },
+    "retrieval_only": {
+     "answer": "helium",
+     "correct": false
+    },
+    "rag": {
+     "answer": "Helium",
+     "correct": false
+    },
+    "improved": {
+     "answer": "Hydrogen",
+     "correct": true
+    }
+   }
+  },
+  {
+   "id": "qb_6515",
+   "case": "improved_breaks",
+   "label": "Cải tiến làm sai câu RAG đúng",
+   "question": "How many legs does a ladybird have?",
+   "answer": "Six",
+   "saved": {
+    "generator_only": {
+     "answer": "Three",
+     "correct": false
+    },
+    "retrieval_only": {
+     "answer": "six",
+     "correct": true
+    },
+    "rag": {
+     "answer": "Six",
+     "correct": true
+    },
+    "improved": {
+     "answer": "18",
+     "correct": false
+    }
+   }
+  }
+ ]
+}

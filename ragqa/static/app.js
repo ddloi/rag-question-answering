@@ -1,495 +1,303 @@
-document.addEventListener("DOMContentLoaded", () => {
-    "use strict";
-    const $ = (id) => document.getElementById(id);
-    const form = $("pipeline-form"), query = $("query-input"), samplesList = $("samples-list");
-    const runRagCheckbox = $("param-run-rag");
-    const number = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 });
-    const percent = new Intl.NumberFormat("vi-VN", { style: "percent", maximumFractionDigits: 0 });
-    const sliders = ["topk", "k1", "b"].map((name) => ({ input: $(`param-${name}`), output: $(`val-${name}`) }));
-    const views = ["empty-state", "loading-state", "no-results", "error-state", "results-content"];
-    let busy = false, samples = [], showAll = false, completed = null, lastRequest = null;
-    let completedLabel = "Đã hoàn tất";
-    let infoTimer = null;
+'use strict';
+// One page: the three compared models side by side, the improved Model 3 below.
+const $ = id => document.getElementById(id);
+const SYSTEMS = ['generator_only', 'retrieval_only', 'rag'];
+const SHORT = {generator_only: 'Generator', retrieval_only: 'Retrieval-only', rag: 'RAG', improved: 'RAG cải tiến'};
+let ready = false, busy = false, available = false, autoLoadTried = false, polling = null;
+let cases = [], last = null, selectedCase = null;
 
-    function node(tag, className, text) {
-        const el = document.createElement(tag);
-        if (className) el.className = className;
-        if (text !== undefined) el.textContent = String(text);
-        return el;
-    }
+async function request(url, options = {}) {
+    const response = await fetch(url, options);
+    let data = null;
+    try { data = await response.json(); } catch { data = null; }
+    if (!response.ok) throw new Error(typeof data?.detail === 'string' ? data.detail : `Máy chủ trả lỗi ${response.status}. Kiểm tra log máy chủ rồi thử lại.`);
+    if (data === null) throw new Error('Máy chủ trả dữ liệu không đọc được. Tải lại trang rồi thử lại.');
+    return data;
+}
 
-    function view(id) {
-        views.forEach((name) => {
-            const el = $(name);
-            if (el) el.hidden = name !== id;
-        });
-    }
+function show(state) {
+    for (const id of ['empty-state', 'loading-state', 'error-state', 'results-content']) $(id).hidden = id !== state;
+    $('results-panel').setAttribute('aria-busy', String(state === 'loading-state'));
+}
 
-    function payload() {
-        return {
-            query: query.value.trim(),
-            top_k: Number($("param-topk").value),
-            k1: Number($("param-k1").value),
-            b: Number($("param-b").value),
-            run_rag: runRagCheckbox ? runRagCheckbox.checked : true,
-            retrieval_mode: $("param-retrieval").value
-        };
-    }
+function controls() {
+    $('run-button').disabled = !ready || busy;
+    $('question').disabled = busy;
+    $('sample-filter').disabled = busy;
+    document.querySelectorAll('.sample-button').forEach(b => { b.disabled = busy; });
+    $('run-label').textContent = busy ? 'Đang chạy…' : 'So sánh ba mô hình';
+}
 
-    function equal(a, b) {
-        return Boolean(a && b && a.query === b.query && a.top_k === b.top_k && a.k1 === b.k1 && a.b === b.b && a.run_rag === b.run_rag && a.retrieval_mode === b.retrieval_mode);
-    }
+function setModelState(text, dot) {
+    $('model-state').textContent = text;
+    $('model-dot').className = `status-dot ${dot}`;
+}
 
-    function setBusy(value) {
-        busy = value;
-        const disableList = [
-            query, $("btn-run"), $("reset-params"), $("samples-toggle"), $("sample-retry"), $("retry-button"),
-            runRagCheckbox, $("param-retrieval"), $("load-rag-button"), $("sample-filter"), ...sliders.map((x) => x.input), ...samplesList.querySelectorAll("button")
-        ].filter(Boolean);
-        disableList.forEach((el) => { el.disabled = value; });
-        $("run-label").textContent = value ? "Đang xử lý…" : "So sánh & Tìm bằng chứng";
-        $("results-panel").setAttribute("aria-busy", String(value));
-    }
-
-    function updateSelection() {
-        samplesList.querySelectorAll("button[data-question]").forEach((button) => {
-            const selected = button.dataset.question === query.value.trim();
-            button.classList.toggle("is-selected", selected);
-            button.setAttribute("aria-pressed", String(selected));
-        });
-    }
-
-    function edited() {
-        updateSelection();
-        const stale = Boolean(completed && !equal(payload(), completed));
-        $("stale-notice").hidden = !stale;
-        if (completed) $("result-status").textContent = stale ? "Kết quả của lần tìm trước" : completedLabel;
-    }
-
-    function highlight(target, text, terms) {
-        const value = String(text ?? ""), keywords = new Set((terms || []).map((x) => String(x).toLowerCase()));
-        const fragment = document.createDocumentFragment();
-        let cursor = 0;
-        for (const match of value.matchAll(/\b[a-zA-Z0-9_\-']+\b/g)) {
-            fragment.append(document.createTextNode(value.slice(cursor, match.index)));
-            fragment.append(keywords.has(match[0].toLowerCase()) ? node("mark", "keyword", match[0]) : document.createTextNode(match[0]));
-            cursor = match.index + match[0].length;
-        }
-        fragment.append(document.createTextNode(value.slice(cursor)));
-        target.replaceChildren(fragment);
-    }
-
-    async function json(url, options = {}) {
-        const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 60000);
-        try {
-            const response = await fetch(url, { ...options, signal: controller.signal });
-            let data;
-            try { data = await response.json(); }
-            catch { throw new Error("Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại."); }
-            if (!response.ok) {
-                if ([400, 422].includes(response.status)) throw new Error("Câu hỏi hoặc tham số chưa hợp lệ. Hãy kiểm tra lại rồi tìm lần nữa.");
-                throw new Error("Máy chủ chưa xử lý được yêu cầu. Hãy kiểm tra ứng dụng đang chạy và thử lại.");
-            }
-            return data;
-        } catch (error) {
-            if (error.name === "AbortError") throw new Error("Yêu cầu quá thời gian chờ (60s). Hãy thử lại.");
-            if (error instanceof TypeError) throw new Error("Không kết nối được máy chủ. Hãy kiểm tra ứng dụng đang chạy và thử lại.");
-            throw error;
-        } finally { clearTimeout(timer); }
-    }
-
-    async function loadInfo() {
-        clearTimeout(infoTimer);
-        try {
-            const data = await json("/api/pipeline/info");
-            $("hdr-corpus").textContent = number.format(data.total_chunks ?? 0);
-            $("hdr-vocab").textContent = number.format(data.vocabulary_size ?? 0);
-            $("bm25-state").textContent = `${number.format(data.total_chunks ?? 0)} chunks`;
-            $("retrieval-help").textContent = "Hybrid kết hợp xếp hạng và ưu tiên từ khóa hiếm. Chọn Dense để đối chiếu."
-                + (data.demo_only_corpus ? " Corpus demo có nguồn bổ sung; không dùng để chấm benchmark." : "");
-
-            const ragDot = $("rag-dot");
-            const ragState = $("rag-state");
-            const ragHint = $("rag-engine-hint");
-            const hdrDevice = $("hdr-device");
-            const loadButton = $("load-rag-button");
-            loadButton.hidden = data.rag_status === "ready" || data.rag_status === "loading" || !data.rag_available;
-            loadButton.disabled = busy;
-            loadButton.textContent = data.rag_status === "error" ? "Thử nạp lại RAG" : "Nạp mô hình RAG";
-
-            if (data.rag_status === "ready") {
-                ragDot.className = "status-dot online";
-                ragState.textContent = `Sẵn sàng (${data.rag_device || "CUDA"})`;
-                ragHint.textContent = `Mô hình nơ-ron hoạt động trên ${data.rag_device || "CUDA"}`;
-                hdrDevice.textContent = `Thiết bị: ${data.rag_device || "CUDA"}`;
-            } else if (data.rag_status === "loading") {
-                ragDot.className = "status-dot loading";
-                ragState.textContent = "Đang nạp mô hình…";
-                ragHint.textContent = "Đang tải T5 và FAISS vào bộ nhớ…";
-                hdrDevice.textContent = "Thiết bị: Đang khởi động…";
-                infoTimer = setTimeout(loadInfo, 3000);
-            } else if (data.rag_status === "error") {
-                ragDot.className = "status-dot offline";
-                ragState.textContent = "Nạp mô hình thất bại";
-                ragHint.textContent = data.rag_error || "Kiểm tra môi trường ML và mô hình local, sau đó thử nạp lại.";
-                hdrDevice.textContent = "Thiết bị: RAG chưa sẵn sàng";
-            } else {
-                ragDot.className = "status-dot offline";
-                ragState.textContent = data.rag_available ? "Sẵn sàng nạp khi chạy" : "Chưa cài đặt";
-                ragHint.textContent = data.rag_available ? "Nạp mô hình trước khi so sánh. BM25 có thể chạy ngay." : "Thiếu index, metadata hoặc checkpoint T5. Bạn vẫn có thể dùng BM25.";
-                hdrDevice.textContent = `Thiết bị: ${data.rag_device || "N/A"}`;
-            }
-        } catch {
-            $("bm25-state").textContent = "Mất kết nối";
-            $("rag-state").textContent = "Mất kết nối";
-            $("hdr-corpus").textContent = "—";
-            $("hdr-vocab").textContent = "—";
-        }
-    }
-
-    function renderSamples() {
-        samplesList.replaceChildren();
-        if (!samples.length) {
-            samplesList.append(node("p", "muted", "Chưa có câu hỏi mẫu. Bạn có thể nhập câu hỏi tiếng Anh ở trên."));
-            return;
-        }
-        const filter = $('sample-filter').value;
-        const filtered = filter === 'all' ? samples : samples.filter((sample) => sample.category === filter);
-        (showAll ? filtered : filtered.slice(0, 5)).forEach((sample) => {
-            const button = node("button", "sample-button");
-            button.type = "button";
-            button.dataset.question = sample.question;
-            button.disabled = busy;
-            const questionText = node("span", "sample-question", sample.question);
-            const arrow = node("span", "sample-arrow", "↑");
-            questionText.lang = "en";
-            arrow.setAttribute("aria-hidden", "true");
-            button.append(questionText, arrow);
-            if (sample.case_note) button.append(node('span', 'sample-case-note', sample.case_note));
-            button.addEventListener("click", () => {
-                if (busy) return;
-                query.value = sample.question;
-                query.setCustomValidity("");
-                edited();
-                query.focus();
-            });
-            samplesList.append(button);
-        });
-        $("samples-toggle").hidden = filtered.length <= 5;
-        $("samples-toggle").textContent = showAll ? "Thu gọn câu hỏi" : `Xem tất cả ${filtered.length} câu hỏi mẫu`;
-        $("samples-toggle").setAttribute("aria-expanded", String(showAll));
-        updateSelection();
-    }
-
-    async function loadSamples() {
-        $("sample-retry").hidden = true;
-        $("samples-toggle").hidden = true;
-        samplesList.replaceChildren(node("p", "muted", "Đang tải câu hỏi mẫu…"));
-        try {
-            const data = await json("/api/pipeline/samples");
-            samples = (Array.isArray(data.samples) ? data.samples : []).filter((s) => typeof s.question === "string" && s.question.trim());
-            renderSamples();
-        } catch {
-            samplesList.replaceChildren(node("p", "muted", "Chưa tải được câu hỏi mẫu."));
-            $("sample-retry").hidden = false;
-        }
-    }
-
-    function stepper(state, stages = []) {
-        for (let id = 1; id <= 4; id++) {
-            const stage = stages.find((s) => s.stage_id === id);
-            const el = $(`node-stage-${id}`);
-            const lat = $(`lat-stage-${id}`);
-            if (el) el.className = `step-node${state ? ` ${state}` : ""}`;
-            if (lat) {
-                lat.textContent = stage ? `${number.format(stage.latency_ms)} ms` : (state === "active" ? "Đang xử lý" : (state === "failed" ? "Lỗi" : "—"));
-            }
-        }
-    }
-
-    function renderChunkItem(chunk, terms, isDense = false) {
-        const details = node("details", `chunk-item${chunk.rank === 1 ? " top-rank" : ""}`);
-        const summary = node("summary");
-        const heading = node("span", "chunk-heading");
-        const content = node("div", "chunk-body");
-
-        heading.append(
-            node("span", "chunk-title", `${chunk.rank}. ${chunk.title || chunk.doc_id || "Tài liệu nguồn"}`),
-            node("span", "chunk-meta", `Tài liệu ${chunk.doc_id ?? "—"} · Đoạn ${chunk.chunk_id ?? "—"}`)
-        );
-
-        const scoreLabel = isDense
-            ? `Cosine: ${number.format(chunk.score)}${chunk.matched_anchor ? ' · Khớp từ hiếm' : ''}`
-            : `BM25: ${number.format(chunk.score)}`;
-        summary.append(heading, node("span", "chunk-score", scoreLabel));
-        content.lang = "en";
-        highlight(content, chunk.text, terms);
-        if (typeof chunk.source_url === 'string' && /^https:\/\/en\.wikipedia\.org\//.test(chunk.source_url)) {
-            const source = node('a', 'chunk-source-link', 'Xem tài liệu gốc trên Wikipedia');
-            source.href = chunk.source_url;
-            source.target = '_blank';
-            source.rel = 'noopener noreferrer';
-            content.append(node('br'), source);
-        }
-        details.append(summary, content);
-        return details;
-    }
-
-    function renderResult(data, request, elapsed) {
-        const result = data.result, stages = data.stages, rag = data.rag;
-        const s1 = stages.find((s) => s.stage_id === 1) || {}, s3 = stages.find((s) => s.stage_id === 3) || {};
-        const terms = s1.active_terms || [];
-        const bm25Chunks = result.top_chunks || [];
-        const faissChunks = (rag && rag.retrieved_chunks) ? rag.retrieved_chunks : [];
-        const latency = number.format(data.request_latency_ms ?? data.telemetry.total_pipeline_latency_ms);
-        const hybrid = rag?.retrieval_method === 'hybrid_rrf_anchor';
-        const method = hybrid ? "Hybrid" : "FAISS Dense";
-        $("rag-method-label").textContent = `${method} + T5-base`;
-        $("neural-source-label").textContent = method;
-        $("neural-source-help").textContent = (hybrid
-            ? `Xếp hạng kết hợp Dense và BM25 (RRF)${rag.anchor_term ? `, ưu tiên từ hiếm “${rag.anchor_term}”` : ''}. Điểm hiển thị là Cosine, không phải điểm xếp hạng kết hợp.`
-            : "Xếp hạng theo Cosine của FAISS.")
-            + " T5 dùng tối đa hai đoạn đầu, giới hạn 512 token. Độ tương đồng không bảo đảm đúng đáp án.";
-
-        $("result-query").textContent = request.query;
-        $("badge-total-latency").textContent = `Máy chủ: ${latency} ms · Toàn yêu cầu: ${number.format(elapsed)} ms`;
-        $("badge-device").textContent = rag?.available ? (rag.device_name || "CPU") : "BM25: CPU";
-
-        if (rag && rag.latency) {
-            $("badge-rag-latency").hidden = false;
-            $("badge-rag-latency").textContent = `T5 Sinh câu: ${number.format(rag.latency.generation_ms)} ms`;
+async function refresh() {
+    try {
+        const data = await request('/api/info');
+        available = data.available;
+        ready = data.status === 'ready';
+        if (ready) {
+            setModelState('Sẵn sàng', 'online');
+            $('empty-text').textContent = 'Chọn một câu hỏi mẫu bên trái hoặc nhập câu hỏi rồi bấm “So sánh ba mô hình”.';
+        } else if (data.status === 'loading') {
+            setModelState('Đang nạp…', 'loading');
+            $('empty-text').textContent = 'Đang nạp MiniLM, ba bản T5, DistilBERT và reranker. Lần đầu có thể mất khoảng một phút.';
+        } else if (data.status === 'error') {
+            setModelState('Lỗi khi nạp', 'offline');
+            $('empty-text').textContent = data.error || 'Chưa nạp được mô hình.';
+        } else if (!available) {
+            setModelState('Thiếu dữ liệu hoặc checkpoint', 'offline');
+            $('empty-text').textContent = 'Máy này chưa có đủ dữ liệu và checkpoint của ba mô hình. Xem README phần chuẩn bị artifact.';
         } else {
-            $("badge-rag-latency").hidden = true;
+            setModelState('Chưa nạp', '');
         }
-
-        const coverage = Number(s3.grounding_ratio);
-        $("badge-coverage").textContent = Number.isFinite(coverage) ? `${percent.format(Math.min(1, Math.max(0, coverage)))} phủ từ BM25` : "—";
-        $("pipeline-status-text").textContent = `BM25 · ${number.format(data.telemetry.total_pipeline_latency_ms)} ms`;
-        stepper("completed", stages);
-        $("stale-notice").hidden = true;
-
-        // 1. KHỐI RAG
-        if (rag && rag.available) {
-            $("rag-answer-box").textContent = rag.answer || "Không thể sinh đáp án.";
-            $("rag-gen-only-box").textContent = rag.generator_only_answer || "—";
-            $("rag-extractive-box").textContent = rag.extractive_answer || (rag.extractive_available ? "Không có span đáp án đạt ngưỡng" : "Chưa nạp mô hình DistilBERT");
-            $("rag-explanation").textContent = rag.missing_terms?.length
-                ? `Cảnh báo: kho không có từ khóa ${rag.missing_terms.join(', ')}. T5 vẫn sinh đáp án, nhưng cần kiểm tra nguồn và đáp án tham chiếu.`
-                : `Cosine ${number.format(rag.top_score)} · Ngưỡng ${number.format(rag.relevance_threshold ?? 0.25)}. Độ tương đồng không bảo đảm đáp án đúng.`;
-            $("rag-latency-stat").textContent = `⏱ T5: ${number.format(rag.latency.generation_ms)} ms`;
-            $("rag-retrieval-stat").textContent = `${method}: ${number.format(rag.latency.retrieval_ms)} ms`;
-        } else {
-            $("rag-answer-box").textContent = request.run_rag ? (rag?.error || "RAG chưa sẵn sàng.") : "RAG đã tắt cho truy vấn này.";
-            $("rag-explanation").textContent = rag?.is_loading ? "Chờ trạng thái Sẵn sàng, sau đó chạy lại câu hỏi để so sánh." : "Kết quả BM25 vẫn có thể kiểm tra độc lập.";
-            $("rag-gen-only-box").textContent = "—";
-            $("rag-extractive-box").textContent = "—";
-            $("rag-latency-stat").textContent = "—";
-            $("rag-retrieval-stat").textContent = "—";
-        }
-
-        // 2. KHỐI BM25
-        if (bm25Chunks.length) {
-            const snippet = String(result.top_snippet ?? "");
-            highlight($("bm25-answer-box"), snippet, terms);
-            $("bm25-source-ref").textContent = `Tài liệu ${result.grounded_doc_id ?? "—"} · Đoạn ${result.grounded_source_chunk ?? "—"}`;
-            $("bm25-coverage-stat").textContent = `📊 Phủ từ: ${percent.format(Math.min(1, Math.max(0, coverage)))}`;
-            $("bm25-latency-stat").textContent = `⏱ BM25: ${number.format(stages.find((s) => s.stage_id === 2)?.latency_ms ?? 0)} ms`;
-        } else {
-            $("bm25-answer-box").textContent = "Không tìm thấy đoạn phù hợp.";
-            $("bm25-source-ref").textContent = "—";
-            $("bm25-coverage-stat").textContent = "—";
-            $("bm25-latency-stat").textContent = "—";
-        }
-
-        // 3. KHỐI GROUND TRUTH
-        const reference = data.reference || samples.find((s) => s.question.trim().toLowerCase() === request.query.trim().toLowerCase());
-        const matchBadge = $("gt-match-badge");
-        if (reference) {
-            const gtAnswer = reference.ground_truth || "";
-            $("gt-answer-box").textContent = gtAnswer;
-            $("gt-doc-box").textContent = reference.doc_id || "—";
-            
-            // This is only a normalized text comparison, not a dataset EM score.
-            const ragAnsNorm = (rag?.answer || "").trim().toLowerCase();
-            const gtNorm = gtAnswer.trim().toLowerCase();
-            if (!rag?.available || !rag.is_grounded) {
-                matchBadge.textContent = "Chưa đối chiếu T5";
-                matchBadge.className = "model-badge lexical-badge";
-            } else if (ragAnsNorm && gtNorm && ragAnsNorm === gtNorm) {
-                matchBadge.textContent = "Khớp chuỗi đáp án";
-                matchBadge.className = "model-badge match-success";
-            } else {
-                matchBadge.textContent = "Khác chuỗi tham chiếu";
-                matchBadge.className = "model-badge match-diff";
-            }
-        } else {
-            $("gt-answer-box").textContent = "Câu hỏi tự nhập (Chưa có nhãn test)";
-            $("gt-doc-box").textContent = "—";
-            matchBadge.textContent = "Tự nhập";
-            matchBadge.className = "model-badge lexical-badge";
-        }
-
-        // 4. DANH SÁCH CHUNKS: FAISS & BM25
-        const faissList = $("faiss-chunks-list");
-        faissList.replaceChildren();
-        $("faiss-chunks-count").textContent = String(faissChunks.length);
-        if (faissChunks.length) {
-            faissChunks.forEach((c) => faissList.append(renderChunkItem(c, terms, true)));
-        } else {
-            faissList.append(node("p", "muted", "Không có đoạn truy hồi FAISS."));
-        }
-
-        const bm25List = $("bm25-chunks-list");
-        bm25List.replaceChildren();
-        $("bm25-chunks-count").textContent = String(bm25Chunks.length);
-        if (bm25Chunks.length) {
-            bm25Chunks.forEach((c) => bm25List.append(renderChunkItem(c, terms, false)));
-        } else {
-            bm25List.append(node("p", "muted", "Không có đoạn truy hồi BM25."));
-        }
-        selectSource(faissChunks.length ? "faiss" : "bm25");
-
-        // 5. TECHNICAL DETAILS
-        $("span-matched-terms").textContent = (s3.matched_terms || []).join(", ") || "Không có";
-        $("term-tags").replaceChildren(...(s1.term_analysis || []).map((item) =>
-            node("span", `term-tag${item.is_stopword ? " stopword" : ""}`, `${item.term} · IDF ${number.format(item.idf)}`)
-        ));
-
-        $("breakdown-tbody").replaceChildren();
-        if (bm25Chunks.length && bm25Chunks[0].score_breakdown) {
-            for (const item of bm25Chunks[0].score_breakdown) {
-                const row = node("tr"), term = node("th", "", item.term);
-                term.scope = "row";
-                row.append(term, node("td", "", number.format(item.tf)), node("td", "", number.format(item.idf)), node("td", "score-value", number.format(item.term_score)));
-                $("breakdown-tbody").append(row);
-            }
-        }
-
-        completed = { ...request };
-        completedLabel = rag?.available ? "Đã hoàn tất so sánh" : "Đã có kết quả BM25";
-        $("result-status").textContent = completedLabel;
-        view("results-content");
-        if (window.matchMedia("(max-width: 900px)").matches) $("results-heading").focus();
+        $('load-button').hidden = data.status !== 'error';
+        $('device-tag').textContent = `Thiết bị: ${data.device || (ready ? '—' : 'chưa nạp')}`;
+        const c = data.counts || {};
+        $('corpus-counts').textContent = c.documents
+            ? `${c.documents.toLocaleString('vi-VN')} trang · ${c.chunks.toLocaleString('vi-VN')} đoạn · dev ${c.dev} câu`
+            : '—';
+        $('improved-missing').hidden = data.improved_available;
+        if (!cases.length && data.cases?.length) { cases = data.cases; buildFilter(); showCases(); }
+        else if (!data.cases?.length) $('samples-list').textContent = 'Chưa có danh sách câu hỏi mẫu.';
+        if (available && data.status === 'idle' && !autoLoadTried) { autoLoadTried = true; await load(); return; }
+        if (data.status === 'loading') { if (!polling) polling = setInterval(refresh, 3000); }
+        else if (polling) { clearInterval(polling); polling = null; }
+        controls();
+    } catch (e) {
+        setModelState('Mất kết nối', 'offline');
+        $('empty-text').textContent = `Không đọc được trạng thái máy chủ: ${e.message}`;
     }
+}
 
-    async function execute(request = payload()) {
-        if (busy) return;
-        if (!request.query) {
-            query.setCustomValidity("Vui lòng nhập câu hỏi trước khi tìm.");
-            query.reportValidity();
-            query.focus();
-            return;
-        }
-        query.setCustomValidity("");
-        lastRequest = { ...request };
-        completed = null;
-        setBusy(true);
-        view("loading-state");
-        $("result-status").textContent = request.run_rag ? "Đang xử lý RAG & BM25…" : "Đang truy hồi BM25…";
-        $("loading-text").textContent = request.run_rag ? "Đang truy hồi và đối chiếu; thời gian phụ thuộc CPU/GPU." : "Đang tìm đoạn nguồn theo từ khóa BM25…";
-        $("pipeline-status-text").textContent = "Đang xử lý truy vấn…";
-        $("stale-notice").hidden = true;
-        stepper("active");
+async function load() {
+    $('load-button').disabled = true;
+    try { await request('/api/load', {method: 'POST'}); }
+    catch (e) { setModelState('Lỗi khi nạp', 'offline'); $('empty-text').textContent = e.message; }
+    finally { $('load-button').disabled = false; }
+    await refresh();
+}
 
-        try {
-            const start = performance.now();
-            const data = await json("/api/pipeline/execute", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(request)
-            });
-            if (!data.result || !Array.isArray(data.stages)) throw new Error("Kết quả từ máy chủ chưa đúng định dạng.");
-            renderResult(data, request, performance.now() - start);
-            loadInfo();
-        } catch (error) {
-            $("error-message").textContent = error.message;
-            $("result-status").textContent = "Chưa hoàn tất";
-            $("pipeline-status-text").textContent = "Truy vấn chưa hoàn tất";
-            stepper("failed");
-            view("error-state");
-            loadInfo();
-        } finally {
-            setBusy(false);
-        }
+function buildFilter() {
+    const filter = $('sample-filter');
+    filter.replaceChildren(new Option('Tất cả trường hợp', 'all'));
+    for (const label of [...new Set(cases.map(c => c.label))]) {
+        const n = cases.filter(c => c.label === label).length;
+        filter.add(new Option(n > 1 ? `${label} (${n} câu)` : label, label));
     }
+}
 
-    // Source Tabs handling
-    const tabFaiss = $("tab-btn-faiss");
-    const tabBm25 = $("tab-btn-bm25");
-    const paneFaiss = $("tab-pane-faiss");
-    const paneBm25 = $("tab-pane-bm25");
-
-    function selectSource(name) {
-        const faiss = name === "faiss";
-        for (const [tab, selected] of [[tabFaiss, faiss], [tabBm25, !faiss]]) {
-            tab.classList.toggle("active", selected);
-            tab.setAttribute("aria-selected", String(selected));
-            tab.tabIndex = selected ? 0 : -1;
-        }
-        paneFaiss.hidden = !faiss;
-        paneBm25.hidden = faiss;
-    }
-
-    if (tabFaiss && tabBm25 && paneFaiss && paneBm25) {
-        tabFaiss.addEventListener("click", () => selectSource("faiss"));
-        tabBm25.addEventListener("click", () => selectSource("bm25"));
-        [tabFaiss, tabBm25].forEach((tab) => tab.addEventListener("keydown", (event) => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-            event.preventDefault();
-            const next = event.key === "Home" ? tabFaiss : event.key === "End" ? tabBm25 : tab === tabFaiss ? tabBm25 : tabFaiss;
-            selectSource(next === tabFaiss ? "faiss" : "bm25");
-            next.focus();
-        }));
-    }
-
-    runRagCheckbox.addEventListener("change", edited);
-    $("param-retrieval").addEventListener("change", edited);
-    $("load-rag-button").addEventListener("click", async () => {
-        $("load-rag-button").disabled = true;
-        try {
-            await json("/api/rag/load", { method: "POST" });
-            await loadInfo();
-        } catch (error) {
-            $("rag-engine-hint").textContent = error.message;
-        } finally { $("load-rag-button").disabled = false; }
+function outcomeLine(saved) {
+    const line = document.createElement('span');
+    line.className = 'sample-outcome';
+    line.append('Khi đánh giá: ');
+    ['generator_only', 'retrieval_only', 'rag', 'improved'].forEach((key, i) => {
+        if (!saved[key]) return;
+        if (i) line.append(' · ');
+        const mark = document.createElement('span');
+        mark.className = saved[key].correct ? 'ok' : 'ko';
+        mark.textContent = `${SHORT[key]} ${saved[key].correct ? '✓' : '✗'}`;
+        mark.title = `Trả lời: ${saved[key].answer || '(rỗng)'}`;
+        line.append(mark);
     });
+    return line;
+}
 
-    sliders.forEach(({ input, output }) => {
-        output.textContent = number.format(Number(input.value));
-        input.addEventListener("input", () => {
-            output.textContent = number.format(Number(input.value));
-            edited();
+function showCases() {
+    const box = $('samples-list');
+    box.replaceChildren();
+    const filter = $('sample-filter').value;
+    for (const item of cases.filter(c => filter === 'all' || c.label === filter)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sample-button' + (selectedCase === item.id ? ' is-selected' : '');
+        const tag = document.createElement('span'); tag.className = 'sample-case'; tag.textContent = item.label;
+        const q = document.createElement('span'); q.className = 'sample-question'; q.textContent = item.question;
+        b.append(tag, q, outcomeLine(item.saved));
+        b.addEventListener('click', () => {
+            selectedCase = item.id;
+            $('question').value = item.question;
+            showCases();
+            stale();
+            if (ready && !busy) run(); else $('question').focus();
         });
-    });
+        box.append(b);
+    }
+    controls();
+}
 
-    $("reset-params").addEventListener("click", () => {
-        if (busy) return;
-        sliders.forEach(({ input, output }, i) => {
-            input.value = String([5, 1.5, 0.75][i]);
-            output.textContent = number.format(Number(input.value));
-        });
-        edited();
-    });
+function stale() {
+    $('stale-notice').hidden = !last || $('question').value.trim() === last.query;
+}
 
-    query.addEventListener("input", () => { query.setCustomValidity(""); edited(); });
-    query.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.isComposing) {
-            event.preventDefault();
-            form.requestSubmit();
+function setBadge(id, scores) {
+    const badge = $(id);
+    badge.className = 'model-badge';
+    if (!scores) { badge.textContent = 'Chưa có nhãn'; return; }
+    const ok = scores.official.em === 1;
+    badge.textContent = ok ? 'Đúng' : 'Sai';
+    badge.classList.add(ok ? 'is-correct' : 'is-wrong');
+}
+
+function fillAnswer(id, result, emptyText) {
+    const box = $(id);
+    box.classList.toggle('is-empty', !result.answer);
+    box.textContent = result.answer || emptyText;
+}
+
+function scoreText(scores) {
+    if (!scores) return 'Không chấm (câu hỏi ngoài tập dev)';
+    const o = scores.official;
+    return `Official EM ${o.em} · F1 ${(100 * o.f1).toFixed(1)}%`;
+}
+
+function fillContexts(id, passages) {
+    const box = $(id);
+    box.replaceChildren();
+    if (!passages?.length) { box.textContent = 'Không có đoạn văn nào.'; return; }
+    passages.forEach((p, i) => {
+        const div = document.createElement('div'); div.className = 'ctx';
+        const title = document.createElement('b');
+        title.textContent = `Đoạn ${i + 1} · ${(p.visible_heading || p.title || '').replace(/^Source \[\d+\] \| /, '').trim() || p.title}`;
+        const text = document.createElement('span');
+        text.textContent = p.text || '(chỉ còn tiêu đề sau giới hạn 512 token)';
+        div.append(title, text);
+        box.append(div);
+    });
+}
+
+function chunkList(id, passages, readCount, scoreName) {
+    const list = $(id);
+    list.replaceChildren();
+    for (const p of passages || []) {
+        const item = document.createElement('details');
+        item.className = 'chunk-item' + (p.rank <= readCount ? ' is-read' : '');
+        const summary = document.createElement('summary');
+        const heading = document.createElement('span'); heading.className = 'chunk-heading';
+        const title = document.createElement('span'); title.className = 'chunk-title'; title.textContent = `${p.rank}. ${p.title}`;
+        const meta = document.createElement('span'); meta.className = 'chunk-meta';
+        meta.textContent = p.dense_rank ? `Hạng Dense trước khi xếp lại: ${p.dense_rank}` : (p.rank <= readCount ? 'Được mô hình đọc' : 'Không được đưa vào mô hình');
+        heading.append(title, meta);
+        const score = document.createElement('span'); score.className = 'chunk-score';
+        score.textContent = `${scoreName} ${p.score.toFixed(4)}`;
+        summary.append(heading, score);
+        const body = document.createElement('div'); body.className = 'chunk-body'; body.textContent = p.text;
+        item.append(summary, body);
+        list.append(item);
+    }
+    if (!list.children.length) list.textContent = 'Không có dữ liệu.';
+}
+
+function render(data, seconds, device) {
+    last = data;
+    $('result-query').textContent = data.query;
+    $('metric-latency').textContent = `Thời gian: ${seconds.toFixed(1)} giây`;
+    $('metric-device').textContent = `Thiết bị: ${device || '—'}`;
+    const ref = data.reference;
+    $('reference-box').hidden = !ref;
+    $('no-reference').hidden = !!ref;
+    if (ref) {
+        $('reference-answer').textContent = ref.answer;
+        $('reference-aliases').textContent = ref.official_answer_aliases.join('; ');
+        $('reference-note').hidden = !ref.audit_note;
+        $('reference-note').textContent = ref.audit_note || '';
+    }
+    const empty = {generator_only: 'Không có câu trả lời', retrieval_only: 'Không có span nào đạt ngưỡng (trả rỗng)', rag: 'Không có câu trả lời'};
+    for (const key of SYSTEMS) {
+        const result = data.systems[key];
+        fillAnswer(`answer-${key}`, result, empty[key]);
+        setBadge(`badge-${key}`, result.scores);
+        $(`score-${key}`).textContent = scoreText(result.scores);
+        $(`latency-${key}`).textContent = `⏱ ${(result.latency_ms / 1000).toFixed(2)} giây`;
+        if (key !== 'generator_only') fillContexts(`context-${key}`, result.used_passages);
+    }
+    const rag = data.systems.rag, improved = data.systems.improved;
+    fillAnswer('answer-rag-compare', rag, empty.rag);
+    setBadge('badge-rag-compare', rag.scores);
+    $('score-rag-compare').textContent = scoreText(rag.scores);
+    $('improvement-grid').hidden = !improved;
+    $('rerank-table-wrap').hidden = !data.retrieval.rerank;
+    $('improved-missing').hidden = !!improved;
+    if (improved) {
+        fillAnswer('answer-improved', improved, empty.rag);
+        setBadge('badge-improved', improved.scores);
+        $('score-improved').textContent = scoreText(improved.scores);
+        $('latency-improved').textContent = `⏱ ${(improved.latency_ms / 1000).toFixed(2)} giây`;
+        fillContexts('context-improved', improved.used_passages);
+    }
+    const body = $('rerank-body');
+    body.replaceChildren();
+    for (const p of data.retrieval.rerank || []) {
+        const tr = document.createElement('tr');
+        if (p.rank <= 2) tr.className = 'is-read';
+        for (const value of [p.rank, p.dense_rank, p.title, p.score.toFixed(2)]) {
+            const td = document.createElement('td'); td.textContent = value; tr.append(td);
         }
-    });
+        body.append(tr);
+    }
+    chunkList('list-dense', data.retrieval.dense, 3, 'cosine');
+    chunkList('list-rerank', data.retrieval.rerank, 2, 'điểm');
+    $('tab-rerank').disabled = !data.retrieval.rerank;
+    selectTab('dense');
+    $('result-status').textContent = ref ? 'Câu hỏi dev · có chấm điểm' : 'Câu hỏi tự nhập';
+    stale();
+}
 
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        execute();
-    });
+async function run() {
+    const query = $('question').value.trim();
+    if (busy || !ready || !query) return;
+    busy = true; controls(); show('loading-state');
+    $('step-retrieval').className = 'step-node active';
+    $('step-generation').className = 'step-node active';
+    $('pipeline-status').textContent = 'Đang truy hồi và sinh câu trả lời…';
+    const start = performance.now();
+    try {
+        const data = await request('/api/execute', {
+            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query})});
+        render(data, (performance.now() - start) / 1000, $('device-tag').textContent.replace('Thiết bị: ', ''));
+        show('results-content');
+        $('step-retrieval').className = 'step-node completed';
+        $('step-generation').className = 'step-node completed';
+        $('pipeline-status').textContent = 'Đã chạy xong cả bốn bước';
+        if (innerWidth < 900) $('results-heading').focus();
+    } catch (e) {
+        $('error-message').textContent = e.message;
+        show('error-state');
+        $('step-retrieval').className = 'step-node';
+        $('step-generation').className = 'step-node';
+        $('pipeline-status').textContent = 'Lần chạy chưa hoàn tất';
+        $('result-status').textContent = 'Có lỗi';
+    } finally {
+        busy = false; controls();
+    }
+}
 
-    $("retry-button").addEventListener("click", () => execute(equal(payload(), lastRequest) ? lastRequest : payload()));
-    $("samples-toggle").addEventListener("click", () => { if (!busy) { showAll = !showAll; renderSamples(); } });
-    $('sample-filter').addEventListener('change', () => { showAll = false; renderSamples(); });
-    $("sample-retry").addEventListener("click", () => { if (!busy) loadSamples(); });
+function selectTab(name) {
+    for (const key of ['dense', 'rerank']) {
+        const on = key === name;
+        $(`tab-${key}`).classList.toggle('active', on);
+        $(`tab-${key}`).setAttribute('aria-selected', String(on));
+        $(`tab-${key}`).tabIndex = on ? 0 : -1;
+        $(`pane-${key}`).hidden = !on;
+    }
+}
 
-    view("empty-state");
-    loadInfo();
-    loadSamples();
+$('question-form').addEventListener('submit', e => { e.preventDefault(); run(); });
+$('question').addEventListener('input', () => { selectedCase = null; stale(); });
+$('question').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });
+$('sample-filter').addEventListener('change', showCases);
+$('retry-button').addEventListener('click', run);
+$('load-button').addEventListener('click', load);
+$('tab-dense').addEventListener('click', () => selectTab('dense'));
+$('tab-rerank').addEventListener('click', () => selectTab('rerank'));
+document.querySelector('.source-tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next = $('tab-dense').classList.contains('active') && !$('tab-rerank').disabled ? 'rerank' : 'dense';
+    selectTab(next);
+    $(`tab-${next}`).focus();
+});
+refresh();
