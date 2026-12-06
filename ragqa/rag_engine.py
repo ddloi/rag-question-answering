@@ -26,7 +26,7 @@ class RAGNeuralEngine:
       - Relevance gating (threshold filtering to prevent false-confidence hallucination)
     """
 
-    def __init__(self, data_dir: Path = DATA_DIR, model_dir: Path = MODEL_DIR):
+    def __init__(self, data_dir: Path = DATA_DIR, model_dir: Path = MODEL_DIR) -> None:
         self.data_dir = Path(data_dir)
         self.model_dir = Path(model_dir)
         self.device = "cpu"
@@ -59,7 +59,7 @@ class RAGNeuralEngine:
                 and (self.model_dir / "tokenizer_config.json").is_file()
                 and any((self.model_dir / name).is_file() for name in ("tokenizer.json", "spiece.model")))
 
-    def load_sync(self):
+    def load_sync(self) -> None:
         """Synchronously load embedding model, FAISS index, and T5 generator."""
         if self.is_loaded:
             return
@@ -138,11 +138,12 @@ class RAGNeuralEngine:
                 self.embed_model = self.index = self.tokenizer = self.generator = None
                 self.qa_tokenizer = self.qa_model = None
                 self.metadata = []
+                self._chunk_positions = {}
                 logger.exception(f"[RAGNeuralEngine] Failed to load: {exc}")
             finally:
                 self.is_loading = False
 
-    def load_in_background(self):
+    def load_in_background(self) -> None:
         """Kick off background loading thread."""
         with self._start_lock:
             if not self.is_loaded and not self.is_loading and self.is_available():
@@ -156,8 +157,13 @@ class RAGNeuralEngine:
                     self.is_loading = False
                     raise
 
-    def retrieve(self, question: str, top_k: int = 5, sparse_candidates=None,
-                 anchor_term=None) -> List[Dict[str, Any]]:
+    def retrieve(
+        self,
+        question: str,
+        top_k: int = 5,
+        sparse_candidates: Optional[List[Dict[str, Any]]] = None,
+        anchor_term: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
         """Dense retrieval using all-MiniLM-L6-v2 and FAISS IndexFlatIP."""
         if not self.is_loaded:
             raise RuntimeError("RAG model is not loaded yet.")
@@ -302,8 +308,13 @@ class RAGNeuralEngine:
 
         return best_answer
 
-    def execute_rag(self, query: str, top_k: int = 5, sparse_candidates=None,
-                    anchor_term=None) -> Dict[str, Any]:
+    def execute_rag(
+        self,
+        query: str,
+        top_k: int = 5,
+        sparse_candidates: Optional[List[Dict[str, Any]]] = None,
+        anchor_term: Optional[str] = None,
+    ) -> Dict[str, Any]:
         """Execute dense retrieval and generation, returning full comparison data."""
         if not self.is_loaded:
             return {
@@ -319,8 +330,13 @@ class RAGNeuralEngine:
         finally:
             self._inference_lock.release()
 
-    def _execute_loaded(self, query: str, top_k: int, sparse_candidates=None,
-                        anchor_term=None) -> Dict[str, Any]:
+    def _execute_loaded(
+        self,
+        query: str,
+        top_k: int,
+        sparse_candidates: Optional[List[Dict[str, Any]]] = None,
+        anchor_term: Optional[str] = None,
+    ) -> Dict[str, Any]:
 
         t_start = time.perf_counter()
 
@@ -375,7 +391,7 @@ class RAGNeuralEngine:
         }
 
 
-def rare_query_anchor(normalization, total_chunks):
+def rare_query_anchor(normalization: Dict[str, Any], total_chunks: int) -> Optional[str]:
     """A corpus-based heuristic; no reference answers or question-specific rules."""
     terms = sorted((row for row in normalization['term_analysis']
                     if row['active'] and row['df'] > 0 and len(row['term']) >= 3),

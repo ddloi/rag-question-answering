@@ -9,7 +9,7 @@ import json
 import sys
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--neural', action='store_true', help='Load the models and run one sample question; no downloads')
     args = parser.parse_args()
@@ -22,6 +22,8 @@ def main():
             for path in ('/', '/static/app.js', '/static/style.css', '/api/info'):
                 if client.get(path).status_code != 200:
                     raise RuntimeError(f'Endpoint failed: {path}')
+            if client.post('/api/execute', json={'query': '   '}).status_code != 422:
+                raise RuntimeError('Blank query validation check failed')
             info = client.get('/api/info').json()
         cases = info['cases']
         if not cases or any(not {'id', 'label', 'question', 'saved'} <= set(c) for c in cases):
@@ -32,7 +34,9 @@ def main():
             raise RuntimeError('Dataset or the two T5 checkpoints of research_v1 are missing')
         if args.neural:
             runtime = research_web.DemoRuntime()
-            sample = next(c for c in cases if c['saved'].get('improved')) if runtime.improved else cases[0]
+            if info['improved_available'] and runtime.improved is None:
+                raise RuntimeError('Improved Model 3 is marked available but failed to load')
+            sample = next((c for c in cases if c['saved'].get('improved')), cases[0]) if runtime.improved else cases[0]
             result = runtime.answer(sample['question'])
             answers = {k: v['answer'] for k, v in result['systems'].items()}
             saved = {k: v['answer'] for k, v in sample['saved'].items() if k in answers}

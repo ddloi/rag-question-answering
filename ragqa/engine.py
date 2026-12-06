@@ -33,7 +33,7 @@ class DeterministicPipelineEngine:
     the question. The confidence field is a lexical heuristic, not a calibrated
     probability of correctness.
     """
-    def __init__(self, data_dir: Path = DATA_DIR):
+    def __init__(self, data_dir: Path = DATA_DIR) -> None:
         self.data_dir = Path(data_dir)
         metadata_file = self.data_dir / "chunk_metadata.jsonl"
         
@@ -62,7 +62,7 @@ class DeterministicPipelineEngine:
         t_index = (time.perf_counter() - t0) * 1000
         print(f"[DeterministicEngine] BM25 Index built in {t_index:.2f} ms ({self.total_chunks} chunks).")
 
-    def _build_df_table(self):
+    def _build_df_table(self) -> None:
         self.doc_freqs = {}
         self.postings = {}
         for doc_idx, counts in enumerate(self.term_counts):

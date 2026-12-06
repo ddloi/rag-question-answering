@@ -28,14 +28,16 @@ app.include_router(router)
 
 
 @app.get('/')
-def index():
+def index() -> FileResponse:
     return FileResponse(STATIC_DIR / 'index.html')
 
 
-def main():
+def main() -> None:
     """Localhost only unless RAG_HOST is set (e.g. 0.0.0.0 inside a container)."""
     host = os.environ.get('RAG_HOST', '127.0.0.1')
     port = int(os.environ.get('RAG_PORT', '8001'))
+    if not 1 <= port <= 65535:
+        raise ValueError(f'RAG_PORT must be between 1 and 65535, got {port}')
     uvicorn.run(app, host=host, port=port, reload=False)
 
 
