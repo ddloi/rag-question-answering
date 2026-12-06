@@ -6,6 +6,7 @@ from ragqa.paths import PROJECT_ROOT
 from .verify_dataset import digest
 
 
+# Đóng gói snapshot mã/cấu hình cho run mới và trả SHA256; nếu đã tồn tại thì trả hash tệp cũ.
 def source_snapshot(destination):
     if destination.exists():
         return digest(destination)
@@ -17,6 +18,7 @@ def source_snapshot(destination):
     return digest(destination)
 
 
+# Tạo hash logic ổn định từ các bản ghi JSON, phục vụ đối chiếu dữ liệu.
 def records_sha256(records):
     """Platform-independent record identity (including text), separate from file SHA."""
     hasher = hashlib.sha256()

@@ -14,23 +14,28 @@ from .verify_dataset import digest, read_jsonl, write_jsonl
 from .research_artifacts import records_sha256
 
 
+# Chuẩn hóa Unicode, chữ hoa/thường và khoảng trắng để so sánh câu hỏi trùng; không sửa nội dung câu hỏi được lưu.
 def question_key(text):
     return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
 
 
+# Đọc cấu hình dataset, model và tham số từ configs/research_v1.json.
 def load_config(path=None):
     path = resolve_project_path(path or 'configs/research_v1.json')
     return json.loads(path.read_text(encoding='utf8')), path
 
 
+# Ghi đối tượng thành JSON UTF-8 để lưu cấu hình hoặc manifest.
 def json_write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 
 
+# Tạo ID ổn định từ hash văn bản; dùng để nhận diện document hoặc chunk theo nội dung.
 def stable_id(prefix, text):
     return prefix + hashlib.sha256(text.encode('utf8')).hexdigest()[:24]
 
 
+# Kiểm tra ID và câu hỏi chuẩn hóa không trùng giữa train, dev, test.
 def validate_disjoint(splits):
     ids, questions = set(), set()
     for name, rows in splits.items():
@@ -41,6 +46,7 @@ def validate_disjoint(splits):
             ids.add(row['id']); questions.add(qkey)
 
 
+# Đọc từng mẫu TriviaQA theo revision; bỏ mẫu trùng/thiếu, ghi cache nguồn và trả về các mẫu đủ điều kiện.
 def collect_source(config, split, count, excluded_ids, excluded_questions, destination, excluded_hashes=()):
     """Resume append-only raw recovery; selection never inspects answer correctness."""
     rows = read_jsonl(destination) if destination.exists() else []
@@ -79,9 +85,13 @@ def collect_source(config, split, count, excluded_ids, excluded_questions, desti
     raise ValueError(f'Insufficient eligible questions in {split}: {len(rows)}/{count}')
 
 
-def build_records(sources, chunk_words, overlap_words, max_chunks):
+# Từ QA nguồn tạo documents, chunks và QA splits; tìm positive chunk chứa chuỗi đáp án chính cho train.
+def build_records(sources, chunk_words, overlap_words, max_chunks, corpus_splits=None):
     if not 0 <= overlap_words < chunk_words:
         raise ValueError('Require 0 <= overlap < chunk_words')
+    corpus_splits = set(sources) if corpus_splits is None else set(corpus_splits)
+    if not corpus_splits or not corpus_splits <= set(sources):
+        raise ValueError('corpus_splits must name existing source splits')
     documents, questions = {}, {}
     for split, rows in sources.items():
         questions[split] = []
@@ -89,10 +99,14 @@ def build_records(sources, chunk_words, overlap_words, max_chunks):
             source_docs = []
             pages = row['entity_pages']
             for title, raw_text in zip(pages['title'], pages['wiki_context']):
+                # LÀM SẠCH: Gộp khoảng trắng trong từng trang; clean_text nằm ở prepare_chunks.py.
                 text = clean_text(raw_text)
                 if not text:
                     continue
                 doc_id = stable_id('doc_', text)
+                if split not in corpus_splits:
+                    source_docs.append(doc_id)
+                    continue
                 if doc_id not in documents:
                     documents[doc_id] = {'doc_id': doc_id, 'title': title, 'text': text, 'source_titles': [title]}
                 elif title not in documents[doc_id]['source_titles']:
@@ -107,6 +121,7 @@ def build_records(sources, chunk_words, overlap_words, max_chunks):
     validate_disjoint(questions)
     chunks, by_text = [], {}
     for doc in documents.values():
+        # CHUNKING: Chia văn bản theo số từ và overlap đã cấu hình.
         for text in chunk_text(doc['text'], chunk_words, overlap_words):
             chunk_id = stable_id('chunk_', text)
             if chunk_id in by_text:
@@ -126,6 +141,7 @@ def build_records(sources, chunk_words, overlap_words, max_chunks):
     accepted, rejected = [], []
     for record in questions['train']:
         candidates = {c['chunk_id']: c for d in record['gold_doc_ids'] for c in by_doc[d]}
+        # LỌC TRAIN: Tìm chunk có chuỗi đáp án chính; chưa xác nhận quan hệ ngữ nghĩa.
         positive = next((c for c in candidates.values() if contains_answer(c['text'], [record['answer']])), None)
         if positive is None:
             rejected.append({**record, 'reason': 'canonical_answer_not_found_in_supplied_evidence'})
@@ -134,6 +150,7 @@ def build_records(sources, chunk_words, overlap_words, max_chunks):
     return list(documents.values()), chunks, questions, accepted, rejected
 
 
+# Điều phối từ cấu hình, tải/chọn nguồn, chia split đến xuất dữ liệu; nếu có --build-index thì tạo FAISS.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path)
@@ -174,13 +191,16 @@ def main():
         manifest = {'status': 'building', 'created_at': datetime.now(timezone.utc).isoformat(),
             'version': config['version'], 'config': config, 'config_sha256': config_hash,
             'selection': 'First eligible source rows; validation assignment by seeded question-id hash; no answer-based test selection.',
-            'corpus_policy': 'All supplied entity pages; no evidence page selected by test answer presence.',
+            'corpus_policy': ('All supplied entity pages; no evidence page selected by test answer presence.'
+                              if 'corpus_splits' not in config['dataset'] else
+                              'Supplied entity pages from configured corpus_splits only; held-out references retained for scoring.'),
             'models': model_revisions}
         if reference is not None:
             manifest['reference_manifest_sha256'] = digest(resolve_project_path(args.reference_manifest))
         json_write(manifest_path, manifest)
     try:
         data = config['dataset']
+        # BƯỚC 1: Đọc các QA train đủ điều kiện từ nguồn và lưu bản gốc đã chọn.
         train_source = collect_source(config, 'train', data['train_candidates'], set(), set(), out / 'source_train.jsonl')
         excluded_ids = {r['question_id'] for r in train_source}
         excluded_questions = {question_key(r['question']) for r in train_source}
@@ -193,11 +213,14 @@ def main():
             excluded_ids.update(legacy['question_ids'])
             excluded_hashes.update(legacy['normalized_question_sha256'])
             manifest['legacy_exclusions_sha256'] = digest(legacy_path)
+        # BƯỚC 2: Lấy validation, loại câu trùng và câu legacy theo protocol.
         validation = collect_source(config, 'validation', data['dev'] + data['test'],
                                     excluded_ids, excluded_questions, out / 'source_validation.jsonl', excluded_hashes)
         validation.sort(key=lambda row: hashlib.sha256(f"{config['seed']}:{row['question_id']}".encode()).hexdigest())
         sources = {'train': train_source, 'dev': validation[:data['dev']], 'test': validation[data['dev']:]}
-        docs, chunks, splits, accepted, rejected = build_records(sources, data['chunk_words'], data['overlap_words'], data['max_chunks'])
+        # BƯỚC 3: Tạo document, chia chunk, chia QA và chọn positive theo khớp chuỗi.
+        docs, chunks, splits, accepted, rejected = build_records(sources, data['chunk_words'], data['overlap_words'],
+                                                               data['max_chunks'], data.get('corpus_splits'))
         write_jsonl(out / 'documents.jsonl', docs)
         write_jsonl(out / 'chunk_metadata.jsonl', chunks)
         for split, rows in splits.items():
@@ -213,9 +236,12 @@ def main():
             import faiss
             from sentence_transformers import SentenceTransformer
             model_info = manifest['models']['embedding']
+            # EMBEDDING: Nạp MiniLM theo phiên bản được manifest ghi nhận.
             model = SentenceTransformer(model_info['name'], revision=model_info['revision'])
+            # MÃ HÓA: Biến text của các chunk thành vector và chuẩn hóa vector.
             vectors = model.encode([c['text'] for c in chunks], batch_size=32, normalize_embeddings=True,
                                    convert_to_numpy=True, show_progress_bar=True).astype('float32')
+            # INDEX: Tạo FAISS inner-product và thêm vectors; chỉ thực hiện khi chọn --build-index.
             index = faiss.IndexFlatIP(vectors.shape[1]); index.add(vectors)
             faiss.write_index(index, str(out / 'faiss.index'))
             manifest.update(embedding_dimension=int(index.d), embedding_max_tokens=model.max_seq_length,

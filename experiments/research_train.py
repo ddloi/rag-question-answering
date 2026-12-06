@@ -17,6 +17,7 @@ from .verify_dataset import digest, read_jsonl
 from .research_artifacts import source_snapshot
 
 
+# Điều phối fine-tune closed_book hoặc rag: kiểm tra dữ liệu, lọc token, chuẩn bị dev, huấn luyện và lưu checkpoint.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--system', choices=('closed_book', 'rag'), required=True)
@@ -28,6 +29,7 @@ def main():
     parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
     data_dir = resolve_project_path(args.data_dir)
+    # BƯỚC 1: Kiểm tra dataset và checksum trước khi huấn luyện.
     dataset_info = dataset_manifest(data_dir)
     config = dataset_info['config']
     pilot = args.max_steps > 0 or args.train_limit is not None or args.dev_limit is not None
@@ -48,6 +50,7 @@ def main():
     info = dataset_info['models']['generator_base']
     tokenizer = AutoTokenizer.from_pretrained(info['name'], revision=info['revision'])
     metadata = {r['chunk_id']: r for r in read_jsonl(data_dir / 'chunk_metadata.jsonl')}
+    # BƯỚC 2: Đọc các QA đã qua lọc positive chunk.
     train = read_jsonl(data_dir / 'training_accepted.jsonl')
     dev = read_jsonl(data_dir / 'dev_qa.jsonl')
     if args.train_limit is not None:
@@ -65,20 +68,24 @@ def main():
         end = max((end for _, end in encoded['offset_mapping']), default=0)
         visible = context[:max(0, end - len(prefix))]
         target = tokenizer(text_target=row['answer'])['input_ids']
+        # LỌC TOKEN: Loại mẫu nếu đáp án không còn thấy sau truncation hoặc target quá dài.
         if not contains_answer(visible, [row['answer']]) or len(target) > config['generation']['max_new_tokens']:
             rejected.append(row['id']); continue
+        # Cùng QA: RAG có context; closed_book dùng chuỗi rỗng.
         usable.append({**row, 'context': context if args.system == 'rag' else ''})
     train = usable
     if not train or not dev:
         raise ValueError('No usable train/dev rows')
     if args.system == 'rag':
         retriever = ResearchRetriever(data_dir, with_sparse=False)
+        # DEV RAG: Tìm passage thực bằng Dense cho dev; không thay bằng positive gold.
         rankings = retriever.dense_many([r['question'] for r in dev], config['retrieval']['top_k'])
         dev_contexts = [context_text(r[:config['retrieval']['context_top_n']]) for r in rankings]
         del retriever
     else:
         dev_contexts = [''] * len(dev)
     dev = [{**row, 'context': ctx} for row, ctx in zip(dev, dev_contexts)]
+    # Chuyển batch câu hỏi/context thành token đầu vào và đáp án thành labels cho T5.
     def preprocess(batch):
         encoded = tokenizer([prompt(q, c) for q, c in zip(batch['question'], batch['context'])],
             max_length=config['generation']['max_input_tokens'], truncation=True)
@@ -127,7 +134,9 @@ def main():
             if manifest[key] != previous[key]:
                 raise ValueError(f'Resume mismatch: {key}')
     json_write(out / 'manifest.json', manifest)
+    # Callback nhận log huấn luyện, phục vụ kiểm tra và lưu thông tin.
     class FiniteLog(TrainerCallback):
+        # Callback ghi nhật ký các giá trị huấn luyện/đánh giá khi Trainer phát log.
         def on_log(self, args, state, control, logs=None, **kwargs):
             logs = logs or {}
             for key in ('loss', 'eval_loss', 'grad_norm'):
@@ -144,6 +153,7 @@ def main():
         resume = get_last_checkpoint(str(out)) if args.resume else None
         if args.resume and resume is None:
             raise ValueError('No restorable Trainer checkpoint')
+        # BƯỚC TRAIN: Trainer thực hiện huấn luyện; theo dõi dev loss và chọn checkpoint theo cấu hình.
         result = trainer.train(resume_from_checkpoint=resume)
         if not math.isfinite(result.training_loss):
             raise FloatingPointError('Training loss is not finite')

@@ -37,11 +37,13 @@ CONTEXT_POLICY = ('Top-2 Dense+cross-encoder passages when the answer is visible
                   'Dev uses reranked top-2 without gold.')
 
 
+# Kiểm tra chuỗi đáp án chính còn xuất hiện trong context sau giới hạn token hay không.
 def answer_visible(tokenizer, row, passages, max_tokens):
     _, visible, _ = encode_context(tokenizer, row['question'], passages, max_tokens)
     return contains_answer(visible, [row['answer']])
 
 
+# Ưu tiên passage truy hồi đã rerank nếu thấy đáp án; nếu thiếu thì thử positive chunk kèm distractor.
 def build_training_context(tokenizer, row, reranked, gold, max_tokens, rng, top_n=2):
     """Return (passages, kind) or (None, 'rejected'). kind records how the context was formed."""
     retrieved = reranked[:top_n]
@@ -57,6 +59,7 @@ def build_training_context(tokenizer, row, reranked, gold, max_tokens, rng, top_
     return None, 'rejected'
 
 
+# Truy hồi Dense cho danh sách câu hỏi, dùng cross-encoder sắp xếp lại rồi giải phóng model.
 def retrieve_reranked(data_dir, questions, pool, reranker_dir):
     import gc
     import torch
@@ -76,6 +79,7 @@ def retrieve_reranked(data_dir, questions, pool, reranker_dir):
     return reranked
 
 
+# Điều phối train T5 RAG biến thể dùng context truy hồi; kiểm tra dữ liệu, run tham chiếu và reranker.
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--data-dir', type=Path, default=DATA_DIR / 'research_v1')
@@ -150,6 +154,7 @@ def main():
     if not usable or not dev_rows:
         raise ValueError('No usable train/dev rows')
 
+    # Tokenize câu hỏi/context và đáp án thành labels cho batch T5.
     def preprocess(batch):
         encoded = tokenizer([prompt(q, c) for q, c in zip(batch['question'], batch['context'])],
                             max_length=budget, truncation=True)
@@ -201,7 +206,9 @@ def main():
             'experiments/research_ablation.py', 'experiments/metrics.py')}}
     json_write(out / 'manifest.json', manifest)
 
+    # Callback nhận log huấn luyện, phục vụ kiểm tra và lưu thông tin.
     class FiniteLog(TrainerCallback):
+        # Callback lưu nhật ký huấn luyện và đánh giá.
         def on_log(self, args, state, control, logs=None, **kwargs):
             logs = logs or {}
             for key in ('loss', 'eval_loss', 'grad_norm'):
@@ -215,6 +222,7 @@ def main():
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
     try:
+        # TRAIN BIẾN THỂ: Fine-tune T5 với context theo policy truy hồi/rerank đã nêu trong file.
         result = trainer.train()
         if not math.isfinite(result.training_loss):
             raise FloatingPointError('Training loss is not finite')
