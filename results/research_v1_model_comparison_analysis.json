@@ -1,0 +1,106 @@
+{
+ "n": 300,
+ "extractive_empty": 31,
+ "partial_match": {
+  "generator_only": 26,
+  "retrieval_only": 39,
+  "rag_full": 25
+ },
+ "answer_in_context": {
+  "retrieval_only": 250,
+  "rag_full": 229
+ },
+ "em_given_answer_in_context": {
+  "retrieval_only": 160,
+  "rag_full": 172
+ },
+ "closed_vs_rag": {
+  "both": 22,
+  "only_first": 3,
+  "only_second": 151,
+  "neither": 124
+ },
+ "ext_vs_rag": {
+  "both": 130,
+  "only_first": 30,
+  "only_second": 43,
+  "neither": 97
+ },
+ "closed_vs_ext": {
+  "both": 16,
+  "only_first": 9,
+  "only_second": 144,
+  "neither": 131
+ },
+ "rag_wins_over_ext": {
+  "n": 43,
+  "ext_empty": 7,
+  "ext_partial": 17,
+  "ext_other_entity": 19
+ },
+ "ext_wins_over_rag": 30,
+ "avg_pred_words": {
+  "generator_only": 1.47,
+  "retrieval_only": 1.94,
+  "rag_full": 1.53
+ },
+ "avg_gold_words": 1.69,
+ "per_topic": {
+  "Điện ảnh, truyền hình": {
+   "n": 58,
+   "generator_only": 0,
+   "retrieval_only": 26,
+   "rag_full": 24,
+   "improved": 35
+  },
+  "Văn hóa, đời sống": {
+   "n": 41,
+   "generator_only": 4,
+   "retrieval_only": 20,
+   "rag_full": 20,
+   "improved": 22
+  },
+  "Địa lý": {
+   "n": 40,
+   "generator_only": 8,
+   "retrieval_only": 30,
+   "rag_full": 32,
+   "improved": 30
+  },
+  "Khoa học, tự nhiên": {
+   "n": 39,
+   "generator_only": 4,
+   "retrieval_only": 19,
+   "rag_full": 23,
+   "improved": 23
+  },
+  "Lịch sử, chính trị": {
+   "n": 32,
+   "generator_only": 3,
+   "retrieval_only": 17,
+   "rag_full": 18,
+   "improved": 22
+  },
+  "Thể thao": {
+   "n": 32,
+   "generator_only": 5,
+   "retrieval_only": 15,
+   "rag_full": 18,
+   "improved": 18
+  },
+  "Văn học, ngôn ngữ": {
+   "n": 30,
+   "generator_only": 1,
+   "retrieval_only": 15,
+   "rag_full": 18,
+   "improved": 20
+  },
+  "Nghệ thuật, âm nhạc": {
+   "n": 28,
+   "generator_only": 0,
+   "retrieval_only": 18,
+   "rag_full": 20,
+   "improved": 20
+  }
+ }
+}

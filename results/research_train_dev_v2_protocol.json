@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-11-13T15:19:53.190157+00:00",
+  "version": "research_train_dev_v2",
+  "purpose": "Correct corpus provenance to train/dev-only under instructor requirement; report all300 test questions.",
+  "dataset_manifest_sha256": "4095bbdb9eb609b03663a524d173bd1076f01a44eb3964eaf088896c3e93d032",
+  "test_exposure": "These300 questions and prior results were inspected during research_v1 development. This rerun is not a new blind holdout.",
+  "configuration_selection": "Retain original approved architecture, hyperparameters, seed42, context_top_n2 and512tokens; select T5 checkpoints by new dev loss.",
+  "primary_systems": [
+    "generator_only",
+    "retrieval_only",
+    "rag_full"
+  ],
+  "secondary_arms": [
+    "rag_hybrid",
+    "rag_checkpoint_no_context"
+  ],
+  "improvements": [
+    "reranker with original-context T5",
+    "Dense with retrieved-context T5",
+    "reranker with retrieved-context T5"
+  ],
+  "counts": {
+    "documents": 2761,
+    "chunks": 81205,
+    "train": 2000,
+    "dev": 200,
+    "test": 300,
+    "training_accepted": 1866,
+    "training_rejected": 134
+  },
+  "no_test_based_filtering": true,
+  "all_final_arms_reported": true,
+  "faithfulness_review": "New predictions require new rubric review; old labels must not transfer.",
+  "colab_scope": "Original Colab evidence covers research_v1; no current-v2 Colab reproduction claimed."
+}

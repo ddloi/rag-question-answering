@@ -1,0 +1,200 @@
+{
+  "n": 300,
+  "qa": {
+    "generator_only": {
+      "official": {
+        "em": 0.08333333333333333,
+        "f1": 0.12823809523809523
+      },
+      "canonical": {
+        "em": 0.06333333333333334,
+        "f1": 0.09412698412698413
+      }
+    },
+    "retrieval_only": {
+      "official": {
+        "em": 0.16,
+        "f1": 0.21069047619047618
+      },
+      "canonical": {
+        "em": 0.15,
+        "f1": 0.19148412698412698
+      }
+    },
+    "rag_full": {
+      "official": {
+        "em": 0.18,
+        "f1": 0.2130873015873016
+      },
+      "canonical": {
+        "em": 0.17333333333333334,
+        "f1": 0.20438095238095239
+      }
+    },
+    "rag_hybrid": {
+      "official": {
+        "em": 0.23333333333333334,
+        "f1": 0.27035714285714285
+      },
+      "canonical": {
+        "em": 0.22666666666666666,
+        "f1": 0.2565952380952381
+      }
+    },
+    "rag_checkpoint_no_context": {
+      "official": {
+        "em": 0.06666666666666667,
+        "f1": 0.14333333333333334
+      },
+      "canonical": {
+        "em": 0.04,
+        "f1": 0.06777777777777777
+      }
+    }
+  },
+  "retrieval": {
+    "dense": {
+      "doc_hit_rate@1": 0.18333333333333332,
+      "doc_recall@1": 0.11095238095238093,
+      "official_answer_recall@1": 0.23,
+      "canonical_answer_recall@1": 0.20666666666666667,
+      "doc_hit_rate@3": 0.23333333333333334,
+      "doc_recall@3": 0.14856349206349206,
+      "official_answer_recall@3": 0.4,
+      "canonical_answer_recall@3": 0.36666666666666664,
+      "doc_hit_rate@5": 0.24,
+      "doc_recall@5": 0.15495238095238095,
+      "official_answer_recall@5": 0.4633333333333333,
+      "canonical_answer_recall@5": 0.4166666666666667,
+      "doc_hit_rate@10": 0.25666666666666665,
+      "doc_recall@10": 0.1736746031746032,
+      "official_answer_recall@10": 0.5366666666666666,
+      "canonical_answer_recall@10": 0.5066666666666667,
+      "doc_mrr@30": 0.21142098315627733
+    },
+    "bm25": {
+      "doc_hit_rate@1": 0.17,
+      "doc_recall@1": 0.10022222222222221,
+      "official_answer_recall@1": 0.2733333333333333,
+      "canonical_answer_recall@1": 0.24666666666666667,
+      "doc_hit_rate@3": 0.21,
+      "doc_recall@3": 0.1316111111111111,
+      "official_answer_recall@3": 0.41,
+      "canonical_answer_recall@3": 0.37333333333333335,
+      "doc_hit_rate@5": 0.23666666666666666,
+      "doc_recall@5": 0.1493888888888889,
+      "official_answer_recall@5": 0.47,
+      "canonical_answer_recall@5": 0.4166666666666667,
+      "doc_hit_rate@10": 0.25666666666666665,
+      "doc_recall@10": 0.1638650793650794,
+      "official_answer_recall@10": 0.5466666666666666,
+      "canonical_answer_recall@10": 0.4866666666666667,
+      "doc_mrr@30": 0.19778322769861933
+    },
+    "hybrid": {
+      "doc_hit_rate@1": 0.19,
+      "doc_recall@1": 0.11214285714285713,
+      "official_answer_recall@1": 0.2866666666666667,
+      "canonical_answer_recall@1": 0.2633333333333333,
+      "doc_hit_rate@3": 0.23666666666666666,
+      "doc_recall@3": 0.14534126984126985,
+      "official_answer_recall@3": 0.45666666666666667,
+      "canonical_answer_recall@3": 0.41333333333333333,
+      "doc_hit_rate@5": 0.25,
+      "doc_recall@5": 0.1570079365079365,
+      "official_answer_recall@5": 0.5,
+      "canonical_answer_recall@5": 0.45666666666666667,
+      "doc_hit_rate@10": 0.26666666666666666,
+      "doc_recall@10": 0.17211904761904764,
+      "official_answer_recall@10": 0.6033333333333334,
+      "canonical_answer_recall@10": 0.5433333333333333,
+      "doc_mrr@30": 0.21761642333701162
+    }
+  },
+  "source_document_coverage": {
+    "definition": "Availability of supplied reference documents in the retrieval corpus; not semantic answerability.",
+    "n": 300,
+    "questions_with_any_reference": 100,
+    "questions_with_all_references": 43,
+    "questions_without_available_reference": 200,
+    "reference_links": 527,
+    "available_reference_links": 125,
+    "recall_denominator": "All supplied gold document IDs per question, including documents outside the corpus; all evaluation questions retained."
+  },
+  "error_breakdown": {
+    "rag_full": {
+      "official": {
+        "context_selection_or_truncation": 47,
+        "correct": 54,
+        "retrieval_answer_string_missing": 136,
+        "generation_wrong_with_answer_string_in_context": 41,
+        "corpus_answer_string_missing": 22
+      },
+      "canonical": {
+        "context_selection_or_truncation": 39,
+        "correct": 52,
+        "retrieval_answer_string_missing": 145,
+        "generation_wrong_with_answer_string_in_context": 37,
+        "corpus_answer_string_missing": 27
+      }
+    },
+    "rag_hybrid": {
+      "official": {
+        "generation_wrong_with_answer_string_in_context": 44,
+        "correct": 70,
+        "retrieval_answer_string_missing": 124,
+        "context_selection_or_truncation": 40,
+        "corpus_answer_string_missing": 22
+      },
+      "canonical": {
+        "generation_wrong_with_answer_string_in_context": 39,
+        "correct": 68,
+        "retrieval_answer_string_missing": 132,
+        "context_selection_or_truncation": 34,
+        "corpus_answer_string_missing": 27
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "official": {
+      "unit": "question",
+      "resamples": 2000,
+      "seed": 42,
+      "scope": "Question-level sampling uncertainty; not training-seed variance or unseen-document generalization.",
+      "em": {
+        "hybrid_minus_dense": 0.05333333333333334,
+        "paired_bootstrap_95_ci": [
+          0.02,
+          0.09
+        ]
+      },
+      "f1": {
+        "hybrid_minus_dense": 0.05726984126984127,
+        "paired_bootstrap_95_ci": [
+          0.02338095238095238,
+          0.09433869047619044
+        ]
+      }
+    },
+    "canonical": {
+      "unit": "question",
+      "resamples": 2000,
+      "seed": 42,
+      "scope": "Question-level sampling uncertainty; not training-seed variance or unseen-document generalization.",
+      "em": {
+        "hybrid_minus_dense": 0.05333333333333334,
+        "paired_bootstrap_95_ci": [
+          0.02,
+          0.09
+        ]
+      },
+      "f1": {
+        "hybrid_minus_dense": 0.05221428571428571,
+        "paired_bootstrap_95_ci": [
+          0.02015575396825397,
+          0.08908888888888887
+        ]
+      }
+    }
+  }
+}

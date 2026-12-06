@@ -1,0 +1,6 @@
+Chưa có nhãn người chấm. Không tính các ô trống là 0 hoặc hoàn tất.
+Phiếu có 300 QA x 4 hệ = 1.200 mục, không phải 1.200 QA độc lập.
+Tách review_key khỏi người chấm. Chấm hỗ trợ/không hỗ trợ/chưa rõ dựa quan hệ câu hỏi–dự đoán–context. Chấm từng nguồn riêng. Không dùng đáp án chuẩn hoặc EM để quyết định faithfulness.
+Ghi reviewer_kind = human_author nếu tác giả tự chấm; human_independent nếu người khác chấm. Người chấm thứ hai chấm độc lập trên cùng mục rồi mới đối chiếu để đo đồng thuận.
+Xác minh nhãn lỗi từ vựng bằng đọc câu hỏi và context, có thể ghi không đủ thông tin. Với trích xuất không suy ra phần token thực thấy chỉ từ raw passage.
+Nếu chỉ chấm một phần, ghi đúng số QA duy nhất và quy tắc lấy mẫu; không suy rộng toàn bộ phiếu chưa chấm.

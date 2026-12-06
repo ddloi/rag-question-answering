@@ -1,0 +1,151 @@
+{
+  "n": 300,
+  "baseline": "dense_top2_512",
+  "qa": {
+    "dense_top2_512": {
+      "official": {
+        "em": 0.19333333333333333,
+        "f1": 0.23470899470899473
+      },
+      "canonical": {
+        "em": 0.18,
+        "f1": 0.21241269841269841
+      }
+    },
+    "rerank_top2_512": {
+      "official": {
+        "em": 0.2633333333333333,
+        "f1": 0.2992936507936508
+      },
+      "canonical": {
+        "em": 0.23333333333333334,
+        "f1": 0.27526190476190476
+      }
+    }
+  },
+  "context": {
+    "dense_top2_512": {
+      "mean_input_tokens": 508.41,
+      "mean_visible_fraction": 0.8016766673128276
+    },
+    "rerank_top2_512": {
+      "mean_input_tokens": 509.0566666666667,
+      "mean_visible_fraction": 0.8031262439882657
+    }
+  },
+  "error_breakdown": {
+    "dense_top2_512": {
+      "official": {
+        "context_selection_or_truncation": 47,
+        "correct": 58,
+        "retrieval_answer_string_missing": 135,
+        "generation_wrong_with_answer_string_in_context": 38,
+        "corpus_answer_string_missing": 22
+      },
+      "canonical": {
+        "context_selection_or_truncation": 40,
+        "correct": 54,
+        "retrieval_answer_string_missing": 145,
+        "generation_wrong_with_answer_string_in_context": 34,
+        "corpus_answer_string_missing": 27
+      }
+    },
+    "rerank_top2_512": {
+      "official": {
+        "generation_wrong_with_answer_string_in_context": 45,
+        "correct": 79,
+        "retrieval_answer_string_missing": 126,
+        "context_selection_or_truncation": 28,
+        "corpus_answer_string_missing": 22
+      },
+      "canonical": {
+        "generation_wrong_with_answer_string_in_context": 41,
+        "correct": 70,
+        "retrieval_answer_string_missing": 136,
+        "context_selection_or_truncation": 26,
+        "corpus_answer_string_missing": 27
+      }
+    }
+  },
+  "paired_bootstrap_vs_dense_top2_512": {
+    "rerank_top2_512": {
+      "official": {
+        "em": {
+          "delta": 0.07,
+          "ci95": [
+            0.02991666666666667,
+            0.11
+          ],
+          "wins": 31,
+          "losses": 10
+        },
+        "f1": {
+          "delta": 0.06458465608465609,
+          "ci95": [
+            0.02202837301587302,
+            0.10694808201058195
+          ],
+          "wins": 38,
+          "losses": 18
+        }
+      },
+      "canonical": {
+        "em": {
+          "delta": 0.05333333333333334,
+          "ci95": [
+            0.016666666666666666,
+            0.09333333333333334
+          ],
+          "wins": 25,
+          "losses": 9
+        },
+        "f1": {
+          "delta": 0.06284920634920635,
+          "ci95": [
+            0.023692460317460317,
+            0.10215178571428572
+          ],
+          "wins": 34,
+          "losses": 13
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "dense": {
+      "doc_hit_rate@1": 0.18333333333333332,
+      "doc_hit_rate@2": 0.22,
+      "doc_hit_rate@3": 0.23333333333333334,
+      "doc_hit_rate@5": 0.24,
+      "doc_hit_rate@10": 0.25666666666666665,
+      "official_answer_recall@1": 0.23,
+      "official_answer_recall@2": 0.33666666666666667,
+      "official_answer_recall@3": 0.4,
+      "official_answer_recall@5": 0.4633333333333333,
+      "official_answer_recall@10": 0.5366666666666666,
+      "canonical_answer_recall@1": 0.20666666666666667,
+      "canonical_answer_recall@2": 0.30666666666666664,
+      "canonical_answer_recall@3": 0.36666666666666664,
+      "canonical_answer_recall@5": 0.4166666666666667,
+      "canonical_answer_recall@10": 0.5066666666666667
+    },
+    "rerank": {
+      "doc_hit_rate@1": 0.18666666666666668,
+      "doc_hit_rate@2": 0.21333333333333335,
+      "doc_hit_rate@3": 0.23666666666666666,
+      "doc_hit_rate@5": 0.25,
+      "doc_hit_rate@10": 0.26666666666666666,
+      "official_answer_recall@1": 0.3333333333333333,
+      "official_answer_recall@2": 0.4033333333333333,
+      "official_answer_recall@3": 0.4533333333333333,
+      "official_answer_recall@5": 0.49,
+      "official_answer_recall@10": 0.58,
+      "canonical_answer_recall@1": 0.2966666666666667,
+      "canonical_answer_recall@2": 0.36,
+      "canonical_answer_recall@3": 0.4066666666666667,
+      "canonical_answer_recall@5": 0.44333333333333336,
+      "canonical_answer_recall@10": 0.5333333333333333
+    }
+  },
+  "frozen_baseline_agreement": null
+}

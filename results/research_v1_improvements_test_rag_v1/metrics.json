@@ -1,0 +1,155 @@
+{
+  "n": 300,
+  "baseline": "dense_top2_512",
+  "qa": {
+    "dense_top2_512": {
+      "official": {
+        "em": 0.5766666666666667,
+        "f1": 0.6268174603174603
+      },
+      "canonical": {
+        "em": 0.5366666666666666,
+        "f1": 0.6038766233766233
+      }
+    },
+    "rerank_top2_512": {
+      "official": {
+        "em": 0.6133333333333333,
+        "f1": 0.6568253968253968
+      },
+      "canonical": {
+        "em": 0.5766666666666667,
+        "f1": 0.6378845598845598
+      }
+    }
+  },
+  "context": {
+    "dense_top2_512": {
+      "mean_input_tokens": 509.19666666666666,
+      "mean_visible_fraction": 0.8089152823617903
+    },
+    "rerank_top2_512": {
+      "mean_input_tokens": 508.71,
+      "mean_visible_fraction": 0.8073935077632538
+    }
+  },
+  "error_breakdown": {
+    "dense_top2_512": {
+      "official": {
+        "context_selection_or_truncation": 36,
+        "retrieval_answer_string_missing": 33,
+        "correct": 173,
+        "generation_wrong_with_answer_string_in_context": 57,
+        "corpus_answer_string_missing": 1
+      },
+      "canonical": {
+        "context_selection_or_truncation": 34,
+        "retrieval_answer_string_missing": 42,
+        "correct": 161,
+        "generation_wrong_with_answer_string_in_context": 60,
+        "corpus_answer_string_missing": 3
+      }
+    },
+    "rerank_top2_512": {
+      "official": {
+        "generation_wrong_with_answer_string_in_context": 64,
+        "correct": 184,
+        "retrieval_answer_string_missing": 29,
+        "context_selection_or_truncation": 22,
+        "corpus_answer_string_missing": 1
+      },
+      "canonical": {
+        "generation_wrong_with_answer_string_in_context": 62,
+        "correct": 173,
+        "retrieval_answer_string_missing": 40,
+        "context_selection_or_truncation": 22,
+        "corpus_answer_string_missing": 3
+      }
+    }
+  },
+  "paired_bootstrap_vs_dense_top2_512": {
+    "rerank_top2_512": {
+      "official": {
+        "em": {
+          "delta": 0.03666666666666667,
+          "ci95": [
+            -0.01,
+            0.08
+          ],
+          "wins": 30,
+          "losses": 19
+        },
+        "f1": {
+          "delta": 0.03000793650793651,
+          "ci95": [
+            -0.01649265873015873,
+            0.0739037698412698
+          ],
+          "wins": 32,
+          "losses": 23
+        }
+      },
+      "canonical": {
+        "em": {
+          "delta": 0.04,
+          "ci95": [
+            -0.01,
+            0.08666666666666667
+          ],
+          "wins": 30,
+          "losses": 18
+        },
+        "f1": {
+          "delta": 0.03400793650793651,
+          "ci95": [
+            -0.011325396825396824,
+            0.07734960317460313
+          ],
+          "wins": 33,
+          "losses": 23
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "dense": {
+      "doc_hit_rate@1": 0.8466666666666667,
+      "doc_hit_rate@2": 0.9166666666666666,
+      "doc_hit_rate@3": 0.93,
+      "doc_hit_rate@5": 0.94,
+      "doc_hit_rate@10": 0.96,
+      "official_answer_recall@1": 0.68,
+      "official_answer_recall@2": 0.7833333333333333,
+      "official_answer_recall@3": 0.8333333333333334,
+      "official_answer_recall@5": 0.8833333333333333,
+      "official_answer_recall@10": 0.92,
+      "canonical_answer_recall@1": 0.6266666666666667,
+      "canonical_answer_recall@2": 0.7433333333333333,
+      "canonical_answer_recall@3": 0.79,
+      "canonical_answer_recall@5": 0.84,
+      "canonical_answer_recall@10": 0.8866666666666667
+    },
+    "rerank": {
+      "doc_hit_rate@1": 0.8866666666666667,
+      "doc_hit_rate@2": 0.92,
+      "doc_hit_rate@3": 0.9366666666666666,
+      "doc_hit_rate@5": 0.95,
+      "doc_hit_rate@10": 0.97,
+      "official_answer_recall@1": 0.7633333333333333,
+      "official_answer_recall@2": 0.8366666666666667,
+      "official_answer_recall@3": 0.8666666666666667,
+      "official_answer_recall@5": 0.8933333333333333,
+      "official_answer_recall@10": 0.94,
+      "canonical_answer_recall@1": 0.7,
+      "canonical_answer_recall@2": 0.78,
+      "canonical_answer_recall@3": 0.82,
+      "canonical_answer_recall@5": 0.8466666666666667,
+      "canonical_answer_recall@10": 0.9066666666666666
+    }
+  },
+  "frozen_baseline_agreement": {
+    "run": "research_colab_test",
+    "compared": 300,
+    "identical_answers": 300
+  }
+}

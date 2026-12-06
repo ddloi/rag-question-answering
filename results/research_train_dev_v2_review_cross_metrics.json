@@ -1,0 +1,28 @@
+{
+  "n_questions": 50,
+  "n_outputs": 100,
+  "score": "official EM",
+  "reviewer_kind": "agent_self_review",
+  "groups": {
+    "rag_hybrid": {
+      "em_correct": {
+        "supported": 8,
+        "unsupported": 4,
+        "unclear": 1
+      },
+      "em_incorrect": {
+        "unsupported": 37
+      }
+    },
+    "rag_full": {
+      "em_correct": {
+        "supported": 5,
+        "unsupported": 3
+      },
+      "em_incorrect": {
+        "unsupported": 42
+      }
+    }
+  },
+  "note": "Post-grading linkage; the reference answer and system key were not given to graders."
+}

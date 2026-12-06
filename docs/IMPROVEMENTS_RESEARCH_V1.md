@@ -2,7 +2,33 @@
 
 Phần điểm cộng của đề bài. Mọi số liệu đo trên **200 câu dev** với dataset, FAISS index và closed-book T5 của research_v1. Tập test vẫn khóa, nên đây là kết quả chẩn đoán trên dev; bảng test chính thức trong README vẫn là research_v1.
 
-## Tóm tắt
+## Kết quả test (chạy một lần theo biên bản chốt)
+
+Bốn cấu hình được chọn trên dev, ghi vào [biên bản chốt](../results/research_v1_improvements_test_lock.json) trước khi chạy, rồi chạy test đúng một lần. Lần chạy đầu dừng sau câu đầu tiên vì lỗi đặt tên biến trong script; lỗi được sửa, ghi vào mục `amendments` của biên bản và chạy lại với cấu hình không đổi. Cấu hình mốc cho 300/300 đáp án trùng với run test research_v1.
+
+| Cấu hình (test, n = 300, official) | EM | F1 | ΔEM so với mô hình bài báo [CI 95%] |
+| --- | ---: | ---: | --- |
+| Mô hình bài báo: Dense + T5 v1 | 57,67% | 62,68% | — |
+| Reranker + T5 v1 | 61,33% | 65,68% | +3,67 [−0,67; +8,33] |
+| Dense + T5 train với context truy hồi | 57,00% | 61,96% | −0,67 [−4,33; +2,67] |
+| **Đề xuất: Reranker + T5 train với context truy hồi** | **63,33%** | **68,07%** | **+5,67 [+0,67; +10,33]** |
+
+Giả thuyết chính (mô hình đề xuất hơn mô hình bài báo) được ủng hộ: CI không chứa 0, 38 câu sửa đúng và 21 câu làm sai. **Riêng việc train lại T5 không cải thiện trên test** dù tăng 7,5 điểm trên dev; nó chỉ có ích khi đi cùng reranker (+2,00 [−1,67; +5,67] so với reranker + T5 v1). Bằng chứng: [results/research_v1_improvements_test_rag_v1/](../results/research_v1_improvements_test_rag_v1/), [results/research_v1_improvements_test_rag_retrieved/](../results/research_v1_improvements_test_rag_retrieved/) (kèm các file `comparison_*.json`).
+
+## Faithfulness và chi phí của mô hình đề xuất
+
+Cùng 50 câu test của phiếu chấm cũ được chấm lại cho Dense RAG và mô hình đề xuất bằng bộ chấm tự động thứ hai (Claude Opus 5.5), cùng rubric, ẩn tên hệ, không xem đáp án chuẩn. Phiếu và nhãn: [results/research_v1_improvements_test_rag_retrieved/review/](../results/research_v1_improvements_test_rag_retrieved/review/).
+
+| Chỉ số (50 QA) | Dense RAG | Mô hình đề xuất |
+| --- | ---: | ---: |
+| Supported toàn mẫu | 26/50 = 52% | 35/50 = 70% |
+| Citation hỗ trợ trên phần đã quyết định | 34/85 = 40,0% | 45/84 = 53,6% |
+
+Theo từng câu: +18 điểm supported, CI 95% [+6; +30], 10 câu tốt hơn và 1 câu kém hơn. Trên 50 đáp án Dense mà cả hai bộ chấm cùng đánh giá: faithfulness trùng 88% (Cohen's kappa 0,80), citation trùng 87,8%. Chưa có nhãn người.
+
+Thời gian mỗi câu (RTX 3050, batch 1, 100 câu test; [results/research_v1_latency.json](../results/research_v1_latency.json)): mô hình bài báo 144 ms, mô hình đề xuất 255 ms (reranker thêm khoảng 110 ms), Hybrid 550 ms do BM25 tính bằng Python thuần trên 90.667 chunk.
+
+## Tóm tắt trên dev
 
 | Cấu hình RAG (dev, official) | EM | F1 |
 | --- | ---: | ---: |

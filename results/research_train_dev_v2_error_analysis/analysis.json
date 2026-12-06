@@ -1,0 +1,696 @@
+{
+  "status": "complete_descriptive_analysis",
+  "n": 300,
+  "names": {
+    "closed": "T5 closed-book",
+    "extractive": "Dense + DistilBERT",
+    "dense": "Dense + T5 gốc",
+    "hybrid": "Hybrid + T5 gốc",
+    "rerank": "Reranker + T5 gốc",
+    "dense_new": "Dense + T5 truy hồi",
+    "rerank_new": "Reranker + T5 truy hồi"
+  },
+  "diagnostic_counts": {
+    "closed": {
+      "answer_mismatch_no_retrieval": 275,
+      "correct": 25
+    },
+    "extractive": {
+      "extractive_abstained": 82,
+      "mismatch_with_alias_in_recorded_passages": 62,
+      "alias_in_pool_not_in_recorded_passages": 46,
+      "correct": 48,
+      "retrieval_answer_string_missing": 48,
+      "corpus_answer_string_missing": 14
+    },
+    "dense": {
+      "context_selection_or_truncation": 47,
+      "correct": 54,
+      "retrieval_answer_string_missing": 136,
+      "generation_wrong_with_answer_string_in_context": 41,
+      "corpus_answer_string_missing": 22
+    },
+    "hybrid": {
+      "generation_wrong_with_answer_string_in_context": 44,
+      "correct": 70,
+      "retrieval_answer_string_missing": 124,
+      "context_selection_or_truncation": 40,
+      "corpus_answer_string_missing": 22
+    },
+    "rerank": {
+      "generation_wrong_with_answer_string_in_context": 51,
+      "correct": 72,
+      "retrieval_answer_string_missing": 127,
+      "context_selection_or_truncation": 28,
+      "corpus_answer_string_missing": 22
+    },
+    "dense_new": {
+      "context_selection_or_truncation": 47,
+      "correct": 58,
+      "retrieval_answer_string_missing": 135,
+      "generation_wrong_with_answer_string_in_context": 38,
+      "corpus_answer_string_missing": 22
+    },
+    "rerank_new": {
+      "generation_wrong_with_answer_string_in_context": 45,
+      "correct": 79,
+      "retrieval_answer_string_missing": 126,
+      "context_selection_or_truncation": 28,
+      "corpus_answer_string_missing": 22
+    }
+  },
+  "groups": {
+    "wh": [
+      {
+        "group": "How",
+        "n": 15,
+        "closed": {
+          "correct": 3,
+          "em": 0.2,
+          "f1": 0.2
+        },
+        "extractive": {
+          "correct": 6,
+          "em": 0.4,
+          "f1": 0.4
+        },
+        "dense": {
+          "correct": 5,
+          "em": 0.3333333333333333,
+          "f1": 0.3333333333333333
+        },
+        "hybrid": {
+          "correct": 6,
+          "em": 0.4,
+          "f1": 0.4
+        },
+        "rerank": {
+          "correct": 7,
+          "em": 0.4666666666666667,
+          "f1": 0.4666666666666667
+        },
+        "dense_new": {
+          "correct": 6,
+          "em": 0.4,
+          "f1": 0.4
+        },
+        "rerank_new": {
+          "correct": 9,
+          "em": 0.6,
+          "f1": 0.6
+        }
+      },
+      {
+        "group": "What",
+        "n": 81,
+        "closed": {
+          "correct": 7,
+          "em": 0.08641975308641975,
+          "f1": 0.13415637860082305
+        },
+        "extractive": {
+          "correct": 8,
+          "em": 0.09876543209876543,
+          "f1": 0.14282774838330395
+        },
+        "dense": {
+          "correct": 8,
+          "em": 0.09876543209876543,
+          "f1": 0.14221046443268665
+        },
+        "hybrid": {
+          "correct": 10,
+          "em": 0.12345679012345678,
+          "f1": 0.16196355085243974
+        },
+        "rerank": {
+          "correct": 9,
+          "em": 0.1111111111111111,
+          "f1": 0.14953236064347175
+        },
+        "dense_new": {
+          "correct": 12,
+          "em": 0.14814814814814814,
+          "f1": 0.20438957475994515
+        },
+        "rerank_new": {
+          "correct": 10,
+          "em": 0.12345679012345678,
+          "f1": 0.17407407407407408
+        }
+      },
+      {
+        "group": "When",
+        "n": 1,
+        "closed": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "extractive": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "dense": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "hybrid": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "rerank": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "dense_new": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "rerank_new": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "group": "Where",
+        "n": 3,
+        "closed": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.2222222222222222
+        },
+        "extractive": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "dense": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "hybrid": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "rerank": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "dense_new": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.2222222222222222
+        },
+        "rerank_new": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "group": "Which",
+        "n": 166,
+        "closed": {
+          "correct": 15,
+          "em": 0.09036144578313253,
+          "f1": 0.13878370625358577
+        },
+        "extractive": {
+          "correct": 27,
+          "em": 0.16265060240963855,
+          "f1": 0.22091222030981067
+        },
+        "dense": {
+          "correct": 34,
+          "em": 0.20481927710843373,
+          "f1": 0.2385972461273666
+        },
+        "hybrid": {
+          "correct": 44,
+          "em": 0.26506024096385544,
+          "f1": 0.3131812966150316
+        },
+        "rerank": {
+          "correct": 45,
+          "em": 0.2710843373493976,
+          "f1": 0.3004302925989673
+        },
+        "dense_new": {
+          "correct": 32,
+          "em": 0.1927710843373494,
+          "f1": 0.23608720596672403
+        },
+        "rerank_new": {
+          "correct": 48,
+          "em": 0.2891566265060241,
+          "f1": 0.32342226047045325
+        }
+      },
+      {
+        "group": "Who",
+        "n": 34,
+        "closed": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.026470588235294117
+        },
+        "extractive": {
+          "correct": 7,
+          "em": 0.20588235294117646,
+          "f1": 0.26372549019607844
+        },
+        "dense": {
+          "correct": 7,
+          "em": 0.20588235294117646,
+          "f1": 0.22941176470588234
+        },
+        "hybrid": {
+          "correct": 10,
+          "em": 0.29411764705882354,
+          "f1": 0.29411764705882354
+        },
+        "rerank": {
+          "correct": 11,
+          "em": 0.3235294117647059,
+          "f1": 0.3382352941176471
+        },
+        "dense_new": {
+          "correct": 8,
+          "em": 0.23529411764705882,
+          "f1": 0.23529411764705882
+        },
+        "rerank_new": {
+          "correct": 12,
+          "em": 0.35294117647058826,
+          "f1": 0.38235294117647056
+        }
+      }
+    ],
+    "topic": [
+      {
+        "group": "A",
+        "n": 28,
+        "closed": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.05238095238095238
+        },
+        "extractive": {
+          "correct": 4,
+          "em": 0.14285714285714285,
+          "f1": 0.1660714285714286
+        },
+        "dense": {
+          "correct": 4,
+          "em": 0.14285714285714285,
+          "f1": 0.19464285714285715
+        },
+        "hybrid": {
+          "correct": 7,
+          "em": 0.25,
+          "f1": 0.25892857142857145
+        },
+        "rerank": {
+          "correct": 8,
+          "em": 0.2857142857142857,
+          "f1": 0.32857142857142857
+        },
+        "dense_new": {
+          "correct": 4,
+          "em": 0.14285714285714285,
+          "f1": 0.18293650793650792
+        },
+        "rerank_new": {
+          "correct": 8,
+          "em": 0.2857142857142857,
+          "f1": 0.3095238095238095
+        }
+      },
+      {
+        "group": "C",
+        "n": 41,
+        "closed": {
+          "correct": 4,
+          "em": 0.0975609756097561,
+          "f1": 0.15447154471544713
+        },
+        "extractive": {
+          "correct": 8,
+          "em": 0.1951219512195122,
+          "f1": 0.23954703832752614
+        },
+        "dense": {
+          "correct": 7,
+          "em": 0.17073170731707318,
+          "f1": 0.1951219512195122
+        },
+        "hybrid": {
+          "correct": 11,
+          "em": 0.2682926829268293,
+          "f1": 0.29878048780487804
+        },
+        "rerank": {
+          "correct": 9,
+          "em": 0.21951219512195122,
+          "f1": 0.24390243902439024
+        },
+        "dense_new": {
+          "correct": 9,
+          "em": 0.21951219512195122,
+          "f1": 0.23170731707317074
+        },
+        "rerank_new": {
+          "correct": 10,
+          "em": 0.24390243902439024,
+          "f1": 0.2682926829268293
+        }
+      },
+      {
+        "group": "F",
+        "n": 58,
+        "closed": {
+          "correct": 0,
+          "em": 0.0,
+          "f1": 0.05574712643678161
+        },
+        "extractive": {
+          "correct": 5,
+          "em": 0.08620689655172414,
+          "f1": 0.1514367816091954
+        },
+        "dense": {
+          "correct": 6,
+          "em": 0.10344827586206896,
+          "f1": 0.13136288998357964
+        },
+        "hybrid": {
+          "correct": 10,
+          "em": 0.1724137931034483,
+          "f1": 0.1968390804597701
+        },
+        "rerank": {
+          "correct": 9,
+          "em": 0.15517241379310345,
+          "f1": 0.1781609195402299
+        },
+        "dense_new": {
+          "correct": 4,
+          "em": 0.06896551724137931,
+          "f1": 0.11297208538587848
+        },
+        "rerank_new": {
+          "correct": 9,
+          "em": 0.15517241379310345,
+          "f1": 0.17672413793103448
+        }
+      },
+      {
+        "group": "G",
+        "n": 40,
+        "closed": {
+          "correct": 8,
+          "em": 0.2,
+          "f1": 0.22916666666666666
+        },
+        "extractive": {
+          "correct": 5,
+          "em": 0.125,
+          "f1": 0.21476190476190476
+        },
+        "dense": {
+          "correct": 7,
+          "em": 0.175,
+          "f1": 0.22083333333333335
+        },
+        "hybrid": {
+          "correct": 8,
+          "em": 0.2,
+          "f1": 0.2875
+        },
+        "rerank": {
+          "correct": 12,
+          "em": 0.3,
+          "f1": 0.3458333333333333
+        },
+        "dense_new": {
+          "correct": 7,
+          "em": 0.175,
+          "f1": 0.21416666666666667
+        },
+        "rerank_new": {
+          "correct": 13,
+          "em": 0.325,
+          "f1": 0.38416666666666666
+        }
+      },
+      {
+        "group": "H",
+        "n": 32,
+        "closed": {
+          "correct": 3,
+          "em": 0.09375,
+          "f1": 0.15833333333333333
+        },
+        "extractive": {
+          "correct": 9,
+          "em": 0.28125,
+          "f1": 0.3412202380952381
+        },
+        "dense": {
+          "correct": 9,
+          "em": 0.28125,
+          "f1": 0.32142857142857145
+        },
+        "hybrid": {
+          "correct": 12,
+          "em": 0.375,
+          "f1": 0.41517857142857145
+        },
+        "rerank": {
+          "correct": 16,
+          "em": 0.5,
+          "f1": 0.5260416666666666
+        },
+        "dense_new": {
+          "correct": 10,
+          "em": 0.3125,
+          "f1": 0.359375
+        },
+        "rerank_new": {
+          "correct": 16,
+          "em": 0.5,
+          "f1": 0.5260416666666666
+        }
+      },
+      {
+        "group": "L",
+        "n": 30,
+        "closed": {
+          "correct": 1,
+          "em": 0.03333333333333333,
+          "f1": 0.06888888888888887
+        },
+        "extractive": {
+          "correct": 4,
+          "em": 0.13333333333333333,
+          "f1": 0.16666666666666666
+        },
+        "dense": {
+          "correct": 5,
+          "em": 0.16666666666666666,
+          "f1": 0.21666666666666667
+        },
+        "hybrid": {
+          "correct": 5,
+          "em": 0.16666666666666666,
+          "f1": 0.20555555555555557
+        },
+        "rerank": {
+          "correct": 5,
+          "em": 0.16666666666666666,
+          "f1": 0.1888888888888889
+        },
+        "dense_new": {
+          "correct": 7,
+          "em": 0.23333333333333334,
+          "f1": 0.28888888888888886
+        },
+        "rerank_new": {
+          "correct": 7,
+          "em": 0.23333333333333334,
+          "f1": 0.2555555555555556
+        }
+      },
+      {
+        "group": "S",
+        "n": 39,
+        "closed": {
+          "correct": 4,
+          "em": 0.10256410256410256,
+          "f1": 0.11965811965811966
+        },
+        "extractive": {
+          "correct": 6,
+          "em": 0.15384615384615385,
+          "f1": 0.16849816849816848
+        },
+        "dense": {
+          "correct": 7,
+          "em": 0.1794871794871795,
+          "f1": 0.1794871794871795
+        },
+        "hybrid": {
+          "correct": 8,
+          "em": 0.20512820512820512,
+          "f1": 0.21794871794871795
+        },
+        "rerank": {
+          "correct": 7,
+          "em": 0.1794871794871795,
+          "f1": 0.19347319347319347
+        },
+        "dense_new": {
+          "correct": 9,
+          "em": 0.23076923076923078,
+          "f1": 0.25897435897435894
+        },
+        "rerank_new": {
+          "correct": 8,
+          "em": 0.20512820512820512,
+          "f1": 0.23333333333333334
+        }
+      },
+      {
+        "group": "T",
+        "n": 32,
+        "closed": {
+          "correct": 5,
+          "em": 0.15625,
+          "f1": 0.20223214285714286
+        },
+        "extractive": {
+          "correct": 7,
+          "em": 0.21875,
+          "f1": 0.27723214285714287
+        },
+        "dense": {
+          "correct": 9,
+          "em": 0.28125,
+          "f1": 0.31994047619047616
+        },
+        "hybrid": {
+          "correct": 9,
+          "em": 0.28125,
+          "f1": 0.33556547619047616
+        },
+        "rerank": {
+          "correct": 6,
+          "em": 0.1875,
+          "f1": 0.22098214285714285
+        },
+        "dense_new": {
+          "correct": 8,
+          "em": 0.25,
+          "f1": 0.32514880952380953
+        },
+        "rerank_new": {
+          "correct": 8,
+          "em": 0.25,
+          "f1": 0.34077380952380953
+        }
+      }
+    ]
+  },
+  "paired_changes": [
+    {
+      "from": "dense",
+      "to": "hybrid",
+      "both_correct": 48,
+      "fixed": 22,
+      "regressed": 6,
+      "both_wrong": 224
+    },
+    {
+      "from": "dense",
+      "to": "rerank",
+      "both_correct": 47,
+      "fixed": 25,
+      "regressed": 7,
+      "both_wrong": 221
+    },
+    {
+      "from": "rerank",
+      "to": "rerank_new",
+      "both_correct": 65,
+      "fixed": 14,
+      "regressed": 7,
+      "both_wrong": 214
+    },
+    {
+      "from": "dense",
+      "to": "rerank_new",
+      "both_correct": 46,
+      "fixed": 33,
+      "regressed": 8,
+      "both_wrong": 213
+    }
+  ],
+  "topic_categories": {
+    "H": "Lịch sử, chính trị",
+    "G": "Địa lý",
+    "S": "Khoa học, tự nhiên",
+    "L": "Văn học, ngôn ngữ",
+    "A": "Nghệ thuật, âm nhạc",
+    "F": "Điện ảnh, truyền hình",
+    "T": "Thể thao",
+    "C": "Văn hóa, đời sống"
+  },
+  "topic_provenance": "Reuses existing topic labels by exact test ID; label quality/inter-rater agreement not established.",
+  "automatic_review_uncertainty": {
+    "dense": {
+      "supported": 5,
+      "n": 50,
+      "interval_wilson": [
+        0.04347576493189041,
+        0.21360231437479654
+      ]
+    },
+    "hybrid": {
+      "supported": 8,
+      "n": 50,
+      "interval_wilson": [
+        0.08337420678033404,
+        0.2851421606303499
+      ]
+    }
+  },
+  "human_review_status": "NOT RUN",
+  "new_review_queue": {
+    "unique_qa": 300,
+    "systems": 4,
+    "items": 1200,
+    "completed": 0
+  },
+  "notes": [
+    "Post-hoc descriptive comparisons on previously examined test; no configuration selection.",
+    "Closed-book has no retrieval diagnostics. Extractive context_used contains recorded passages and does not prove visibility after tokenizer truncation.",
+    "RAG lexical buckets are preserved from frozen run labels; presence of alias does not establish semantic evidence.",
+    "Wilson intervals describe proportions of automatic labels only; do not model judge bias or establish human-confirmed faithfulness."
+  ],
+  "input_sha256": {
+    "results/research_train_dev_v2_test/predictions.jsonl.gz": "410c0dd93cda2a0fceacc6ab6209182c90c20eba1928c9576b7bb2822a29719f",
+    "results/research_train_dev_v2_improvements_test_rag/predictions.jsonl.gz": "95f9d6d23b42e5648c7f3a7d97b80dd876d6ff675bf59b6fcf528568dd92e937",
+    "results/research_train_dev_v2_improvements_test_rag_retrieved/predictions.jsonl.gz": "9f951dd1cb85f4a1994f65a66301104496342c3361751d912d03d1c552b779b4",
+    "results/research_v1_topic_labels.json": "67655ad39f93027f68c133e4196524267d7a8323226feb7406858b3bdf5ddb99"
+  }
+}

@@ -1,0 +1,2101 @@
+﻿id,system,wh,topic,prediction,em,f1,lexical_diagnostic
+qb_9571,closed,Which,G,London,0,0.0,answer_mismatch_no_retrieval
+qb_9571,extractive,Which,G,,0,0.0,extractive_abstained
+qb_9571,dense,Which,G,Coventry,0,0.0,context_selection_or_truncation
+qb_9571,hybrid,Which,G,Oxford,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9571,rerank,Which,G,Oxford,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9571,dense_new,Which,G,Exeter,0,0.0,context_selection_or_truncation
+qb_9571,rerank_new,Which,G,Swansea,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9289,closed,What,L,The Book of Shadows,0,0.0,answer_mismatch_no_retrieval
+qb_9289,extractive,What,L,The Alliterative Metre,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9289,dense,What,L,"The Lion, the Witch and the Wardrobe",1,1.0,correct
+qb_9289,hybrid,What,L,"The Lion, the Witch and the Wardrobe",1,1.0,correct
+qb_9289,rerank,What,L,"The Lion, The Witch and The Wardrobe",1,1.0,correct
+qb_9289,dense_new,What,L,"The Lion, The Witch and The Wardrobe",1,1.0,correct
+qb_9289,rerank_new,What,L,"The Lion, The Witch and The Wardrobe",1,1.0,correct
+qb_3790,closed,Which,L,Nervous system,0,0.0,answer_mismatch_no_retrieval
+qb_3790,extractive,Which,L,medial prefrontal cortex,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_3790,dense,Which,L,Amygdala,0,0.0,retrieval_answer_string_missing
+qb_3790,hybrid,Which,L,The bladder,0,0.0,retrieval_answer_string_missing
+qb_3790,rerank,Which,L,Sleep,0,0.0,retrieval_answer_string_missing
+qb_3790,dense_new,Which,L,Arachnophobia,0,0.0,retrieval_answer_string_missing
+qb_3790,rerank_new,Which,L,Sleep,0,0.0,retrieval_answer_string_missing
+qb_7586,closed,Who,F,Richard Branson,0,0.0,answer_mismatch_no_retrieval
+qb_7586,extractive,Who,F,,0,0.0,extractive_abstained
+qb_7586,dense,Who,F,Rob Brydon,0,0.0,retrieval_answer_string_missing
+qb_7586,hybrid,Who,F,Sally Gunnell,0,0.0,retrieval_answer_string_missing
+qb_7586,rerank,Who,F,Michael Paine,0,0.0,retrieval_answer_string_missing
+qb_7586,dense_new,Who,F,Rob Brydon,0,0.0,retrieval_answer_string_missing
+qb_7586,rerank_new,Who,F,Michael Paine,0,0.0,retrieval_answer_string_missing
+qb_7790,closed,Which,H,Prison,0,0.0,answer_mismatch_no_retrieval
+qb_7790,extractive,Which,H,,0,0.0,extractive_abstained
+qb_7790,dense,Which,H,Aston Villa,0,0.0,retrieval_answer_string_missing
+qb_7790,hybrid,Which,H,Joe Chill,0,0.0,retrieval_answer_string_missing
+qb_7790,rerank,Which,H,Aston Villa,0,0.0,retrieval_answer_string_missing
+qb_7790,dense_new,Which,H,Henry James Burge,0,0.0,retrieval_answer_string_missing
+qb_7790,rerank_new,Which,H,Henry James Burge,0,0.0,retrieval_answer_string_missing
+qb_4064,closed,Which,G,Colorado,0,0.0,answer_mismatch_no_retrieval
+qb_4064,extractive,Which,G,New Mexico,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_4064,dense,Which,G,Hawaii,1,1.0,correct
+qb_4064,hybrid,Which,G,Ohio,0,0.0,retrieval_answer_string_missing
+qb_4064,rerank,Which,G,Hawaii,1,1.0,correct
+qb_4064,dense_new,Which,G,Hawaii,1,1.0,correct
+qb_4064,rerank_new,Which,G,Alaska,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7286,closed,What,C,Black,0,0.0,answer_mismatch_no_retrieval
+qb_7286,extractive,What,C,blue,1,1.0,correct
+qb_7286,dense,What,C,Blue,1,1.0,correct
+qb_7286,hybrid,What,C,Blue,1,1.0,correct
+qb_7286,rerank,What,C,Blue,1,1.0,correct
+qb_7286,dense_new,What,C,Blue,1,1.0,correct
+qb_7286,rerank_new,What,C,Blue,1,1.0,correct
+qb_8261,closed,Which,F,Dracula,0,0.0,answer_mismatch_no_retrieval
+qb_8261,extractive,Which,F,Fourth Doctor,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8261,dense,Which,F,The Daleks,0,0.5,retrieval_answer_string_missing
+qb_8261,hybrid,Which,F,Finlay,0,0.0,retrieval_answer_string_missing
+qb_8261,rerank,Which,F,The Daleks,0,0.5,retrieval_answer_string_missing
+qb_8261,dense_new,Which,F,The Daleks,0,0.5,retrieval_answer_string_missing
+qb_8261,rerank_new,Which,F,The Doctor,0,0.0,retrieval_answer_string_missing
+qb_9094,closed,Which,H,Greece,0,0.0,answer_mismatch_no_retrieval
+qb_9094,extractive,Which,H,France,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9094,dense,Which,H,Ireland,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_9094,hybrid,Which,H,Ireland,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_9094,rerank,Which,H,Northern Ireland,1,1.0,correct
+qb_9094,dense_new,Which,H,Italy,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9094,rerank_new,Which,H,Northern Ireland,1,1.0,correct
+qb_9242,closed,Which,T,Football,0,0.5,answer_mismatch_no_retrieval
+qb_9242,extractive,Which,T,,0,0.0,extractive_abstained
+qb_9242,dense,Which,T,FA Cup,0,0.0,retrieval_answer_string_missing
+qb_9242,hybrid,Which,T,Football,0,0.5,context_selection_or_truncation
+qb_9242,rerank,Which,T,Football,0,0.5,context_selection_or_truncation
+qb_9242,dense_new,Which,T,Football,0,0.5,retrieval_answer_string_missing
+qb_9242,rerank_new,Which,T,Football,0,0.5,context_selection_or_truncation
+qb_7858,closed,What,S,Internet Explorer,0,0.0,answer_mismatch_no_retrieval
+qb_7858,extractive,What,S,ENQUIRE,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_7858,dense,What,S,WorldWideWeb,0,0.0,retrieval_answer_string_missing
+qb_7858,hybrid,What,S,WorldWideWeb,0,0.0,retrieval_answer_string_missing
+qb_7858,rerank,What,S,World Wide Web Consortium,0,0.5454545454545454,retrieval_answer_string_missing
+qb_7858,dense_new,What,S,World Wide Web,0,0.6,retrieval_answer_string_missing
+qb_7858,rerank_new,What,S,The World Wide Web,0,0.6,retrieval_answer_string_missing
+qb_3462,closed,Which,G,Malaysia,0,0.0,answer_mismatch_no_retrieval
+qb_3462,extractive,Which,G,Kyat,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_3462,dense,Which,G,Kyat,0,0.0,context_selection_or_truncation
+qb_3462,hybrid,Which,G,Thailand,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3462,rerank,Which,G,Thailand,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3462,dense_new,Which,G,Myanmar,0,0.0,context_selection_or_truncation
+qb_3462,rerank_new,Which,G,Thailand,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8947,closed,Which,G,Rhone,0,0.0,answer_mismatch_no_retrieval
+qb_8947,extractive,Which,G,Loire River,0,0.5,mismatch_with_alias_in_recorded_passages
+qb_8947,dense,Which,G,Loire,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8947,hybrid,Which,G,Demerara,0,0.0,context_selection_or_truncation
+qb_8947,rerank,Which,G,Rhone,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8947,dense_new,Which,G,Loire,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8947,rerank_new,Which,G,Seine,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5408,closed,Which,H,Ireland,0,0.0,answer_mismatch_no_retrieval
+qb_5408,extractive,Which,H,United Kingdom,0,0.3333333333333333,mismatch_with_alias_in_recorded_passages
+qb_5408,dense,Which,H,Australia,1,1.0,correct
+qb_5408,hybrid,Which,H,Australia,1,1.0,correct
+qb_5408,rerank,Which,H,Australia,1,1.0,correct
+qb_5408,dense_new,Which,H,Australia,1,1.0,correct
+qb_5408,rerank_new,Which,H,Australia,1,1.0,correct
+qb_4325,closed,What,S,Cats,0,0.0,answer_mismatch_no_retrieval
+qb_4325,extractive,What,S,,0,0.0,extractive_abstained
+qb_4325,dense,What,S,Bichin,0,0.0,retrieval_answer_string_missing
+qb_4325,hybrid,What,S,Cats,0,0.0,retrieval_answer_string_missing
+qb_4325,rerank,What,S,Jirds,0,0.0,retrieval_answer_string_missing
+qb_4325,dense_new,What,S,Ox,0,0.0,retrieval_answer_string_missing
+qb_4325,rerank_new,What,S,Jird,0,0.0,retrieval_answer_string_missing
+qb_8043,closed,Which,C,Gordon Ramsay,0,0.0,answer_mismatch_no_retrieval
+qb_8043,extractive,Which,C,,0,0.0,extractive_abstained
+qb_8043,dense,Which,C,Murphy the Baker,0,0.0,retrieval_answer_string_missing
+qb_8043,hybrid,Which,C,Philip Primrose,0,0.0,retrieval_answer_string_missing
+qb_8043,rerank,Which,C,Bob Bura,0,0.0,retrieval_answer_string_missing
+qb_8043,dense_new,Which,C,Carraway,0,0.0,retrieval_answer_string_missing
+qb_8043,rerank_new,Which,C,Mickey Murphy,0,0.0,retrieval_answer_string_missing
+qb_8277,closed,Which,C,British Airways,1,1.0,correct
+qb_8277,extractive,Which,C,British Airways,1,1.0,correct
+qb_8277,dense,Which,C,British Airways,1,1.0,correct
+qb_8277,hybrid,Which,C,British Airways,1,1.0,correct
+qb_8277,rerank,Which,C,British Airways,1,1.0,correct
+qb_8277,dense_new,Which,C,British Airways,1,1.0,correct
+qb_8277,rerank_new,Which,C,British Airways,1,1.0,correct
+qb_3849,closed,Which,H,Poland,1,1.0,correct
+qb_3849,extractive,Which,H,,0,0.0,extractive_abstained
+qb_3849,dense,Which,H,Swabia,0,0.0,context_selection_or_truncation
+qb_3849,hybrid,Which,H,Poland,1,1.0,correct
+qb_3849,rerank,Which,H,Poland,1,1.0,correct
+qb_3849,dense_new,Which,H,Swabia,0,0.0,context_selection_or_truncation
+qb_3849,rerank_new,Which,H,Poland,1,1.0,correct
+qb_8351,closed,What,F,Edwin,0,0.0,answer_mismatch_no_retrieval
+qb_8351,extractive,What,F,Edina Monsoon,0,0.6666666666666666,mismatch_with_alias_in_recorded_passages
+qb_8351,dense,What,F,Monsoon,1,1.0,correct
+qb_8351,hybrid,What,F,Monsoon,1,1.0,correct
+qb_8351,rerank,What,F,Monsoon,1,1.0,correct
+qb_8351,dense_new,What,F,Monsoon,1,1.0,correct
+qb_8351,rerank_new,What,F,Monsoon,1,1.0,correct
+qb_6063,closed,Which,L,Ducks,0,0.0,answer_mismatch_no_retrieval
+qb_6063,extractive,Which,L,,0,0.0,extractive_abstained
+qb_6063,dense,Which,L,Penguins,0,0.0,retrieval_answer_string_missing
+qb_6063,hybrid,Which,L,Swans,0,0.0,retrieval_answer_string_missing
+qb_6063,rerank,Which,L,Screamers,0,0.0,retrieval_answer_string_missing
+qb_6063,dense_new,Which,L,Canada goose,0,0.0,retrieval_answer_string_missing
+qb_6063,rerank_new,Which,L,Swans,0,0.0,retrieval_answer_string_missing
+qb_4053,closed,How,T,Three,0,0.0,answer_mismatch_no_retrieval
+qb_4053,extractive,How,T,22,1,1.0,correct
+qb_4053,dense,How,T,Six,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4053,hybrid,How,T,Six,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4053,rerank,How,T,Six,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4053,dense_new,How,T,22,1,1.0,correct
+qb_4053,rerank_new,How,T,22,1,1.0,correct
+qb_7965,closed,Who,F,Tom Cruise,0,0.0,answer_mismatch_no_retrieval
+qb_7965,extractive,Who,F,Jennifer Saunders,0,0.0,retrieval_answer_string_missing
+qb_7965,dense,Who,F,Jennifer Saunders,0,0.0,retrieval_answer_string_missing
+qb_7965,hybrid,Who,F,Jennifer Saunders,0,0.0,retrieval_answer_string_missing
+qb_7965,rerank,Who,F,Jennifer Saunders,0,0.0,retrieval_answer_string_missing
+qb_7965,dense_new,Who,F,Jennifer Saunders,0,0.0,retrieval_answer_string_missing
+qb_7965,rerank_new,Who,F,Jennifer Saunders,0,0.0,retrieval_answer_string_missing
+qb_3644,closed,Which,F,Margaret Thatcher,0,0.0,answer_mismatch_no_retrieval
+qb_3644,extractive,Which,F,"Naomie Harris, British actress * September 7 - Shannon Elizabeth",0,0.2,retrieval_answer_string_missing
+qb_3644,dense,Which,F,Naomie Harris,0,0.0,retrieval_answer_string_missing
+qb_3644,hybrid,Which,F,Naomie Harris,0,0.0,retrieval_answer_string_missing
+qb_3644,rerank,Which,F,Sharon Tate,0,0.0,retrieval_answer_string_missing
+qb_3644,dense_new,Which,F,Carrie,0,0.0,retrieval_answer_string_missing
+qb_3644,rerank_new,Which,F,Jane Russell,0,0.0,retrieval_answer_string_missing
+qb_7768,closed,Which,H,Queen Victoria,0,0.0,answer_mismatch_no_retrieval
+qb_7768,extractive,Which,H,Edward III,1,1.0,correct
+qb_7768,dense,Which,H,Edward III,1,1.0,correct
+qb_7768,hybrid,Which,H,Edward III,1,1.0,correct
+qb_7768,rerank,Which,H,Edward III,1,1.0,correct
+qb_7768,dense_new,Which,H,Edward III,1,1.0,correct
+qb_7768,rerank_new,Which,H,Edward III,1,1.0,correct
+qb_4017,closed,Which,S,Ligustrum,1,1.0,correct
+qb_4017,extractive,Which,S,,0,0.0,extractive_abstained
+qb_4017,dense,Which,S,Betula,0,0.0,corpus_answer_string_missing
+qb_4017,hybrid,Which,S,Arturus,0,0.0,corpus_answer_string_missing
+qb_4017,rerank,Which,S,Lilium,0,0.0,corpus_answer_string_missing
+qb_4017,dense_new,Which,S,Barberry,0,0.0,corpus_answer_string_missing
+qb_4017,rerank_new,Which,S,Hydrangea,0,0.0,corpus_answer_string_missing
+qb_9264,closed,Which,G,Aquifer,0,0.0,answer_mismatch_no_retrieval
+qb_9264,extractive,Which,G,Arabian Peninsula,0,0.4,mismatch_with_alias_in_recorded_passages
+qb_9264,dense,Which,G,Oman,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9264,hybrid,Which,G,Oman,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9264,rerank,Which,G,Saudi Arabia,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9264,dense_new,Which,G,Red Sea,0,0.4,generation_wrong_with_answer_string_in_context
+qb_9264,rerank_new,Which,G,Red Sea,0,0.4,generation_wrong_with_answer_string_in_context
+qb_8267,closed,Which,C,November,0,0.0,answer_mismatch_no_retrieval
+qb_8267,extractive,Which,C,11 November,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8267,dense,Which,C,May,0,0.0,retrieval_answer_string_missing
+qb_8267,hybrid,Which,C,March,0,0.0,context_selection_or_truncation
+qb_8267,rerank,Which,C,July,0,0.0,retrieval_answer_string_missing
+qb_8267,dense_new,Which,C,May,0,0.0,retrieval_answer_string_missing
+qb_8267,rerank_new,Which,C,May,0,0.0,retrieval_answer_string_missing
+qb_5538,closed,Which,C,Lamb,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_5538,extractive,Which,C,Scottish,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5538,dense,Which,C,Sheep,1,1.0,correct
+qb_5538,hybrid,Which,C,Sheep,1,1.0,correct
+qb_5538,rerank,Which,C,Sheep,1,1.0,correct
+qb_5538,dense_new,Which,C,Sheep,1,1.0,correct
+qb_5538,rerank_new,Which,C,Sheep,1,1.0,correct
+qb_7576,closed,Which,G,Ukraine,0,0.0,answer_mismatch_no_retrieval
+qb_7576,extractive,Which,G,Turkey,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7576,dense,Which,G,Netherlands,0,0.0,retrieval_answer_string_missing
+qb_7576,hybrid,Which,G,Ukraine,0,0.0,retrieval_answer_string_missing
+qb_7576,rerank,Which,G,Turkey,0,0.0,retrieval_answer_string_missing
+qb_7576,dense_new,Which,G,Turkey,0,0.0,retrieval_answer_string_missing
+qb_7576,rerank_new,Which,G,Estonia,0,0.0,retrieval_answer_string_missing
+qb_6369,closed,Where,H,London,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_6369,extractive,Where,H,the North,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_6369,dense,Where,H,England,0,0.0,context_selection_or_truncation
+qb_6369,hybrid,Where,H,Bosworth Field,0,0.0,context_selection_or_truncation
+qb_6369,rerank,Where,H,Bosworth Field,0,0.0,context_selection_or_truncation
+qb_6369,dense_new,Where,H,The Tower,0,0.6666666666666666,context_selection_or_truncation
+qb_6369,rerank_new,Where,H,Bosworth Field,0,0.0,context_selection_or_truncation
+qb_3880,closed,Which,F,Tom Cruise,0,0.0,answer_mismatch_no_retrieval
+qb_3880,extractive,Which,F,George Hanson,0,0.0,retrieval_answer_string_missing
+qb_3880,dense,Which,F,Jack Nicholson,1,1.0,correct
+qb_3880,hybrid,Which,F,Jack Nicholson,1,1.0,correct
+qb_3880,rerank,Which,F,Jack Nicholson,1,1.0,correct
+qb_3880,dense_new,Which,F,Peter Fonda,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3880,rerank_new,Which,F,Jack Nicholson,1,1.0,correct
+qb_9353,closed,Which,S,Jupiter,0,0.0,answer_mismatch_no_retrieval
+qb_9353,extractive,Which,S,Neptune,1,1.0,correct
+qb_9353,dense,Which,S,Neptune,1,1.0,correct
+qb_9353,hybrid,Which,S,Neptune,1,1.0,correct
+qb_9353,rerank,Which,S,Venus,0,0.0,context_selection_or_truncation
+qb_9353,dense_new,Which,S,Neptune,1,1.0,correct
+qb_9353,rerank_new,Which,S,Venus,0,0.0,context_selection_or_truncation
+qb_8707,closed,What,F,Lola,0,0.0,answer_mismatch_no_retrieval
+qb_8707,extractive,What,F,Kubrick,0,0.0,retrieval_answer_string_missing
+qb_8707,dense,What,F,Humbert,0,0.0,retrieval_answer_string_missing
+qb_8707,hybrid,What,F,Humbert,0,0.0,retrieval_answer_string_missing
+qb_8707,rerank,What,F,Humbert,0,0.0,retrieval_answer_string_missing
+qb_8707,dense_new,What,F,Sue Lyon,0,0.0,retrieval_answer_string_missing
+qb_8707,rerank_new,What,F,Sue Lyon,0,0.0,retrieval_answer_string_missing
+qb_6721,closed,What,F,Robin,0,0.0,answer_mismatch_no_retrieval
+qb_6721,extractive,What,F,Sparrow,0,0.6666666666666666,retrieval_answer_string_missing
+qb_6721,dense,What,F,Tom Driberg,0,0.0,retrieval_answer_string_missing
+qb_6721,hybrid,What,F,Tom Driberg,0,0.0,context_selection_or_truncation
+qb_6721,rerank,What,F,Bob Crippen,0,0.0,retrieval_answer_string_missing
+qb_6721,dense_new,What,F,Attlee,0,0.0,retrieval_answer_string_missing
+qb_6721,rerank_new,What,F,Alan Beresford,0,0.0,retrieval_answer_string_missing
+qb_3803,closed,Which,C,Animal Welfare,0,0.0,answer_mismatch_no_retrieval
+qb_3803,extractive,Which,C,Barnardo ' s,0,0.25,corpus_answer_string_missing
+qb_3803,dense,Which,C,Dove House,0,0.0,corpus_answer_string_missing
+qb_3803,hybrid,Which,C,Tommy's,0,0.25,corpus_answer_string_missing
+qb_3803,rerank,Which,C,The British Red Cross,0,0.0,corpus_answer_string_missing
+qb_3803,dense_new,Which,C,Dove House,0,0.0,corpus_answer_string_missing
+qb_3803,rerank_new,Which,C,PETA,0,0.0,corpus_answer_string_missing
+qb_7339,closed,Which,C,Euromart,0,0.0,answer_mismatch_no_retrieval
+qb_7339,extractive,Which,C,,0,0.0,extractive_abstained
+qb_7339,dense,Which,C,Burberry,0,0.0,corpus_answer_string_missing
+qb_7339,hybrid,Which,C,Hugo Boss,0,0.0,corpus_answer_string_missing
+qb_7339,rerank,Which,C,Maison de Bonneterie,0,0.0,corpus_answer_string_missing
+qb_7339,dense_new,Which,C,Michael Kors,0,0.0,corpus_answer_string_missing
+qb_7339,rerank_new,Which,C,Yves Saint Laurent,0,0.0,corpus_answer_string_missing
+qb_7880,closed,What,A,John Simon,0,0.8,answer_mismatch_no_retrieval
+qb_7880,extractive,What,A,Strange,0,0.0,retrieval_answer_string_missing
+qb_7880,dense,What,A,Elton John,0,0.4,retrieval_answer_string_missing
+qb_7880,hybrid,What,A,Puff Daddy,0,0.0,context_selection_or_truncation
+qb_7880,rerank,What,A,John Lennon,0,0.4,retrieval_answer_string_missing
+qb_7880,dense_new,What,A,Elton John,0,0.4,retrieval_answer_string_missing
+qb_7880,rerank_new,What,A,Paul Buckmaster,0,0.0,retrieval_answer_string_missing
+qb_8360,closed,What,C,Silk gown,0,0.5,answer_mismatch_no_retrieval
+qb_8360,extractive,What,C,Woolsack,0,0.0,corpus_answer_string_missing
+qb_8360,dense,What,C,Edward,0,0.0,corpus_answer_string_missing
+qb_8360,hybrid,What,C,A shawl,0,0.0,corpus_answer_string_missing
+qb_8360,rerank,What,C,Kilt,0,0.0,corpus_answer_string_missing
+qb_8360,dense_new,What,C,The Judges' Woolsack,0,0.0,corpus_answer_string_missing
+qb_8360,rerank_new,What,C,The sarong,0,0.0,corpus_answer_string_missing
+qb_3648,closed,Who,H,John Kennedy,0,0.0,answer_mismatch_no_retrieval
+qb_3648,extractive,Who,H,Richard Nixon,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_3648,dense,Who,H,John Fitzgerald,0,0.0,retrieval_answer_string_missing
+qb_3648,hybrid,Who,H,Richard Nixon,0,0.0,retrieval_answer_string_missing
+qb_3648,rerank,Who,H,Richard Nixon,0,0.0,retrieval_answer_string_missing
+qb_3648,dense_new,Who,H,Eisenhower,0,0.0,retrieval_answer_string_missing
+qb_3648,rerank_new,Who,H,Hubert Humphrey,0,0.0,retrieval_answer_string_missing
+qb_5502,closed,Who,C,Aphrodite,0,0.0,answer_mismatch_no_retrieval
+qb_5502,extractive,Who,C,Prometheus,1,1.0,correct
+qb_5502,dense,Who,C,Prometheus,1,1.0,correct
+qb_5502,hybrid,Who,C,Prometheus,1,1.0,correct
+qb_5502,rerank,Who,C,Prometheus,1,1.0,correct
+qb_5502,dense_new,Who,C,Prometheus,1,1.0,correct
+qb_5502,rerank_new,Who,C,Prometheus,1,1.0,correct
+qb_6149,closed,Which,F,The Lions,0,0.0,answer_mismatch_no_retrieval
+qb_6149,extractive,Which,F,High School Musical,0,0.0,retrieval_answer_string_missing
+qb_6149,dense,Which,F,Tangled,0,0.0,retrieval_answer_string_missing
+qb_6149,hybrid,Which,F,Junoon,0,0.0,context_selection_or_truncation
+qb_6149,rerank,Which,F,Fo' Dolla',0,0.0,retrieval_answer_string_missing
+qb_6149,dense_new,Which,F,The Music Man,0,0.0,retrieval_answer_string_missing
+qb_6149,rerank_new,Which,F,Fo' Dolla',0,0.0,retrieval_answer_string_missing
+qb_5400,closed,Which,T,Manchester United,0,0.0,answer_mismatch_no_retrieval
+qb_5400,extractive,Which,T,U21s,0,0.0,retrieval_answer_string_missing
+qb_5400,dense,Which,T,Wycombe,0,0.0,retrieval_answer_string_missing
+qb_5400,hybrid,Which,T,Chelsea,0,0.0,retrieval_answer_string_missing
+qb_5400,rerank,Which,T,Chelsea,0,0.0,retrieval_answer_string_missing
+qb_5400,dense_new,Which,T,Wycombe Wanderers,0,0.0,retrieval_answer_string_missing
+qb_5400,rerank_new,Which,T,Sheffield Wednesday,0,0.0,retrieval_answer_string_missing
+qb_6330,closed,Which,F,Jerry Lee Lewis,0,0.0,answer_mismatch_no_retrieval
+qb_6330,extractive,Which,F,,0,0.0,extractive_abstained
+qb_6330,dense,Which,F,Winkler,0,0.0,retrieval_answer_string_missing
+qb_6330,hybrid,Which,F,Jimmy Haas,0,0.0,retrieval_answer_string_missing
+qb_6330,rerank,Which,F,Al Molinaro,0,0.0,retrieval_answer_string_missing
+qb_6330,dense_new,Which,F,Pat Morita,0,0.0,retrieval_answer_string_missing
+qb_6330,rerank_new,Which,F,Pat Morita,0,0.0,retrieval_answer_string_missing
+qb_7011,closed,Which,H,Henry VIII,0,0.0,answer_mismatch_no_retrieval
+qb_7011,extractive,Which,H,"Richard "" Dick "" Turpin",0,0.8,mismatch_with_alias_in_recorded_passages
+qb_7011,dense,Which,H,Dick Turpin,1,1.0,correct
+qb_7011,hybrid,Which,H,Dick Turpin,1,1.0,correct
+qb_7011,rerank,Which,H,Dick Turpin,1,1.0,correct
+qb_7011,dense_new,Which,H,Dick Turpin,1,1.0,correct
+qb_7011,rerank_new,Which,H,Richard Turpin,1,1.0,correct
+qb_3798,closed,Who,F,Tom Clancy,0,0.0,answer_mismatch_no_retrieval
+qb_3798,extractive,Who,F,Kenneth Barlow,0,0.0,corpus_answer_string_missing
+qb_3798,dense,Who,F,Johnny Briggs,0,0.0,corpus_answer_string_missing
+qb_3798,hybrid,Who,F,Johnny Briggs,0,0.0,corpus_answer_string_missing
+qb_3798,rerank,Who,F,Johnny Briggs,0,0.0,corpus_answer_string_missing
+qb_3798,dense_new,Who,F,Johnny Briggs,0,0.0,corpus_answer_string_missing
+qb_3798,rerank_new,Who,F,Johnny Briggs,0,0.0,corpus_answer_string_missing
+qb_4911,closed,What,F,High School,0,0.4,answer_mismatch_no_retrieval
+qb_4911,extractive,What,F,The Sir James Barrie Primary School,0,0.25,corpus_answer_string_missing
+qb_4911,dense,What,F,Woodcote,0,0.0,corpus_answer_string_missing
+qb_4911,hybrid,What,F,Haltemprice,0,0.0,corpus_answer_string_missing
+qb_4911,rerank,What,F,Haltemprice,0,0.0,corpus_answer_string_missing
+qb_4911,dense_new,What,F,Burnham,0,0.0,corpus_answer_string_missing
+qb_4911,rerank_new,What,F,Haltemprice,0,0.0,corpus_answer_string_missing
+qb_8379,closed,Which,L,Harry Potter,0,0.0,answer_mismatch_no_retrieval
+qb_8379,extractive,Which,L,,0,0.0,extractive_abstained
+qb_8379,dense,Which,L,Household Words,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8379,hybrid,Which,L,Household Words,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8379,rerank,Which,L,Household Words,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8379,dense_new,Which,L,Bleak House,1,1.0,correct
+qb_8379,rerank_new,Which,L,Bleak House,1,1.0,correct
+qb_9245,closed,Which,C,Thames Line,0,0.5,answer_mismatch_no_retrieval
+qb_9245,extractive,Which,C,The Northern line,0,0.5,mismatch_with_alias_in_recorded_passages
+qb_9245,dense,Which,C,Victoria line,0,0.5,context_selection_or_truncation
+qb_9245,hybrid,Which,C,Thameslink,0,0.0,context_selection_or_truncation
+qb_9245,rerank,Which,C,The Northern line,0,0.5,generation_wrong_with_answer_string_in_context
+qb_9245,dense_new,Which,C,The Tube,0,0.0,context_selection_or_truncation
+qb_9245,rerank_new,Which,C,Central line,0,0.5,generation_wrong_with_answer_string_in_context
+qb_8074,closed,Which,G,Uganda,0,0.0,answer_mismatch_no_retrieval
+qb_8074,extractive,Which,G,Zimbabwe,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8074,dense,Which,G,Zimbabwe,0,0.0,retrieval_answer_string_missing
+qb_8074,hybrid,Which,G,Armenia,0,0.0,retrieval_answer_string_missing
+qb_8074,rerank,Which,G,Congo,0,0.0,retrieval_answer_string_missing
+qb_8074,dense_new,Which,G,Zimbabwe,0,0.0,retrieval_answer_string_missing
+qb_8074,rerank_new,Which,G,Zimbabwe,0,0.0,retrieval_answer_string_missing
+qb_7658,closed,What,C,The Shoppes,0,0.0,answer_mismatch_no_retrieval
+qb_7658,extractive,What,C,,0,0.0,extractive_abstained
+qb_7658,dense,What,C,Knight Frank & Rutley,0,0.0,retrieval_answer_string_missing
+qb_7658,hybrid,What,C,Sex,1,1.0,correct
+qb_7658,rerank,What,C,Selfridges,0,0.0,retrieval_answer_string_missing
+qb_7658,dense_new,What,C,Knight Frank & Rutley,0,0.0,retrieval_answer_string_missing
+qb_7658,rerank_new,What,C,Selfridges,0,0.0,retrieval_answer_string_missing
+qb_9140,closed,Which,H,Queen Elizabeth,0,0.0,answer_mismatch_no_retrieval
+qb_9140,extractive,Which,H,,0,0.0,extractive_abstained
+qb_9140,dense,Which,H,Martin Luther King,0,0.3333333333333333,retrieval_answer_string_missing
+qb_9140,hybrid,Which,H,Queen Elizabeth,0,0.0,context_selection_or_truncation
+qb_9140,rerank,Which,H,King George II,1,1.0,correct
+qb_9140,dense_new,Which,H,George Washington,0,0.5,retrieval_answer_string_missing
+qb_9140,rerank_new,Which,H,George II,1,1.0,correct
+qb_8138,closed,What,S,Laboratory,0,0.0,answer_mismatch_no_retrieval
+qb_8138,extractive,What,S,Black Maria,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8138,dense,What,S,Menlo Park,1,1.0,correct
+qb_8138,hybrid,What,S,The Edison Institute,0,0.0,context_selection_or_truncation
+qb_8138,rerank,What,S,Menlo Park,1,1.0,correct
+qb_8138,dense_new,What,S,Menlo Park,1,1.0,correct
+qb_8138,rerank_new,What,S,Menlo Park,1,1.0,correct
+qb_8834,closed,What,H,Theodore Roosevelt,0,0.0,answer_mismatch_no_retrieval
+qb_8834,extractive,What,H,,0,0.0,extractive_abstained
+qb_8834,dense,What,H,Crime bossos,0,0.0,retrieval_answer_string_missing
+qb_8834,hybrid,What,H,Crime bossos,0,0.0,context_selection_or_truncation
+qb_8834,rerank,What,H,Bruce Wayne,0,0.0,retrieval_answer_string_missing
+qb_8834,dense_new,What,H,Crime bossos,0,0.0,retrieval_answer_string_missing
+qb_8834,rerank_new,What,H,John Rann,0,0.0,retrieval_answer_string_missing
+qb_3830,closed,Which,F,Animals,0,0.0,answer_mismatch_no_retrieval
+qb_3830,extractive,Which,F,The Mr. Men Show,0,0.3333333333333333,retrieval_answer_string_missing
+qb_3830,dense,Which,F,The Mr. Men Show,0,0.3333333333333333,retrieval_answer_string_missing
+qb_3830,hybrid,Which,F,The Mr. Men Show,0,0.3333333333333333,retrieval_answer_string_missing
+qb_3830,rerank,Which,F,The Mr. Men Show,0,0.3333333333333333,retrieval_answer_string_missing
+qb_3830,dense_new,Which,F,The Mr. Men,0,0.0,retrieval_answer_string_missing
+qb_3830,rerank_new,Which,F,The Mr. Men,0,0.0,retrieval_answer_string_missing
+qb_6143,closed,Which,T,Boxing,0,0.0,answer_mismatch_no_retrieval
+qb_6143,extractive,Which,T,Junior Mr. Europe,0,0.4,mismatch_with_alias_in_recorded_passages
+qb_6143,dense,Which,T,Pumping Iron,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6143,hybrid,Which,T,Arnold Schwarzenegger,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6143,rerank,Which,T,The Arnold Classic,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6143,dense_new,Which,T,Mr. Olympia,1,1.0,correct
+qb_6143,rerank_new,Which,T,Mr. Olympia,1,1.0,correct
+qb_3855,closed,Which,G,Israel,1,1.0,correct
+qb_3855,extractive,Which,G,,0,0.0,extractive_abstained
+qb_3855,dense,Which,G,Israel,1,1.0,correct
+qb_3855,hybrid,Which,G,Palestine,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_3855,rerank,Which,G,Israel,1,1.0,correct
+qb_3855,dense_new,Which,G,Israel,1,1.0,correct
+qb_3855,rerank_new,Which,G,Israel,1,1.0,correct
+qb_4561,closed,What,G,Montgomery,1,1.0,correct
+qb_4561,extractive,What,G,Tuscaloosa,0,0.0,retrieval_answer_string_missing
+qb_4561,dense,What,G,Tuscaloosa,0,0.0,retrieval_answer_string_missing
+qb_4561,hybrid,What,G,Tuscaloosa,0,0.0,retrieval_answer_string_missing
+qb_4561,rerank,What,G,Tuscaloosa,0,0.0,retrieval_answer_string_missing
+qb_4561,dense_new,What,G,Tuscaloosa,0,0.0,retrieval_answer_string_missing
+qb_4561,rerank_new,What,G,Tuscaloosa,0,0.0,retrieval_answer_string_missing
+qb_4738,closed,What,L,Black,0,0.0,answer_mismatch_no_retrieval
+qb_4738,extractive,What,L,,0,0.0,extractive_abstained
+qb_4738,dense,What,L,Beetle,0,0.0,retrieval_answer_string_missing
+qb_4738,hybrid,What,L,Mohair,0,0.0,retrieval_answer_string_missing
+qb_4738,rerank,What,L,Brown,0,0.0,retrieval_answer_string_missing
+qb_4738,dense_new,What,L,T-shirt,0,0.0,retrieval_answer_string_missing
+qb_4738,rerank_new,What,L,Teddy bear,0,0.0,retrieval_answer_string_missing
+qb_4415,closed,What,H,Anne Frank,0,0.0,answer_mismatch_no_retrieval
+qb_4415,extractive,What,H,Margot,1,1.0,correct
+qb_4415,dense,What,H,Margot,1,1.0,correct
+qb_4415,hybrid,What,H,Margot,1,1.0,correct
+qb_4415,rerank,What,H,Margot,1,1.0,correct
+qb_4415,dense_new,What,H,Margot,1,1.0,correct
+qb_4415,rerank_new,What,H,Margot,1,1.0,correct
+qb_5444,closed,Which,T,India,1,1.0,correct
+qb_5444,extractive,Which,T,Germany,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5444,dense,Which,T,Bahrain,0,0.0,context_selection_or_truncation
+qb_5444,hybrid,Which,T,Bahrain,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5444,rerank,Which,T,Malaysia,0,0.0,context_selection_or_truncation
+qb_5444,dense_new,Which,T,Germany,0,0.0,context_selection_or_truncation
+qb_5444,rerank_new,Which,T,Malaysia,0,0.0,context_selection_or_truncation
+qb_3869,closed,Which,G,Egypt,1,1.0,correct
+qb_3869,extractive,Which,G,Egypt,1,1.0,correct
+qb_3869,dense,Which,G,Egypt,1,1.0,correct
+qb_3869,hybrid,Which,G,Egypt,1,1.0,correct
+qb_3869,rerank,Which,G,Egypt,1,1.0,correct
+qb_3869,dense_new,Which,G,Egypt,1,1.0,correct
+qb_3869,rerank_new,Which,G,Egypt,1,1.0,correct
+qb_8445,closed,Which,S,The skin,1,1.0,correct
+qb_8445,extractive,Which,S,eyes and around the eyelids,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8445,dense,Which,S,Hypodermis,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8445,hybrid,Which,S,Dermis,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8445,rerank,Which,S,The tongue,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8445,dense_new,Which,S,Dermis,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8445,rerank_new,Which,S,The tongue,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7062,closed,Which,C,March,0,0.0,answer_mismatch_no_retrieval
+qb_7062,extractive,Which,C,1 May 1933,0,0.5,mismatch_with_alias_in_recorded_passages
+qb_7062,dense,Which,C,November,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7062,hybrid,Which,C,May,1,1.0,correct
+qb_7062,rerank,Which,C,November,0,0.0,context_selection_or_truncation
+qb_7062,dense_new,Which,C,May,1,1.0,correct
+qb_7062,rerank_new,Which,C,August,0,0.0,context_selection_or_truncation
+qb_8660,closed,Which,T,Cross Country,0,0.0,answer_mismatch_no_retrieval
+qb_8660,extractive,Which,T,,0,0.0,extractive_abstained
+qb_8660,dense,Which,T,Throws,0,0.0,context_selection_or_truncation
+qb_8660,hybrid,Which,T,Throws,0,0.0,context_selection_or_truncation
+qb_8660,rerank,Which,T,The marathon,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8660,dense_new,Which,T,Cross country,0,0.0,context_selection_or_truncation
+qb_8660,rerank_new,Which,T,Running,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4745,closed,Which,F,Jackpot,0,0.0,answer_mismatch_no_retrieval
+qb_4745,extractive,Which,F,The Price Is Right Live!,0,0.0,retrieval_answer_string_missing
+qb_4745,dense,Which,F,Monopoly,0,0.0,retrieval_answer_string_missing
+qb_4745,hybrid,Which,F,Jackpots,0,0.0,retrieval_answer_string_missing
+qb_4745,rerank,Which,F,Price Is Right,0,0.0,retrieval_answer_string_missing
+qb_4745,dense_new,Which,F,Monopoly,0,0.0,retrieval_answer_string_missing
+qb_4745,rerank_new,Which,F,Price Is Right,0,0.0,retrieval_answer_string_missing
+qb_4130,closed,Which,L,Bullfighting,0,0.0,answer_mismatch_no_retrieval
+qb_4130,extractive,Which,L,Death in the Afternoon,1,1.0,correct
+qb_4130,dense,Which,L,Death In The Afternoon,1,1.0,correct
+qb_4130,hybrid,Which,L,Death In The Afternoon,1,1.0,correct
+qb_4130,rerank,Which,L,Death In The Afternoon,1,1.0,correct
+qb_4130,dense_new,Which,L,Death In The Afternoon,1,1.0,correct
+qb_4130,rerank_new,Which,L,Death In The Afternoon,1,1.0,correct
+qb_5784,closed,Which,G,Colorado,0,0.0,answer_mismatch_no_retrieval
+qb_5784,extractive,Which,G,,0,0.0,extractive_abstained
+qb_5784,dense,Which,G,Afghanistan,0,0.0,retrieval_answer_string_missing
+qb_5784,hybrid,Which,G,Texas,0,0.0,retrieval_answer_string_missing
+qb_5784,rerank,Which,G,Kansas,0,0.0,context_selection_or_truncation
+qb_5784,dense_new,Which,G,Arizona,0,0.0,retrieval_answer_string_missing
+qb_5784,rerank_new,Which,G,Kansas,0,0.0,context_selection_or_truncation
+qb_3192,closed,What,H,Louis XIV,0,0.0,answer_mismatch_no_retrieval
+qb_3192,extractive,What,H,great - grandson,1,1.0,correct
+qb_3192,dense,What,H,Duke of Burgundy,0,0.2857142857142857,generation_wrong_with_answer_string_in_context
+qb_3192,hybrid,What,H,Duke of Burgundy,0,0.2857142857142857,generation_wrong_with_answer_string_in_context
+qb_3192,rerank,What,H,Queen Anne,0,0.0,context_selection_or_truncation
+qb_3192,dense_new,What,H,Great-grandson,1,1.0,correct
+qb_3192,rerank_new,What,H,Queen Anne,0,0.0,context_selection_or_truncation
+qb_7709,closed,What,L,The Dark Knight,0,0.0,answer_mismatch_no_retrieval
+qb_7709,extractive,What,L,the Constitutional History of England,0,0.0,retrieval_answer_string_missing
+qb_7709,dense,What,L,Hearts In Atlantis,0,0.0,retrieval_answer_string_missing
+qb_7709,hybrid,What,L,Hearts In Atlantis,0,0.0,retrieval_answer_string_missing
+qb_7709,rerank,What,L,A Sound of Thunder,0,0.0,retrieval_answer_string_missing
+qb_7709,dense_new,What,L,Hearts In Atlantis,0,0.0,retrieval_answer_string_missing
+qb_7709,rerank_new,What,L,A Sound of Thunder,0,0.0,retrieval_answer_string_missing
+qb_5398,closed,What,L,Die Rauber,1,1.0,correct
+qb_5398,extractive,What,L,The Conspirators,0,0.0,retrieval_answer_string_missing
+qb_5398,dense,What,L,The Conspirators,0,0.0,retrieval_answer_string_missing
+qb_5398,hybrid,What,L,Winterreise,0,0.0,retrieval_answer_string_missing
+qb_5398,rerank,What,L,Winterreise,0,0.0,retrieval_answer_string_missing
+qb_5398,dense_new,What,L,Die Verschworenen,0,0.5,retrieval_answer_string_missing
+qb_5398,rerank_new,What,L,Winterreise,0,0.0,retrieval_answer_string_missing
+qb_7640,closed,Which,G,Spain,1,1.0,correct
+qb_7640,extractive,Which,G,Madrid,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_7640,dense,Which,G,Spain,1,1.0,correct
+qb_7640,hybrid,Which,G,Spain,1,1.0,correct
+qb_7640,rerank,Which,G,Spain,1,1.0,correct
+qb_7640,dense_new,Which,G,Spain,1,1.0,correct
+qb_7640,rerank_new,Which,G,Spain,1,1.0,correct
+qb_4151,closed,Which,A,Michelangelo,0,0.0,answer_mismatch_no_retrieval
+qb_4151,extractive,Which,A,Primaticcio and Rosso Fiorentino,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_4151,dense,Which,A,Pablo Picasso,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4151,hybrid,Which,A,Jean Fouquet,0,0.0,context_selection_or_truncation
+qb_4151,rerank,Which,A,Jean Fouquet,0,0.0,context_selection_or_truncation
+qb_4151,dense_new,Which,A,Vincent van Gogh,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4151,rerank_new,Which,A,Jean Fouquet,0,0.0,context_selection_or_truncation
+qb_9009,closed,What,F,Titanic,0,0.0,answer_mismatch_no_retrieval
+qb_9009,extractive,What,F,Mobile Suit Gundam,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9009,dense,What,F,The Five,0,0.0,context_selection_or_truncation
+qb_9009,hybrid,What,F,The Deadly Assassin,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9009,rerank,What,F,Cybermen,0,0.0,context_selection_or_truncation
+qb_9009,dense_new,What,F,The Five Doctors,0,0.0,context_selection_or_truncation
+qb_9009,rerank_new,What,F,TARDIS,0,0.0,context_selection_or_truncation
+qb_4950,closed,Who,F,Tom Cruise,0,0.0,answer_mismatch_no_retrieval
+qb_4950,extractive,Who,F,Liam Neeson,0,0.0,retrieval_answer_string_missing
+qb_4950,dense,Who,F,Robert Townsend,0,0.0,retrieval_answer_string_missing
+qb_4950,hybrid,Who,F,Marlon Brando,0,0.0,retrieval_answer_string_missing
+qb_4950,rerank,Who,F,Sean Penn,0,0.0,retrieval_answer_string_missing
+qb_4950,dense_new,Who,F,John Goodman,0,0.0,retrieval_answer_string_missing
+qb_4950,rerank_new,Who,F,Sean Penn,0,0.0,retrieval_answer_string_missing
+qb_5582,closed,What,H,Margaret,1,1.0,correct
+qb_5582,extractive,What,H,Denis Thatcher,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5582,dense,What,H,Frances Stevenson,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5582,hybrid,What,H,Hilda,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5582,rerank,What,H,Baroness Thatcher,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5582,dense_new,What,H,Frances,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5582,rerank_new,What,H,Baroness,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5431,closed,Which,T,Pele,0,0.0,answer_mismatch_no_retrieval
+qb_5431,extractive,Which,T,10,1,1.0,correct
+qb_5431,dense,Which,T,10,1,1.0,correct
+qb_5431,hybrid,Which,T,10,1,1.0,correct
+qb_5431,rerank,Which,T,10,1,1.0,correct
+qb_5431,dense_new,Which,T,10,1,1.0,correct
+qb_5431,rerank_new,Which,T,10,1,1.0,correct
+qb_5541,closed,Who,F,Oscar Wilde,0,0.0,answer_mismatch_no_retrieval
+qb_5541,extractive,Who,F,Bette Davis,1,1.0,correct
+qb_5541,dense,Who,F,Bette Davis,1,1.0,correct
+qb_5541,hybrid,Who,F,Bette Davis,1,1.0,correct
+qb_5541,rerank,Who,F,Bette Davis,1,1.0,correct
+qb_5541,dense_new,Who,F,Bette Davis,1,1.0,correct
+qb_5541,rerank_new,Who,F,Bette Davis,1,1.0,correct
+qb_8318,closed,Who,C,Aristotle,0,0.0,answer_mismatch_no_retrieval
+qb_8318,extractive,Who,C,,0,0.0,extractive_abstained
+qb_8318,dense,Who,C,Jupiter,0,0.0,retrieval_answer_string_missing
+qb_8318,hybrid,Who,C,Apollo,1,1.0,correct
+qb_8318,rerank,Who,C,Apollo,1,1.0,correct
+qb_8318,dense_new,Who,C,The Salii,0,0.0,retrieval_answer_string_missing
+qb_8318,rerank_new,Who,C,Apollo,1,1.0,correct
+qb_9518,closed,What,F,Robin,0,0.0,answer_mismatch_no_retrieval
+qb_9518,extractive,What,F,,0,0.0,extractive_abstained
+qb_9518,dense,What,F,Alex Avery,0,0.0,corpus_answer_string_missing
+qb_9518,hybrid,What,F,Robby,0,0.0,corpus_answer_string_missing
+qb_9518,rerank,What,F,Robby,0,0.0,corpus_answer_string_missing
+qb_9518,dense_new,What,F,Teddy Leopold,0,0.0,corpus_answer_string_missing
+qb_9518,rerank_new,What,F,Dr. Smith,0,0.0,corpus_answer_string_missing
+qb_3510,closed,Who,H,George Osborne,0,0.0,answer_mismatch_no_retrieval
+qb_3510,extractive,Who,H,Stanley Baldwin,1,1.0,correct
+qb_3510,dense,Who,H,Edward I,0,0.0,context_selection_or_truncation
+qb_3510,hybrid,Who,H,Stanley Baldwin,1,1.0,correct
+qb_3510,rerank,Who,H,Stanley Baldwin,1,1.0,correct
+qb_3510,dense_new,Who,H,Edward I,0,0.0,context_selection_or_truncation
+qb_3510,rerank_new,Who,H,Stanley Baldwin,1,1.0,correct
+qb_9445,closed,Which,A,The Blues,0,0.0,answer_mismatch_no_retrieval
+qb_9445,extractive,Which,A,Maria,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9445,dense,Which,A,Maria,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9445,hybrid,Which,A,Maria,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9445,rerank,Which,A,The Tide Is,0,0.8,generation_wrong_with_answer_string_in_context
+qb_9445,dense_new,Which,A,The Tide,0,0.5,generation_wrong_with_answer_string_in_context
+qb_9445,rerank_new,Which,A,Tide Is High,1,1.0,correct
+qb_6653,closed,What,T,Black,0,0.0,answer_mismatch_no_retrieval
+qb_6653,extractive,What,T,,0,0.0,extractive_abstained
+qb_6653,dense,What,T,13,0,0.0,context_selection_or_truncation
+qb_6653,hybrid,What,T,13,0,0.0,context_selection_or_truncation
+qb_6653,rerank,What,T,8,0,0.0,context_selection_or_truncation
+qb_6653,dense_new,What,T,13,0,0.0,context_selection_or_truncation
+qb_6653,rerank_new,What,T,13,0,0.0,context_selection_or_truncation
+qb_6665,closed,Which,A,Blues,0,0.0,answer_mismatch_no_retrieval
+qb_6665,extractive,Which,A,The Hues Corporation,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_6665,dense,Which,A,Fleetwood Mac,0,0.0,retrieval_answer_string_missing
+qb_6665,hybrid,Which,A,Hues Corporation,0,0.0,retrieval_answer_string_missing
+qb_6665,rerank,Which,A,Them,0,0.0,retrieval_answer_string_missing
+qb_6665,dense_new,Which,A,Hues Corporation,0,0.0,retrieval_answer_string_missing
+qb_6665,rerank_new,Which,A,Them,0,0.0,retrieval_answer_string_missing
+qb_5285,closed,Which,C,Honda,0,0.0,answer_mismatch_no_retrieval
+qb_5285,extractive,Which,C,,0,0.0,extractive_abstained
+qb_5285,dense,Which,C,Lockheed,0,0.0,retrieval_answer_string_missing
+qb_5285,hybrid,Which,C,Rolls Royce,0,0.0,retrieval_answer_string_missing
+qb_5285,rerank,Which,C,McDonnell Douglas,0,0.0,retrieval_answer_string_missing
+qb_5285,dense_new,Which,C,KLM,0,0.0,retrieval_answer_string_missing
+qb_5285,rerank_new,Which,C,KLM,0,0.0,retrieval_answer_string_missing
+qb_9368,closed,Which,A,The Lion King,0,0.0,answer_mismatch_no_retrieval
+qb_9368,extractive,Which,A,The Blue Boy,1,1.0,correct
+qb_9368,dense,Which,A,The Blue Boy,1,1.0,correct
+qb_9368,hybrid,Which,A,The Blue Boy,1,1.0,correct
+qb_9368,rerank,Which,A,The Blue Boy,1,1.0,correct
+qb_9368,dense_new,Which,A,The Blue Boy,1,1.0,correct
+qb_9368,rerank_new,Which,A,The Blue Boy,1,1.0,correct
+qb_4220,closed,Who,T,David Beckham,0,0.0,answer_mismatch_no_retrieval
+qb_4220,extractive,Who,T,Tommy Docherty,0,0.0,corpus_answer_string_missing
+qb_4220,dense,Who,T,Tommy Docherty,0,0.0,corpus_answer_string_missing
+qb_4220,hybrid,Who,T,Bobby Robson,0,0.0,corpus_answer_string_missing
+qb_4220,rerank,Who,T,Jackie Milburn,0,0.0,corpus_answer_string_missing
+qb_4220,dense_new,Who,T,David Moyes,0,0.0,corpus_answer_string_missing
+qb_4220,rerank_new,Who,T,Jackie Milburn,0,0.0,corpus_answer_string_missing
+qb_8798,closed,How,F,Three,0,0.0,answer_mismatch_no_retrieval
+qb_8798,extractive,How,F,,0,0.0,extractive_abstained
+qb_8798,dense,How,F,Three,0,0.0,retrieval_answer_string_missing
+qb_8798,hybrid,How,F,Six,1,1.0,correct
+qb_8798,rerank,How,F,Six,1,1.0,correct
+qb_8798,dense_new,How,F,Three,0,0.0,retrieval_answer_string_missing
+qb_8798,rerank_new,How,F,Six,1,1.0,correct
+qb_7765,closed,Where,L,Rome,0,0.0,answer_mismatch_no_retrieval
+qb_7765,extractive,Where,L,Gloucester,0,0.0,retrieval_answer_string_missing
+qb_7765,dense,Where,L,Macbeth,0,0.0,retrieval_answer_string_missing
+qb_7765,hybrid,Where,L,Macbeth,0,0.0,retrieval_answer_string_missing
+qb_7765,rerank,Where,L,Venice,0,0.0,retrieval_answer_string_missing
+qb_7765,dense_new,Where,L,America,0,0.0,retrieval_answer_string_missing
+qb_7765,rerank_new,Where,L,America,0,0.0,retrieval_answer_string_missing
+qb_9198,closed,Which,S,Alpha,1,1.0,correct
+qb_9198,extractive,Which,S,Alpha,1,1.0,correct
+qb_9198,dense,Which,S,Alpha,1,1.0,correct
+qb_9198,hybrid,Which,S,Alpha,1,1.0,correct
+qb_9198,rerank,Which,S,Alpha,1,1.0,correct
+qb_9198,dense_new,Which,S,Alpha,1,1.0,correct
+qb_9198,rerank_new,Which,S,Alpha,1,1.0,correct
+qb_7937,closed,Who,H,George Osborne,0,0.0,answer_mismatch_no_retrieval
+qb_7937,extractive,Who,H,Ramsay MacDonald,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7937,dense,Who,H,MacDonald,0,0.0,context_selection_or_truncation
+qb_7937,hybrid,Who,H,David Lloyd George,0,0.0,context_selection_or_truncation
+qb_7937,rerank,Who,H,Bonar Law,1,1.0,correct
+qb_7937,dense_new,Who,H,MacDonald,0,0.0,context_selection_or_truncation
+qb_7937,rerank_new,Who,H,Bonar Law,1,1.0,correct
+qb_4948,closed,Which,A,The Beatles,0,0.0,answer_mismatch_no_retrieval
+qb_4948,extractive,Which,A,Mötley Crüe,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4948,dense,Which,A,Van Morrison,0,0.0,retrieval_answer_string_missing
+qb_4948,hybrid,Which,A,Bloodrock,0,0.0,retrieval_answer_string_missing
+qb_4948,rerank,Which,A,Bloodrock,0,0.0,retrieval_answer_string_missing
+qb_4948,dense_new,Which,A,The Belfast Gypsies,0,0.0,retrieval_answer_string_missing
+qb_4948,rerank_new,Which,A,Bloodrock,0,0.0,retrieval_answer_string_missing
+qb_7761,closed,What,L,Margaret,0,0.0,answer_mismatch_no_retrieval
+qb_7761,extractive,What,L,Cordelia,1,1.0,correct
+qb_7761,dense,What,L,Cordelia,1,1.0,correct
+qb_7761,hybrid,What,L,Cordelia,1,1.0,correct
+qb_7761,rerank,What,L,Cordelia,1,1.0,correct
+qb_7761,dense_new,What,L,Cordelia,1,1.0,correct
+qb_7761,rerank_new,What,L,Cordelia,1,1.0,correct
+qb_3379,closed,Which,H,Westminster Abbey,0,0.0,answer_mismatch_no_retrieval
+qb_3379,extractive,Which,H,Henry VIII,0,0.0,retrieval_answer_string_missing
+qb_3379,dense,Which,H,Salisbury,0,0.0,retrieval_answer_string_missing
+qb_3379,hybrid,Which,H,Leicester Cathedral,0,0.0,retrieval_answer_string_missing
+qb_3379,rerank,Which,H,Leicester Cathedral,0,0.0,retrieval_answer_string_missing
+qb_3379,dense_new,Which,H,Salisbury,0,0.0,retrieval_answer_string_missing
+qb_3379,rerank_new,Which,H,Leicester,0,0.0,retrieval_answer_string_missing
+qb_7906,closed,What,F,John,0,0.0,answer_mismatch_no_retrieval
+qb_7906,extractive,What,F,,0,0.0,extractive_abstained
+qb_7906,dense,What,F,Bob Hope,0,0.0,retrieval_answer_string_missing
+qb_7906,hybrid,What,F,Terry,0,0.0,retrieval_answer_string_missing
+qb_7906,rerank,What,F,Bob,0,0.0,retrieval_answer_string_missing
+qb_7906,dense_new,What,F,Thelma,0,0.0,retrieval_answer_string_missing
+qb_7906,rerank_new,What,F,Bob,0,0.0,retrieval_answer_string_missing
+qb_9361,closed,Which,F,Oscar Wilde,0,0.0,answer_mismatch_no_retrieval
+qb_9361,extractive,Which,F,,0,0.0,extractive_abstained
+qb_9361,dense,Which,F,Drew Barrymore,0,0.0,retrieval_answer_string_missing
+qb_9361,hybrid,Which,F,Drew Barrymore,0,0.0,retrieval_answer_string_missing
+qb_9361,rerank,Which,F,Steve Martin Fischl,0,0.0,retrieval_answer_string_missing
+qb_9361,dense_new,Which,F,Andre Agassi,0,0.0,retrieval_answer_string_missing
+qb_9361,rerank_new,Which,F,Steve Martin,0,0.0,retrieval_answer_string_missing
+qb_9244,closed,Which,H,Russia,0,0.0,answer_mismatch_no_retrieval
+qb_9244,extractive,Which,H,Persia and Turkey,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9244,dense,Which,H,Turkey,0,0.0,context_selection_or_truncation
+qb_9244,hybrid,Which,H,Sweden,1,1.0,correct
+qb_9244,rerank,Which,H,Sweden,1,1.0,correct
+qb_9244,dense_new,Which,H,Turkey,0,0.0,context_selection_or_truncation
+qb_9244,rerank_new,Which,H,Sweden,1,1.0,correct
+qb_3565,closed,What,F,Two,0,0.0,answer_mismatch_no_retrieval
+qb_3565,extractive,What,F,"Apprentice, Corps de Ballet, Soloist and Principal",0,0.2,corpus_answer_string_missing
+qb_3565,dense,What,F,Helgi Tomasson,0,0.0,corpus_answer_string_missing
+qb_3565,hybrid,What,F,Helgi Tomasson,0,0.0,corpus_answer_string_missing
+qb_3565,rerank,What,F,Lydia Grant,0,0.0,corpus_answer_string_missing
+qb_3565,dense_new,What,F,John Paul Simoens,0,0.0,corpus_answer_string_missing
+qb_3565,rerank_new,What,F,Lydia Grant,0,0.0,corpus_answer_string_missing
+qb_8767,closed,Which,F,Richard Branson,0,0.0,answer_mismatch_no_retrieval
+qb_8767,extractive,Which,F,,0,0.0,extractive_abstained
+qb_8767,dense,Which,F,Danny Kaye,0,0.0,retrieval_answer_string_missing
+qb_8767,hybrid,Which,F,Leslie Nielsen,0,0.0,retrieval_answer_string_missing
+qb_8767,rerank,Which,F,Jeffrey Archer,0,0.0,retrieval_answer_string_missing
+qb_8767,dense_new,Which,F,Leslie Nielsen,0,0.0,retrieval_answer_string_missing
+qb_8767,rerank_new,Which,F,Jeffrey Archer,0,0.0,retrieval_answer_string_missing
+qb_6092,closed,What,T,Ryan,0,0.0,answer_mismatch_no_retrieval
+qb_6092,extractive,What,T,Ryan Joseph Wilson,0,0.5,mismatch_with_alias_in_recorded_passages
+qb_6092,dense,What,T,Joseph Wilson,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6092,hybrid,What,T,Joseph Wilson,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6092,rerank,What,T,Joseph,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6092,dense_new,What,T,Joseph Wilson,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6092,rerank_new,What,T,Joseph Wilson,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_9149,closed,Who,F,Tom Hanks,0,0.0,answer_mismatch_no_retrieval
+qb_9149,extractive,Who,F,William Holden * Detective Story,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9149,dense,Who,F,Jean-Luc Picard,0,0.0,context_selection_or_truncation
+qb_9149,hybrid,Who,F,Jean-Luc Picard,0,0.0,context_selection_or_truncation
+qb_9149,rerank,Who,F,Kirk Douglas,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9149,dense_new,Who,F,Horatio Nelson,0,0.0,context_selection_or_truncation
+qb_9149,rerank_new,Who,F,Horatio Nelson,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5520,closed,What,L,Yuri,0,0.0,answer_mismatch_no_retrieval
+qb_5520,extractive,What,L,Victor Frankenstein,0,1.0,alias_in_pool_not_in_recorded_passages
+qb_5520,dense,What,L,Victor Frankenstein,0,1.0,retrieval_answer_string_missing
+qb_5520,hybrid,What,L,Victor,0,0.6666666666666666,retrieval_answer_string_missing
+qb_5520,rerank,What,L,Frankenstein,0,0.6666666666666666,retrieval_answer_string_missing
+qb_5520,dense_new,What,L,Frankenstein,0,0.6666666666666666,retrieval_answer_string_missing
+qb_5520,rerank_new,What,L,Frankenstein,0,0.6666666666666666,retrieval_answer_string_missing
+qb_4106,closed,Which,S,7,0,0.0,answer_mismatch_no_retrieval
+qb_4106,extractive,Which,S,,0,0.0,extractive_abstained
+qb_4106,dense,Which,S,20,0,0.0,retrieval_answer_string_missing
+qb_4106,hybrid,Which,S,5,0,0.0,context_selection_or_truncation
+qb_4106,rerank,Which,S,5,0,0.0,context_selection_or_truncation
+qb_4106,dense_new,Which,S,4,0,0.0,retrieval_answer_string_missing
+qb_4106,rerank_new,Which,S,5,0,0.0,context_selection_or_truncation
+qb_7920,closed,Who,H,Margaret Thatcher,0,0.0,answer_mismatch_no_retrieval
+qb_7920,extractive,Who,H,King Francis I of France,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7920,dense,Who,H,Francis I,0,0.0,context_selection_or_truncation
+qb_7920,hybrid,Who,H,Catherine de Medici,0,0.0,context_selection_or_truncation
+qb_7920,rerank,Who,H,Henry III,0,0.5,retrieval_answer_string_missing
+qb_7920,dense_new,Who,H,Louis XIV,0,0.0,context_selection_or_truncation
+qb_7920,rerank_new,Who,H,Henry III,0,0.5,retrieval_answer_string_missing
+qb_5234,closed,Who,S,Charles Darwin,0,0.0,answer_mismatch_no_retrieval
+qb_5234,extractive,Who,S,,0,0.0,extractive_abstained
+qb_5234,dense,Who,S,William Gilbert,0,0.0,corpus_answer_string_missing
+qb_5234,hybrid,Who,S,Clive Sinclair,0,0.0,corpus_answer_string_missing
+qb_5234,rerank,Who,S,François Isaac de Rivaz,0,0.0,corpus_answer_string_missing
+qb_5234,dense_new,Who,S,Clive Sinclair,0,0.0,corpus_answer_string_missing
+qb_5234,rerank_new,Who,S,Babbage,0,0.0,corpus_answer_string_missing
+qb_4719,closed,Which,S,Pigment pigment,0,0.0,answer_mismatch_no_retrieval
+qb_4719,extractive,Which,S,melanin,1,1.0,correct
+qb_4719,dense,Which,S,Melanin,1,1.0,correct
+qb_4719,hybrid,Which,S,Melanin,1,1.0,correct
+qb_4719,rerank,Which,S,Melanin,1,1.0,correct
+qb_4719,dense_new,Which,S,Melanin,1,1.0,correct
+qb_4719,rerank_new,Which,S,Melanin,1,1.0,correct
+qb_8918,closed,Which,F,The Dark Knight,0,0.0,answer_mismatch_no_retrieval
+qb_8918,extractive,Which,F,Mice and Men,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8918,dense,Which,F,Of Mice and Men,0,0.2857142857142857,generation_wrong_with_answer_string_in_context
+qb_8918,hybrid,Which,F,East of Eden,0,0.3333333333333333,context_selection_or_truncation
+qb_8918,rerank,Which,F,Tortilla Flat,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8918,dense_new,Which,F,Of Mice and Men,0,0.2857142857142857,generation_wrong_with_answer_string_in_context
+qb_8918,rerank_new,Which,F,Tortilla Flat,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4021,closed,Which,G,London,0,0.0,answer_mismatch_no_retrieval
+qb_4021,extractive,Which,G,Denmark,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4021,dense,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_4021,hybrid,Which,G,Poole,0,0.0,context_selection_or_truncation
+qb_4021,rerank,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_4021,dense_new,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_4021,rerank_new,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_4306,closed,What,F,A dragon,0,0.0,answer_mismatch_no_retrieval
+qb_4306,extractive,What,F,,0,0.0,extractive_abstained
+qb_4306,dense,What,F,Daryl Dragon,0,0.0,retrieval_answer_string_missing
+qb_4306,hybrid,What,F,Nemo,0,0.0,retrieval_answer_string_missing
+qb_4306,rerank,What,F,Daryl Dragon,0,0.0,retrieval_answer_string_missing
+qb_4306,dense_new,What,F,Daryl,0,0.0,retrieval_answer_string_missing
+qb_4306,rerank_new,What,F,Daryl,0,0.0,retrieval_answer_string_missing
+qb_5532,closed,What,A,Folding,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_5532,extractive,What,A,ukiyo - e,0,0.0,retrieval_answer_string_missing
+qb_5532,dense,What,A,Moku hanga,0,0.0,retrieval_answer_string_missing
+qb_5532,hybrid,What,A,Kakiemon,0,0.0,retrieval_answer_string_missing
+qb_5532,rerank,What,A,Moku hanga,0,0.0,retrieval_answer_string_missing
+qb_5532,dense_new,What,A,Moku hanga,0,0.0,retrieval_answer_string_missing
+qb_5532,rerank_new,What,A,Moku hanga,0,0.0,retrieval_answer_string_missing
+qb_6681,closed,What,T,Terry Gene,1,1.0,correct
+qb_6681,extractive,What,T,"John Rambo "" * Luc Poirier",0,0.0,retrieval_answer_string_missing
+qb_6681,dense,What,T,Luc Poirier,0,0.0,retrieval_answer_string_missing
+qb_6681,hybrid,What,T,Luc Poirier,0,0.0,retrieval_answer_string_missing
+qb_6681,rerank,What,T,John Hennigan,0,0.0,retrieval_answer_string_missing
+qb_6681,dense_new,What,T,Rambo,0,0.0,retrieval_answer_string_missing
+qb_6681,rerank_new,What,T,Dane Boe,0,0.0,retrieval_answer_string_missing
+qb_8222,closed,Which,G,New York,0,0.0,answer_mismatch_no_retrieval
+qb_8222,extractive,Which,G,USA,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8222,dense,Which,G,Alabama,0,0.0,retrieval_answer_string_missing
+qb_8222,hybrid,Which,G,California,0,0.0,retrieval_answer_string_missing
+qb_8222,rerank,Which,G,Virginia,0,0.0,retrieval_answer_string_missing
+qb_8222,dense_new,Which,G,USA,0,0.0,retrieval_answer_string_missing
+qb_8222,rerank_new,Which,G,Virginia,0,0.0,retrieval_answer_string_missing
+qb_6635,closed,Which,G,Thames,1,1.0,correct
+qb_6635,extractive,Which,G,River Am,0,0.5,mismatch_with_alias_in_recorded_passages
+qb_6635,dense,Which,G,Bournemouth,0,0.0,context_selection_or_truncation
+qb_6635,hybrid,Which,G,Avon,0,0.0,context_selection_or_truncation
+qb_6635,rerank,Which,G,Thames,1,1.0,correct
+qb_6635,dense_new,Which,G,Bournemouth,0,0.0,context_selection_or_truncation
+qb_6635,rerank_new,Which,G,Thames,1,1.0,correct
+qb_3296,closed,Who,H,Charles I,0,0.5,answer_mismatch_no_retrieval
+qb_3296,extractive,Who,H,George I,1,1.0,correct
+qb_3296,dense,Who,H,William III,0,0.0,context_selection_or_truncation
+qb_3296,hybrid,Who,H,Queen Elizabeth II,0,0.0,context_selection_or_truncation
+qb_3296,rerank,Who,H,William III,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3296,dense_new,Who,H,William III,0,0.0,context_selection_or_truncation
+qb_3296,rerank_new,Who,H,William III,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5361,closed,What,C,Sapphire,0,0.0,answer_mismatch_no_retrieval
+qb_5361,extractive,What,C,,0,0.0,extractive_abstained
+qb_5361,dense,What,C,Palm wine,0,0.0,retrieval_answer_string_missing
+qb_5361,hybrid,What,C,Fenny,0,0.0,retrieval_answer_string_missing
+qb_5361,rerank,What,C,Fenny,0,0.0,retrieval_answer_string_missing
+qb_5361,dense_new,What,C,Rubies,0,0.0,retrieval_answer_string_missing
+qb_5361,rerank_new,What,C,Star,0,0.0,retrieval_answer_string_missing
+qb_6105,closed,How,T,Three,1,1.0,correct
+qb_6105,extractive,How,T,16,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_6105,dense,How,T,Three,1,1.0,correct
+qb_6105,hybrid,How,T,Three,1,1.0,correct
+qb_6105,rerank,How,T,Three,1,1.0,correct
+qb_6105,dense_new,How,T,3,1,1.0,correct
+qb_6105,rerank_new,How,T,3,1,1.0,correct
+qb_4470,closed,Which,S,Corys,0,0.0,answer_mismatch_no_retrieval
+qb_4470,extractive,Which,S,,0,0.0,extractive_abstained
+qb_4470,dense,Which,S,Calystegia,0,0.0,retrieval_answer_string_missing
+qb_4470,hybrid,Which,S,Bellis,0,0.0,retrieval_answer_string_missing
+qb_4470,rerank,Which,S,Bellis perennis,0,0.0,retrieval_answer_string_missing
+qb_4470,dense_new,Which,S,Hydrangea,0,0.0,retrieval_answer_string_missing
+qb_4470,rerank_new,Which,S,Corylus,1,1.0,correct
+qb_8494,closed,Which,T,Football,0,0.0,answer_mismatch_no_retrieval
+qb_8494,extractive,Which,T,Chicago Cubs,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8494,dense,Which,T,Baseball,1,1.0,correct
+qb_8494,hybrid,Which,T,Baseball,1,1.0,correct
+qb_8494,rerank,Which,T,Baseball,1,1.0,correct
+qb_8494,dense_new,Which,T,Baseball,1,1.0,correct
+qb_8494,rerank_new,Which,T,Baseball,1,1.0,correct
+qb_8614,closed,Which,C,Mocha,0,0.0,answer_mismatch_no_retrieval
+qb_8614,extractive,Which,C,,0,0.0,extractive_abstained
+qb_8614,dense,Which,C,Cocaine,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8614,hybrid,Which,C,Soft drink,0,0.5,context_selection_or_truncation
+qb_8614,rerank,Which,C,Coca Cola,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8614,dense_new,Which,C,Coke,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8614,rerank_new,Which,C,Soft drinks,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4358,closed,What,L,Eyelid,0,0.0,answer_mismatch_no_retrieval
+qb_4358,extractive,What,L,optic disc,0,0.0,retrieval_answer_string_missing
+qb_4358,dense,What,L,The optic disc,0,0.0,retrieval_answer_string_missing
+qb_4358,hybrid,What,L,Phonogram,0,0.0,retrieval_answer_string_missing
+qb_4358,rerank,What,L,Blind stud,0,0.0,retrieval_answer_string_missing
+qb_4358,dense_new,What,L,Ocular,0,0.0,retrieval_answer_string_missing
+qb_4358,rerank_new,What,L,Eyes,0,0.0,retrieval_answer_string_missing
+qb_4395,closed,Which,F,Malta,0,0.0,answer_mismatch_no_retrieval
+qb_4395,extractive,Which,F,Quahog,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_4395,dense,Which,F,Rhode Island,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4395,hybrid,Which,F,Rhode Island,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4395,rerank,Which,F,Rhode Island,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4395,dense_new,Which,F,Rhode Island,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4395,rerank_new,Which,F,Rhode Island,0,0.5,generation_wrong_with_answer_string_in_context
+qb_5097,closed,What,S,Skull,0,0.0,answer_mismatch_no_retrieval
+qb_5097,extractive,What,S,horse,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_5097,dense,What,S,Cat,0,0.0,retrieval_answer_string_missing
+qb_5097,hybrid,What,S,Hippogriff,0,0.0,retrieval_answer_string_missing
+qb_5097,rerank,What,S,Hippogriff,0,0.0,retrieval_answer_string_missing
+qb_5097,dense_new,What,S,Octopus,0,0.0,retrieval_answer_string_missing
+qb_5097,rerank_new,What,S,Hippogriff,0,0.0,retrieval_answer_string_missing
+qb_9129,closed,Who,A,Philip Morris,0,0.0,answer_mismatch_no_retrieval
+qb_9129,extractive,Who,A,Thomas Phillips Figgis,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9129,dense,Who,A,Giles Gilbert Scott,1,1.0,correct
+qb_9129,hybrid,Who,A,Giles Gilbert Scott,1,1.0,correct
+qb_9129,rerank,Who,A,Giles Gilbert Scott,1,1.0,correct
+qb_9129,dense_new,Who,A,Charles Holden,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9129,rerank_new,Who,A,Giles Gilbert Scott,1,1.0,correct
+qb_4169,closed,What,H,Donald,0,0.0,answer_mismatch_no_retrieval
+qb_4169,extractive,What,H,Playboy,0,0.0,retrieval_answer_string_missing
+qb_4169,dense,What,H,Danny Supeena,0,0.0,retrieval_answer_string_missing
+qb_4169,hybrid,What,H,Cutie Diamond,0,0.0,retrieval_answer_string_missing
+qb_4169,rerank,What,H,John Palmer,0,0.0,retrieval_answer_string_missing
+qb_4169,dense_new,What,H,Nick Tracy,0,0.0,retrieval_answer_string_missing
+qb_4169,rerank_new,What,H,Richard Turpin,0,0.0,retrieval_answer_string_missing
+qb_4427,closed,Which,A,Broadway,0,0.0,answer_mismatch_no_retrieval
+qb_4427,extractive,Which,A,The Comedy of Errors,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4427,dense,Which,A,Sophie's Choice,0,0.25,retrieval_answer_string_missing
+qb_4427,hybrid,Which,A,Sophie's Choice,0,0.25,retrieval_answer_string_missing
+qb_4427,rerank,Which,A,Jersey Boys,0,0.0,retrieval_answer_string_missing
+qb_4427,dense_new,Which,A,The Pirates of Penzance,0,0.0,retrieval_answer_string_missing
+qb_4427,rerank_new,Which,A,Turpin,0,0.0,retrieval_answer_string_missing
+qb_4987,closed,Which,G,Greece,0,0.0,answer_mismatch_no_retrieval
+qb_4987,extractive,Which,G,,0,0.0,extractive_abstained
+qb_4987,dense,Which,G,Alicudi,0,0.0,retrieval_answer_string_missing
+qb_4987,hybrid,Which,G,Alborán,0,0.0,retrieval_answer_string_missing
+qb_4987,rerank,Which,G,Corfu,0,0.0,context_selection_or_truncation
+qb_4987,dense_new,Which,G,Paphos,0,0.0,retrieval_answer_string_missing
+qb_4987,rerank_new,Which,G,Corfu,0,0.0,context_selection_or_truncation
+qb_5979,closed,What,S,Species,0,0.0,answer_mismatch_no_retrieval
+qb_5979,extractive,What,S,large mammals,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5979,dense,What,S,Carnivore,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5979,hybrid,What,S,Goat,0,0.0,context_selection_or_truncation
+qb_5979,rerank,What,S,Carnivore,0,0.0,retrieval_answer_string_missing
+qb_5979,dense_new,What,S,A large animal,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5979,rerank_new,What,S,Animal,0,0.0,retrieval_answer_string_missing
+qb_6284,closed,Which,F,Nicky and Kate,0,0.3333333333333333,answer_mismatch_no_retrieval
+qb_6284,extractive,Which,F,Friends,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_6284,dense,Which,F,Richard Wilson,0,0.0,retrieval_answer_string_missing
+qb_6284,hybrid,Which,F,Andrew Davenport,0,0.0,retrieval_answer_string_missing
+qb_6284,rerank,Which,F,Andrew Davenport,0,0.0,retrieval_answer_string_missing
+qb_6284,dense_new,Which,F,Lizzie Mickery,0,0.0,retrieval_answer_string_missing
+qb_6284,rerank_new,Which,F,Anne Wood and Andrew Davenport,0,0.25,retrieval_answer_string_missing
+qb_5427,closed,How,L,Three,0,0.0,answer_mismatch_no_retrieval
+qb_5427,extractive,How,L,12,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5427,dense,How,L,12,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5427,hybrid,How,L,Seven,0,0.0,context_selection_or_truncation
+qb_5427,rerank,How,L,7,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5427,dense_new,How,L,12,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5427,rerank_new,How,L,12,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6853,closed,Which,G,South Africa,1,1.0,correct
+qb_6853,extractive,Which,G,Swahili Coast,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_6853,dense,Which,G,Tangier,0,0.0,retrieval_answer_string_missing
+qb_6853,hybrid,Which,G,Cape Town,0,0.0,context_selection_or_truncation
+qb_6853,rerank,Which,G,Ivoire,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6853,dense_new,Which,G,Morocco,0,0.0,retrieval_answer_string_missing
+qb_6853,rerank_new,Which,G,South Africa,1,1.0,correct
+qb_8058,closed,Which,S,Psychosis,0,0.0,answer_mismatch_no_retrieval
+qb_8058,extractive,Which,S,,0,0.0,extractive_abstained
+qb_8058,dense,Which,S,Forgetfulness,0,0.0,corpus_answer_string_missing
+qb_8058,hybrid,Which,S,Metabolic syndrome,0,0.5,corpus_answer_string_missing
+qb_8058,rerank,Which,S,Obelix,0,0.0,corpus_answer_string_missing
+qb_8058,dense_new,Which,S,Forgetfulness,0,0.0,corpus_answer_string_missing
+qb_8058,rerank_new,Which,S,Obelix,0,0.0,corpus_answer_string_missing
+qb_4532,closed,Which,G,New York,0,0.0,answer_mismatch_no_retrieval
+qb_4532,extractive,Which,G,Nevada,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_4532,dense,Which,G,Nevada,0,0.0,context_selection_or_truncation
+qb_4532,hybrid,Which,G,Virginia,0,0.0,context_selection_or_truncation
+qb_4532,rerank,Which,G,Connecticut,0,0.0,context_selection_or_truncation
+qb_4532,dense_new,Which,G,Utah,0,0.0,context_selection_or_truncation
+qb_4532,rerank_new,Which,G,Massachusetts,0,0.0,context_selection_or_truncation
+qb_6748,closed,Which,A,London,0,0.0,answer_mismatch_no_retrieval
+qb_6748,extractive,Which,A,New York City,0,0.25,retrieval_answer_string_missing
+qb_6748,dense,Which,A,New York,0,0.0,retrieval_answer_string_missing
+qb_6748,hybrid,Which,A,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_6748,rerank,Which,A,Philadelphia,0,0.0,retrieval_answer_string_missing
+qb_6748,dense_new,Which,A,New York,0,0.0,retrieval_answer_string_missing
+qb_6748,rerank_new,Which,A,Philadelphia,0,0.0,retrieval_answer_string_missing
+qb_7961,closed,What,S,1,0,0.0,answer_mismatch_no_retrieval
+qb_7961,extractive,What,S,Pechus,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_7961,dense,What,S,Pechus,0,0.0,context_selection_or_truncation
+qb_7961,hybrid,What,S,1001,0,0.0,retrieval_answer_string_missing
+qb_7961,rerank,What,S,1001,0,0.0,context_selection_or_truncation
+qb_7961,dense_new,What,S,Pechus,0,0.0,context_selection_or_truncation
+qb_7961,rerank_new,What,S,1,0,0.0,context_selection_or_truncation
+qb_9208,closed,What,F,Motor Speedway,0,0.0,answer_mismatch_no_retrieval
+qb_9208,extractive,What,F,,0,0.0,extractive_abstained
+qb_9208,dense,What,F,Monterey,0,0.0,corpus_answer_string_missing
+qb_9208,hybrid,What,F,Silverstone,0,0.0,corpus_answer_string_missing
+qb_9208,rerank,What,F,Herbie,0,0.0,corpus_answer_string_missing
+qb_9208,dense_new,What,F,Monterey,0,0.0,corpus_answer_string_missing
+qb_9208,rerank_new,What,F,Herbie,0,0.0,corpus_answer_string_missing
+qb_4796,closed,Which,C,Monopoly,0,0.0,answer_mismatch_no_retrieval
+qb_4796,extractive,Which,C,backgammon,1,1.0,correct
+qb_4796,dense,Which,C,Scrabble,0,0.0,context_selection_or_truncation
+qb_4796,hybrid,Which,C,Backgammon,1,1.0,correct
+qb_4796,rerank,Which,C,Backgammon,1,1.0,correct
+qb_4796,dense_new,Which,C,Scrabble,0,0.0,context_selection_or_truncation
+qb_4796,rerank_new,Which,C,Backgammon,1,1.0,correct
+qb_4697,closed,Which,A,Firefly,0,0.0,answer_mismatch_no_retrieval
+qb_4697,extractive,Which,A,San Francisco,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4697,dense,Which,A,Summer of Love,0,0.0,retrieval_answer_string_missing
+qb_4697,hybrid,Which,A,I don't like Mondays,1,1.0,correct
+qb_4697,rerank,Which,A,I Don't Like Mondays,1,1.0,correct
+qb_4697,dense_new,Which,A,"""San Francisco",0,0.0,retrieval_answer_string_missing
+qb_4697,rerank_new,Which,A,Bad,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6013,closed,Who,A,Paul McCartney,0,0.0,answer_mismatch_no_retrieval
+qb_6013,extractive,Who,A,Timeless,0,0.0,retrieval_answer_string_missing
+qb_6013,dense,Who,A,Ashanti,0,0.0,retrieval_answer_string_missing
+qb_6013,hybrid,Who,A,Blondie,0,0.0,retrieval_answer_string_missing
+qb_6013,rerank,Who,A,Bruce Springsteen,0,0.0,retrieval_answer_string_missing
+qb_6013,dense_new,Who,A,Ashanti,0,0.0,retrieval_answer_string_missing
+qb_6013,rerank_new,Who,A,Bruce Springsteen,0,0.0,retrieval_answer_string_missing
+qb_8589,closed,What,F,Jack,0,0.0,answer_mismatch_no_retrieval
+qb_8589,extractive,What,F,Chingachgook,0,0.0,retrieval_answer_string_missing
+qb_8589,dense,What,F,Bumppo,0,0.0,retrieval_answer_string_missing
+qb_8589,hybrid,What,F,Chingachgook,0,0.0,retrieval_answer_string_missing
+qb_8589,rerank,What,F,Rodney Dangerfield,0,0.0,retrieval_answer_string_missing
+qb_8589,dense_new,What,F,Magua,0,0.0,retrieval_answer_string_missing
+qb_8589,rerank_new,What,F,Rodney Dangerfield,0,0.0,retrieval_answer_string_missing
+qb_4173,closed,Which,A,David Bowie,0,0.0,answer_mismatch_no_retrieval
+qb_4173,extractive,Which,A,Martine McCutcheon,0,0.0,retrieval_answer_string_missing
+qb_4173,dense,Which,A,Fleetwood Mac,0,0.0,retrieval_answer_string_missing
+qb_4173,hybrid,Which,A,Charlene,0,0.0,retrieval_answer_string_missing
+qb_4173,rerank,Which,A,Dionne Warwick,0,0.0,retrieval_answer_string_missing
+qb_4173,dense_new,Which,A,Francine Valli,0,0.0,retrieval_answer_string_missing
+qb_4173,rerank_new,Which,A,Dionne Warwick,0,0.0,retrieval_answer_string_missing
+qb_8010,closed,Which,G,London,0,0.0,answer_mismatch_no_retrieval
+qb_8010,extractive,Which,G,Fallowfield,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8010,dense,Which,G,Camden,0,0.0,retrieval_answer_string_missing
+qb_8010,hybrid,Which,G,Manchester,0,0.0,context_selection_or_truncation
+qb_8010,rerank,Which,G,Oxfordshire,0,0.0,retrieval_answer_string_missing
+qb_8010,dense_new,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_8010,rerank_new,Which,G,Oxfordshire,0,0.0,retrieval_answer_string_missing
+qb_8182,closed,Which,S,Sensory sense,0,0.0,answer_mismatch_no_retrieval
+qb_8182,extractive,Which,S,"sight, hearing, touch, and sometimes smell",0,0.2857142857142857,mismatch_with_alias_in_recorded_passages
+qb_8182,dense,Which,S,Eye,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8182,hybrid,Which,S,Mental,0,0.0,context_selection_or_truncation
+qb_8182,rerank,Which,S,Heart,0,0.0,context_selection_or_truncation
+qb_8182,dense_new,Which,S,Hearing,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8182,rerank_new,Which,S,Sensory,0,0.0,context_selection_or_truncation
+qb_8934,closed,What,L,The Species,0,0.0,answer_mismatch_no_retrieval
+qb_8934,extractive,What,L,,0,0.0,extractive_abstained
+qb_8934,dense,What,L,The Cherry Orchard,0,0.0,retrieval_answer_string_missing
+qb_8934,hybrid,What,L,The Little White Bird,0,0.0,retrieval_answer_string_missing
+qb_8934,rerank,What,L,The Crucible,0,0.0,retrieval_answer_string_missing
+qb_8934,dense_new,What,L,The Seagull,0,0.0,retrieval_answer_string_missing
+qb_8934,rerank_new,What,L,The Crucible,0,0.0,retrieval_answer_string_missing
+qb_5224,closed,What,F,Margaret,0,0.0,answer_mismatch_no_retrieval
+qb_5224,extractive,What,F,,0,0.0,extractive_abstained
+qb_5224,dense,What,F,Blue,0,0.0,corpus_answer_string_missing
+qb_5224,hybrid,What,F,Island Lady,0,0.0,corpus_answer_string_missing
+qb_5224,rerank,What,F,Fitzroy,0,0.0,corpus_answer_string_missing
+qb_5224,dense_new,What,F,Phoebe,0,0.0,corpus_answer_string_missing
+qb_5224,rerank_new,What,F,Fitzroy,0,0.0,corpus_answer_string_missing
+qb_6190,closed,Which,G,France,0,0.0,answer_mismatch_no_retrieval
+qb_6190,extractive,Which,G,Saudi Arabia,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_6190,dense,Which,G,China,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6190,hybrid,Which,G,Turkey,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6190,rerank,Which,G,China,0,0.0,retrieval_answer_string_missing
+qb_6190,dense_new,Which,G,Saudi Arabia,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6190,rerank_new,Which,G,China,0,0.0,retrieval_answer_string_missing
+qb_5498,closed,Which,S,Table,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_5498,extractive,Which,S,Periodic table,1,1.0,correct
+qb_5498,dense,Which,S,The periodic table,1,1.0,correct
+qb_5498,hybrid,Which,S,The periodic table,1,1.0,correct
+qb_5498,rerank,Which,S,The periodic table,1,1.0,correct
+qb_5498,dense_new,Which,S,Period table,0,0.5,generation_wrong_with_answer_string_in_context
+qb_5498,rerank_new,Which,S,Period table,0,0.5,generation_wrong_with_answer_string_in_context
+qb_6004,closed,Which,H,Queen Victoria,0,0.0,answer_mismatch_no_retrieval
+qb_6004,extractive,Which,H,Queen Elizabeth II,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_6004,dense,Which,H,Queen Elizabeth II,0,0.0,context_selection_or_truncation
+qb_6004,hybrid,Which,H,Queen Elizabeth II,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6004,rerank,Which,H,Elizabeth II,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6004,dense_new,Which,H,Queen Elizabeth II,0,0.0,context_selection_or_truncation
+qb_6004,rerank_new,Which,H,Elizabeth II,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7411,closed,Which,S,1939,0,0.0,answer_mismatch_no_retrieval
+qb_7411,extractive,Which,S,1937,0,0.0,retrieval_answer_string_missing
+qb_7411,dense,Which,S,1994,0,0.0,retrieval_answer_string_missing
+qb_7411,hybrid,Which,S,2014,0,0.0,retrieval_answer_string_missing
+qb_7411,rerank,Which,S,1977,0,0.0,retrieval_answer_string_missing
+qb_7411,dense_new,Which,S,1994,0,0.0,retrieval_answer_string_missing
+qb_7411,rerank_new,Which,S,1977,0,0.0,retrieval_answer_string_missing
+qb_7212,closed,What,S,Microcephaly,0,0.0,answer_mismatch_no_retrieval
+qb_7212,extractive,What,S,,0,0.0,extractive_abstained
+qb_7212,dense,What,S,Forebrain,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7212,hybrid,What,S,Brain,0,0.0,context_selection_or_truncation
+qb_7212,rerank,What,S,Tooth,0,0.0,context_selection_or_truncation
+qb_7212,dense_new,What,S,Brain,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7212,rerank_new,What,S,Tooth,0,0.0,context_selection_or_truncation
+qb_9334,closed,Which,C,Italy,0,0.0,answer_mismatch_no_retrieval
+qb_9334,extractive,Which,C,United States,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_9334,dense,Which,C,China,0,0.0,context_selection_or_truncation
+qb_9334,hybrid,Which,C,India,1,1.0,correct
+qb_9334,rerank,Which,C,Iran,0,0.0,context_selection_or_truncation
+qb_9334,dense_new,Which,C,China,0,0.0,context_selection_or_truncation
+qb_9334,rerank_new,Which,C,Iran,0,0.0,context_selection_or_truncation
+qb_4066,closed,Which,G,Niagara Falls,0,0.5,answer_mismatch_no_retrieval
+qb_4066,extractive,Which,G,Kaieteur Falls,0,0.5,retrieval_answer_string_missing
+qb_4066,dense,Which,G,Kaieteur Falls,0,0.5,retrieval_answer_string_missing
+qb_4066,hybrid,Which,G,Niagara Falls,0,0.5,retrieval_answer_string_missing
+qb_4066,rerank,Which,G,Niagara Falls,0,0.5,retrieval_answer_string_missing
+qb_4066,dense_new,Which,G,Victoria Falls,0,0.5,retrieval_answer_string_missing
+qb_4066,rerank_new,Which,G,Victoria Falls,0,0.5,retrieval_answer_string_missing
+qb_7207,closed,How,F,Three,0,0.0,answer_mismatch_no_retrieval
+qb_7207,extractive,How,F,,0,0.0,extractive_abstained
+qb_7207,dense,How,F,Two,0,0.0,retrieval_answer_string_missing
+qb_7207,hybrid,How,F,Two,0,0.0,retrieval_answer_string_missing
+qb_7207,rerank,How,F,Two,0,0.0,retrieval_answer_string_missing
+qb_7207,dense_new,How,F,Three,0,0.0,retrieval_answer_string_missing
+qb_7207,rerank_new,How,F,Four,0,0.0,retrieval_answer_string_missing
+qb_7512,closed,Which,H,Ronald Reagan,0,0.0,answer_mismatch_no_retrieval
+qb_7512,extractive,Which,H,John Quincy Adams,0,0.0,retrieval_answer_string_missing
+qb_7512,dense,Which,H,Gerald Ford,1,1.0,correct
+qb_7512,hybrid,Which,H,Gerald Ford,1,1.0,correct
+qb_7512,rerank,Which,H,Gerald Ford,1,1.0,correct
+qb_7512,dense_new,Which,H,Gerald Ford,1,1.0,correct
+qb_7512,rerank_new,Which,H,Gerald Ford,1,1.0,correct
+qb_8090,closed,Which,G,Loch Lomond,0,0.0,answer_mismatch_no_retrieval
+qb_8090,extractive,Which,G,Canary Islands,0,0.5,mismatch_with_alias_in_recorded_passages
+qb_8090,dense,Which,G,Shetland,1,1.0,correct
+qb_8090,hybrid,Which,G,Shetland,1,1.0,correct
+qb_8090,rerank,Which,G,Shetland,1,1.0,correct
+qb_8090,dense_new,Which,G,Orkney,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8090,rerank_new,Which,G,Orkney,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7919,closed,What,S,Deuteranopia,1,1.0,correct
+qb_7919,extractive,What,S,,0,0.0,extractive_abstained
+qb_7919,dense,What,S,Podiatric medicine,0,0.0,retrieval_answer_string_missing
+qb_7919,hybrid,What,S,Hypobaric medicine,0,0.0,retrieval_answer_string_missing
+qb_7919,rerank,What,S,Thyroid,0,0.0,retrieval_answer_string_missing
+qb_7919,dense_new,What,S,Deuteranopia,1,1.0,correct
+qb_7919,rerank_new,What,S,Goitre,0,0.0,retrieval_answer_string_missing
+qb_6545,closed,Which,T,Floyd Mayweather,0,0.0,answer_mismatch_no_retrieval
+qb_6545,extractive,Which,T,Joe Frazier,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_6545,dense,Which,T,Muhammad Ali,0,0.0,retrieval_answer_string_missing
+qb_6545,hybrid,Which,T,Muhammad Ali,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6545,rerank,Which,T,Joe Frazier,0,0.0,retrieval_answer_string_missing
+qb_6545,dense_new,Which,T,Muhammad Ali,0,0.0,retrieval_answer_string_missing
+qb_6545,rerank_new,Which,T,Tony Tucker,0,0.0,retrieval_answer_string_missing
+qb_6309,closed,Which,C,November,0,0.0,answer_mismatch_no_retrieval
+qb_6309,extractive,Which,C,July 6,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_6309,dense,Which,C,May,0,0.0,context_selection_or_truncation
+qb_6309,hybrid,Which,C,December,0,0.0,retrieval_answer_string_missing
+qb_6309,rerank,Which,C,November,0,0.0,retrieval_answer_string_missing
+qb_6309,dense_new,Which,C,April,0,0.0,context_selection_or_truncation
+qb_6309,rerank_new,Which,C,November,0,0.0,retrieval_answer_string_missing
+qb_9017,closed,Who,F,Dracula,0,0.0,answer_mismatch_no_retrieval
+qb_9017,extractive,Who,F,Fourth Doctor,0,0.4,retrieval_answer_string_missing
+qb_9017,dense,Who,F,The Great Detective,0,0.0,retrieval_answer_string_missing
+qb_9017,hybrid,Who,F,Time Lord,0,0.0,retrieval_answer_string_missing
+qb_9017,rerank,Who,F,The Daleks,0,0.0,retrieval_answer_string_missing
+qb_9017,dense_new,Who,F,Christopher Eccleston,0,0.0,retrieval_answer_string_missing
+qb_9017,rerank_new,Who,F,The Doctor,0,0.5,retrieval_answer_string_missing
+qb_3652,closed,Who,L,John F. Kennedy,0,0.0,answer_mismatch_no_retrieval
+qb_3652,extractive,Who,L,Jack Higgins,1,1.0,correct
+qb_3652,dense,Who,L,Jack Higgins,1,1.0,correct
+qb_3652,hybrid,Who,L,Jack Higgins,1,1.0,correct
+qb_3652,rerank,Who,L,William Golding,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3652,dense_new,Who,L,Jack Higgins,1,1.0,correct
+qb_3652,rerank_new,Who,L,Jack Higgins,1,1.0,correct
+qb_7262,closed,What,C,John and Paul,0,0.0,answer_mismatch_no_retrieval
+qb_7262,extractive,What,C,Crosse & Blackwell,0,0.0,corpus_answer_string_missing
+qb_7262,dense,What,C,John Vanbrugh,0,0.0,corpus_answer_string_missing
+qb_7262,hybrid,What,C,Warren Hastings,0,0.0,corpus_answer_string_missing
+qb_7262,rerank,What,C,Edward Johnston,0,0.0,corpus_answer_string_missing
+qb_7262,dense_new,What,C,Bourne,0,0.0,corpus_answer_string_missing
+qb_7262,rerank_new,What,C,Charles Yerkes,0,0.0,corpus_answer_string_missing
+qb_3494,closed,Who,L,James Joyce,0,0.0,answer_mismatch_no_retrieval
+qb_3494,extractive,Who,L,Stanley Kubrick,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_3494,dense,Who,L,Stanley Kubrick,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3494,hybrid,Who,L,Arthur C Clarke,1,1.0,correct
+qb_3494,rerank,Who,L,Arthur C Clarke,1,1.0,correct
+qb_3494,dense_new,Who,L,Arthur Clarke,1,1.0,correct
+qb_3494,rerank_new,Who,L,Stanley Kubrick,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4606,closed,Which,H,Nigeria,0,0.0,answer_mismatch_no_retrieval
+qb_4606,extractive,Which,H,Uganda,1,1.0,correct
+qb_4606,dense,Which,H,Uganda,1,1.0,correct
+qb_4606,hybrid,Which,H,Uganda,1,1.0,correct
+qb_4606,rerank,Which,H,Uganda,1,1.0,correct
+qb_4606,dense_new,Which,H,Uganda,1,1.0,correct
+qb_4606,rerank_new,Which,H,Uganda,1,1.0,correct
+qb_4589,closed,What,A,A Merry Jingle,0,0.0,answer_mismatch_no_retrieval
+qb_4589,extractive,What,A,Radio Birdman,0,0.0,corpus_answer_string_missing
+qb_4589,dense,What,A,The Clash,0,0.0,corpus_answer_string_missing
+qb_4589,hybrid,What,A,The Clash,0,0.0,corpus_answer_string_missing
+qb_4589,rerank,What,A,Radio Birdman,0,0.0,corpus_answer_string_missing
+qb_4589,dense_new,What,A,Radio Birdman,0,0.0,corpus_answer_string_missing
+qb_4589,rerank_new,What,A,Radio Birdman,0,0.0,corpus_answer_string_missing
+qb_8879,closed,Which,S,Elephant,0,0.0,answer_mismatch_no_retrieval
+qb_8879,extractive,Which,S,,0,0.0,extractive_abstained
+qb_8879,dense,Which,S,Shrew,0,0.0,retrieval_answer_string_missing
+qb_8879,hybrid,Which,S,Shrew,0,0.0,retrieval_answer_string_missing
+qb_8879,rerank,Which,S,Shrew,0,0.0,retrieval_answer_string_missing
+qb_8879,dense_new,Which,S,Shrew,0,0.0,retrieval_answer_string_missing
+qb_8879,rerank_new,Which,S,Shrew,0,0.0,retrieval_answer_string_missing
+qb_5547,closed,Which,C,South Australia,0,0.0,answer_mismatch_no_retrieval
+qb_5547,extractive,Which,C,,0,0.0,extractive_abstained
+qb_5547,dense,Which,C,Bus,0,0.0,context_selection_or_truncation
+qb_5547,hybrid,Which,C,Back foot,0,0.0,retrieval_answer_string_missing
+qb_5547,rerank,Which,C,East,0,0.0,context_selection_or_truncation
+qb_5547,dense_new,Which,C,On,0,0.0,context_selection_or_truncation
+qb_5547,rerank_new,Which,C,East,0,0.0,context_selection_or_truncation
+qb_9338,closed,What,S,Turtle,0,0.0,answer_mismatch_no_retrieval
+qb_9338,extractive,What,S,Hippogriff,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_9338,dense,What,S,Octopus,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9338,hybrid,What,S,Cat,0,0.0,context_selection_or_truncation
+qb_9338,rerank,What,S,The drop bear,0,0.0,context_selection_or_truncation
+qb_9338,dense_new,What,S,Octopus,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9338,rerank_new,What,S,Koala,0,0.0,context_selection_or_truncation
+qb_8927,closed,What,H,Crown,0,0.5,answer_mismatch_no_retrieval
+qb_8927,extractive,What,H,King Edward VII,0,0.2857142857142857,retrieval_answer_string_missing
+qb_8927,dense,What,H,Prince Arthur,0,0.0,retrieval_answer_string_missing
+qb_8927,hybrid,What,H,Edward VII,0,0.3333333333333333,retrieval_answer_string_missing
+qb_8927,rerank,What,H,Edward VII,0,0.3333333333333333,retrieval_answer_string_missing
+qb_8927,dense_new,What,H,Edward VII,0,0.3333333333333333,retrieval_answer_string_missing
+qb_8927,rerank_new,What,H,Edward VII,0,0.3333333333333333,retrieval_answer_string_missing
+qb_4792,closed,What,C,Green,1,1.0,correct
+qb_4792,extractive,What,C,,0,0.0,extractive_abstained
+qb_4792,dense,What,C,Blue,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4792,hybrid,What,C,Polymer,0,0.0,retrieval_answer_string_missing
+qb_4792,rerank,What,C,Yellow,0,0.0,retrieval_answer_string_missing
+qb_4792,dense_new,What,C,Green,1,1.0,correct
+qb_4792,rerank_new,What,C,Rund,0,0.0,retrieval_answer_string_missing
+qb_3329,closed,Which,T,Jack Nicholson,0,0.0,answer_mismatch_no_retrieval
+qb_3329,extractive,Which,T,Mark Andrew Spitz,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_3329,dense,Which,T,Mark Spitz,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3329,hybrid,Which,T,Nathan Adrian,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3329,rerank,Which,T,Mark Spitz,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3329,dense_new,Which,T,Mark Spitz,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3329,rerank_new,Which,T,Mark Spitz,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4528,closed,Which,T,Switzerland,0,0.0,answer_mismatch_no_retrieval
+qb_4528,extractive,Which,T,Germany,1,1.0,correct
+qb_4528,dense,Which,T,Brazil,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4528,hybrid,Which,T,Brazil,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4528,rerank,Which,T,Qatar,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4528,dense_new,Which,T,South Africa,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4528,rerank_new,Which,T,South Africa,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4710,closed,What,F,John Wayne,0,0.0,answer_mismatch_no_retrieval
+qb_4710,extractive,What,F,,0,0.0,extractive_abstained
+qb_4710,dense,What,F,The Time Machine,0,0.0,retrieval_answer_string_missing
+qb_4710,hybrid,What,F,The Crusades,0,0.0,retrieval_answer_string_missing
+qb_4710,rerank,What,F,The Ten Commandments,0,0.0,retrieval_answer_string_missing
+qb_4710,dense_new,What,F,The Time Machine,0,0.0,retrieval_answer_string_missing
+qb_4710,rerank_new,What,F,The Ten Commandments,0,0.0,retrieval_answer_string_missing
+qb_7942,closed,Which,F,Harry Potter,0,0.0,answer_mismatch_no_retrieval
+qb_7942,extractive,Which,F,,0,0.0,extractive_abstained
+qb_7942,dense,Which,F,Dogma,0,0.0,retrieval_answer_string_missing
+qb_7942,hybrid,Which,F,The Aristocats,0,0.0,retrieval_answer_string_missing
+qb_7942,rerank,Which,F,Kung Fu,0,0.0,retrieval_answer_string_missing
+qb_7942,dense_new,Which,F,Dogma,0,0.0,retrieval_answer_string_missing
+qb_7942,rerank_new,Which,F,Kung Fu Magoo,0,0.0,retrieval_answer_string_missing
+qb_8228,closed,How,C,Three,1,1.0,correct
+qb_8228,extractive,How,C,three,1,1.0,correct
+qb_8228,dense,How,C,Three,1,1.0,correct
+qb_8228,hybrid,How,C,Two,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8228,rerank,How,C,Three,1,1.0,correct
+qb_8228,dense_new,How,C,Three,1,1.0,correct
+qb_8228,rerank_new,How,C,Three,1,1.0,correct
+qb_3553,closed,Who,L,John F. Kennedy,0,0.0,answer_mismatch_no_retrieval
+qb_3553,extractive,Who,L,Henry Graham Greene,0,0.0,retrieval_answer_string_missing
+qb_3553,dense,Who,L,Jeffrey Hopkins,0,0.0,retrieval_answer_string_missing
+qb_3553,hybrid,Who,L,Phil Borges,0,0.0,retrieval_answer_string_missing
+qb_3553,rerank,Who,L,Ken Follett,0,0.0,retrieval_answer_string_missing
+qb_3553,dense_new,Who,L,Victor Chan,0,0.0,retrieval_answer_string_missing
+qb_3553,rerank_new,Who,L,Ken Follett,0,0.0,retrieval_answer_string_missing
+qb_3740,closed,Who,H,Tony Blair,0,0.0,answer_mismatch_no_retrieval
+qb_3740,extractive,Who,H,Margaret Thatcher,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_3740,dense,Who,H,John Major,0,0.0,context_selection_or_truncation
+qb_3740,hybrid,Who,H,John Major,0,0.0,retrieval_answer_string_missing
+qb_3740,rerank,Who,H,Jo Grimond,0,0.0,context_selection_or_truncation
+qb_3740,dense_new,Who,H,Margaret Thatcher,0,0.0,context_selection_or_truncation
+qb_3740,rerank_new,Who,H,Jo Grimond,0,0.0,context_selection_or_truncation
+qb_4664,closed,Which,L,Jessica,0,0.4,answer_mismatch_no_retrieval
+qb_4664,extractive,Which,L,,0,0.0,extractive_abstained
+qb_4664,dense,Which,L,Susanna,0,0.0,retrieval_answer_string_missing
+qb_4664,hybrid,Which,L,The Upstart Crow,0,0.0,context_selection_or_truncation
+qb_4664,rerank,Which,L,Sejanus His Fall,0,0.0,retrieval_answer_string_missing
+qb_4664,dense_new,Which,L,Hamnet,0,0.0,retrieval_answer_string_missing
+qb_4664,rerank_new,Which,L,His Fall,0,0.0,retrieval_answer_string_missing
+qb_6386,closed,When,C,The day,0,0.0,answer_mismatch_no_retrieval
+qb_6386,extractive,When,C,,0,0.0,extractive_abstained
+qb_6386,dense,When,C,Valentine's Day,0,0.0,context_selection_or_truncation
+qb_6386,hybrid,When,C,Friday,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6386,rerank,When,C,Valentine,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6386,dense_new,When,C,Wednesday,0,0.0,context_selection_or_truncation
+qb_6386,rerank_new,When,C,The 13th,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7812,closed,What,S,Animal,0,0.0,answer_mismatch_no_retrieval
+qb_7812,extractive,What,S,,0,0.0,extractive_abstained
+qb_7812,dense,What,S,Seahorse,0,0.0,retrieval_answer_string_missing
+qb_7812,hybrid,What,S,Chimera,0,0.0,retrieval_answer_string_missing
+qb_7812,rerank,What,S,Octopus,0,0.0,retrieval_answer_string_missing
+qb_7812,dense_new,What,S,Stag,0,0.0,retrieval_answer_string_missing
+qb_7812,rerank_new,What,S,Hippogriff,0,0.0,retrieval_answer_string_missing
+qb_7632,closed,What,F,Jackson,0,0.0,answer_mismatch_no_retrieval
+qb_7632,extractive,What,F,Jonathan Jackson,0,0.0,retrieval_answer_string_missing
+qb_7632,dense,What,F,Robert Fitzgerald,0,0.0,retrieval_answer_string_missing
+qb_7632,hybrid,What,F,Robin Williams,0,0.0,retrieval_answer_string_missing
+qb_7632,rerank,What,F,Bruce Willis,0,0.0,retrieval_answer_string_missing
+qb_7632,dense_new,What,F,Peter,0,0.0,retrieval_answer_string_missing
+qb_7632,rerank_new,What,F,Bruce Willis,0,0.0,retrieval_answer_string_missing
+qb_6068,closed,Which,C,Pig,0,0.0,answer_mismatch_no_retrieval
+qb_6068,extractive,Which,C,sheep ' s or cow,0,0.5714285714285714,mismatch_with_alias_in_recorded_passages
+qb_6068,dense,Which,C,Goat,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6068,hybrid,Which,C,Goat,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6068,rerank,Which,C,Goat,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6068,dense_new,Which,C,Herd,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6068,rerank_new,Which,C,Herd,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5216,closed,What,S,Plant,0,0.0,answer_mismatch_no_retrieval
+qb_5216,extractive,What,S,aquatic perennial,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_5216,dense,What,S,Lotus,0,0.0,context_selection_or_truncation
+qb_5216,hybrid,What,S,The grass,0,0.0,retrieval_answer_string_missing
+qb_5216,rerank,What,S,Aqua,0,0.0,retrieval_answer_string_missing
+qb_5216,dense_new,What,S,Lotus,0,0.0,context_selection_or_truncation
+qb_5216,rerank_new,What,S,Lotus,0,0.0,retrieval_answer_string_missing
+qb_6594,closed,Which,A,The Blues,0,0.0,answer_mismatch_no_retrieval
+qb_6594,extractive,Which,A,Born to Be Wild,1,1.0,correct
+qb_6594,dense,Which,A,Iron Butterfly,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6594,hybrid,Which,A,Iron Butterfly,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6594,rerank,Which,A,Purple Haze,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6594,dense_new,Which,A,Steppenwolf,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6594,rerank_new,Which,A,Purple Haze,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3767,closed,Which,F,Mickey Mouse,0,0.5,answer_mismatch_no_retrieval
+qb_3767,extractive,Which,F,House of Mouse,0,0.4,retrieval_answer_string_missing
+qb_3767,dense,Which,F,Who Framed Roger Rabbit,0,0.0,retrieval_answer_string_missing
+qb_3767,hybrid,Which,F,The Simpsons,0,0.0,retrieval_answer_string_missing
+qb_3767,rerank,Which,F,Bored of the Rings,0,0.0,retrieval_answer_string_missing
+qb_3767,dense_new,Which,F,Mickey Mouse Tailor,0,0.4,retrieval_answer_string_missing
+qb_3767,rerank_new,Which,F,Who Framed Roger Rabbit,0,0.0,retrieval_answer_string_missing
+qb_4801,closed,Which,A,Brussels,0,0.0,answer_mismatch_no_retrieval
+qb_4801,extractive,Which,A,Moscow,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4801,dense,Which,A,Moscow,0,0.0,retrieval_answer_string_missing
+qb_4801,hybrid,Which,A,Moscow,0,0.0,retrieval_answer_string_missing
+qb_4801,rerank,Which,A,London,1,1.0,correct
+qb_4801,dense_new,Which,A,Moscow,0,0.0,retrieval_answer_string_missing
+qb_4801,rerank_new,Which,A,London,1,1.0,correct
+qb_8298,closed,What,F,Black,0,0.0,answer_mismatch_no_retrieval
+qb_8298,extractive,What,F,black,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8298,dense,What,F,Blue,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8298,hybrid,What,F,Batmobile,0,0.0,retrieval_answer_string_missing
+qb_8298,rerank,What,F,Black,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8298,dense_new,What,F,Black,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8298,rerank_new,What,F,Black,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9310,closed,Which,G,Colorado,0,0.0,answer_mismatch_no_retrieval
+qb_9310,extractive,Which,G,American Church in Paris,0,0.2857142857142857,retrieval_answer_string_missing
+qb_9310,dense,Which,G,Mississippi,0,0.0,retrieval_answer_string_missing
+qb_9310,hybrid,Which,G,Georgia,0,0.0,retrieval_answer_string_missing
+qb_9310,rerank,Which,G,Tennessee,0,0.0,retrieval_answer_string_missing
+qb_9310,dense_new,Which,G,California,0,0.0,retrieval_answer_string_missing
+qb_9310,rerank_new,Which,G,Tennessee,0,0.0,retrieval_answer_string_missing
+qb_5070,closed,What,S,Spectacle,0,0.0,answer_mismatch_no_retrieval
+qb_5070,extractive,What,S,,0,0.0,extractive_abstained
+qb_5070,dense,What,S,Shark,0,0.0,context_selection_or_truncation
+qb_5070,hybrid,What,S,Shark,0,0.0,retrieval_answer_string_missing
+qb_5070,rerank,What,S,Rhino,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5070,dense_new,What,S,Fish,0,0.0,context_selection_or_truncation
+qb_5070,rerank_new,What,S,Sea lion,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4763,closed,Which,A,William Shakespeare,0,0.0,answer_mismatch_no_retrieval
+qb_4763,extractive,Which,A,,0,0.0,extractive_abstained
+qb_4763,dense,Which,A,Bob Gaudio,0,0.0,retrieval_answer_string_missing
+qb_4763,hybrid,Which,A,Bob Gaudio,0,0.0,retrieval_answer_string_missing
+qb_4763,rerank,Which,A,Bob Gaudio,0,0.0,retrieval_answer_string_missing
+qb_4763,dense_new,Which,A,Frankie Valli,0,0.0,retrieval_answer_string_missing
+qb_4763,rerank_new,Which,A,Bob Gaudio,0,0.0,retrieval_answer_string_missing
+qb_7331,closed,What,F,Yellow,0,0.0,answer_mismatch_no_retrieval
+qb_7331,extractive,What,F,,0,0.0,extractive_abstained
+qb_7331,dense,What,F,Pink,1,1.0,correct
+qb_7331,hybrid,What,F,Pink,1,1.0,correct
+qb_7331,rerank,What,F,White,0,0.0,context_selection_or_truncation
+qb_7331,dense_new,What,F,Pink,1,1.0,correct
+qb_7331,rerank_new,What,F,Tan,0,0.0,context_selection_or_truncation
+qb_7552,closed,Which,S,Train,0,0.0,answer_mismatch_no_retrieval
+qb_7552,extractive,Which,S,SR N15 Class 4 – 6 – 0 No. 30777 Sir Lamiel,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7552,dense,Which,S,The Great Central Railway,0,0.0,retrieval_answer_string_missing
+qb_7552,hybrid,Which,S,Evening Star,0,0.0,context_selection_or_truncation
+qb_7552,rerank,Which,S,Iron Duke,0,0.0,retrieval_answer_string_missing
+qb_7552,dense_new,Which,S,The Great Central,0,0.0,retrieval_answer_string_missing
+qb_7552,rerank_new,Which,S,Iron Duke,0,0.0,retrieval_answer_string_missing
+qb_4373,closed,Which,L,China,0,0.0,answer_mismatch_no_retrieval
+qb_4373,extractive,Which,L,,0,0.0,extractive_abstained
+qb_4373,dense,Which,L,China,0,0.0,retrieval_answer_string_missing
+qb_4373,hybrid,Which,L,China,0,0.0,retrieval_answer_string_missing
+qb_4373,rerank,Which,L,Peru,0,0.0,retrieval_answer_string_missing
+qb_4373,dense_new,Which,L,China,0,0.0,retrieval_answer_string_missing
+qb_4373,rerank_new,Which,L,Peru,0,0.0,retrieval_answer_string_missing
+qb_4040,closed,Which,T,Manchester United,0,0.4,answer_mismatch_no_retrieval
+qb_4040,extractive,Which,T,England under - 21s,0,0.4,mismatch_with_alias_in_recorded_passages
+qb_4040,dense,Which,T,Watford,1,1.0,correct
+qb_4040,hybrid,Which,T,Watford,1,1.0,correct
+qb_4040,rerank,Which,T,Watford,1,1.0,correct
+qb_4040,dense_new,Which,T,Sheffield Wednesday,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4040,rerank_new,Which,T,Watford,1,1.0,correct
+qb_3573,closed,What,A,Ruben,0,0.0,answer_mismatch_no_retrieval
+qb_3573,extractive,What,A,Pablo Ruiz y Picasso,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_3573,dense,What,A,Juan,0,0.0,context_selection_or_truncation
+qb_3573,hybrid,What,A,Peter,1,1.0,correct
+qb_3573,rerank,What,A,Peter,1,1.0,correct
+qb_3573,dense_new,What,A,Jacob,0,0.0,context_selection_or_truncation
+qb_3573,rerank_new,What,A,Peter Paul,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_4010,closed,Who,A,George Washington Irving,0,0.0,answer_mismatch_no_retrieval
+qb_4010,extractive,Who,A,Warhol and Mario Amaya,0,0.4,mismatch_with_alias_in_recorded_passages
+qb_4010,dense,Who,A,Andy Warhol Hansen,0,0.8,generation_wrong_with_answer_string_in_context
+qb_4010,hybrid,Who,A,Andy Warhol,1,1.0,correct
+qb_4010,rerank,Who,A,Andy Warhol,1,1.0,correct
+qb_4010,dense_new,Who,A,Andy Warhol,1,1.0,correct
+qb_4010,rerank_new,Who,A,Andy Warhol,1,1.0,correct
+qb_3821,closed,Which,T,Andy Murray,0,0.0,answer_mismatch_no_retrieval
+qb_3821,extractive,Which,T,Becker,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_3821,dense,Which,T,Navratilova,0,0.0,context_selection_or_truncation
+qb_3821,hybrid,Which,T,Pancho Gonzales,0,0.0,context_selection_or_truncation
+qb_3821,rerank,Which,T,Frank Doherty,0,0.0,retrieval_answer_string_missing
+qb_3821,dense_new,Which,T,Navratilova,0,0.0,context_selection_or_truncation
+qb_3821,rerank_new,Which,T,Frank Doherty,0,0.0,retrieval_answer_string_missing
+qb_5618,closed,What,F,Sergeant,0,0.0,answer_mismatch_no_retrieval
+qb_5618,extractive,What,F,barrister,0,0.0,retrieval_answer_string_missing
+qb_5618,dense,What,F,Barrister,0,0.0,retrieval_answer_string_missing
+qb_5618,hybrid,What,F,Golfer,0,0.0,retrieval_answer_string_missing
+qb_5618,rerank,What,F,Barrister,0,0.0,retrieval_answer_string_missing
+qb_5618,dense_new,What,F,Barrister,0,0.0,retrieval_answer_string_missing
+qb_5618,rerank_new,What,F,Barrister,0,0.0,retrieval_answer_string_missing
+qb_7845,closed,What,H,Tuesday,0,0.0,answer_mismatch_no_retrieval
+qb_7845,extractive,What,H,Black Wednesday,1,1.0,correct
+qb_7845,dense,What,H,Black Wednesday,1,1.0,correct
+qb_7845,hybrid,What,H,Black Wednesday,1,1.0,correct
+qb_7845,rerank,What,H,Black Wednesday,1,1.0,correct
+qb_7845,dense_new,What,H,Black Wednesday,1,1.0,correct
+qb_7845,rerank_new,What,H,Black Wednesday,1,1.0,correct
+qb_5124,closed,Who,F,Tom Cruise,0,0.0,answer_mismatch_no_retrieval
+qb_5124,extractive,Who,F,Joe Louis,0,0.0,retrieval_answer_string_missing
+qb_5124,dense,Who,F,Claire Trevor,0,0.0,retrieval_answer_string_missing
+qb_5124,hybrid,Who,F,Dustin Lee Hoffman,0,0.0,retrieval_answer_string_missing
+qb_5124,rerank,Who,F,Dustin Lee Hoffman,0,0.0,retrieval_answer_string_missing
+qb_5124,dense_new,Who,F,Bill Murray,0,0.0,retrieval_answer_string_missing
+qb_5124,rerank_new,Who,F,Dustin Hoffman,0,0.0,retrieval_answer_string_missing
+qb_7553,closed,Which,G,Port Moresby,0,0.0,answer_mismatch_no_retrieval
+qb_7553,extractive,Which,G,Vale of Rheidol,0,0.3333333333333333,retrieval_answer_string_missing
+qb_7553,dense,Which,G,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_7553,hybrid,Which,G,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_7553,rerank,Which,G,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_7553,dense_new,Which,G,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_7553,rerank_new,Which,G,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_5590,closed,What,F,Fish,0,0.0,answer_mismatch_no_retrieval
+qb_5590,extractive,What,F,cockles,0,0.0,retrieval_answer_string_missing
+qb_5590,dense,What,F,Robot Chicken,0,0.0,retrieval_answer_string_missing
+qb_5590,hybrid,What,F,Robot Chicken,0,0.0,retrieval_answer_string_missing
+qb_5590,rerank,What,F,Rocky,0,0.0,retrieval_answer_string_missing
+qb_5590,dense_new,What,F,Animals,0,0.0,retrieval_answer_string_missing
+qb_5590,rerank_new,What,F,Rocky,0,0.0,retrieval_answer_string_missing
+qb_5715,closed,Which,L,Vladimir Putin,0,0.0,answer_mismatch_no_retrieval
+qb_5715,extractive,Which,L,,0,0.0,extractive_abstained
+qb_5715,dense,Which,L,Leon Trotsky,0,0.5,retrieval_answer_string_missing
+qb_5715,hybrid,Which,L,Leon Trotsky,0,0.5,retrieval_answer_string_missing
+qb_5715,rerank,Which,L,Joseph Stalin,0,0.0,retrieval_answer_string_missing
+qb_5715,dense_new,Which,L,Leon Trotsky,0,0.5,retrieval_answer_string_missing
+qb_5715,rerank_new,Which,L,Joseph Stalin,0,0.0,retrieval_answer_string_missing
+qb_7165,closed,What,S,Animals,0,0.0,answer_mismatch_no_retrieval
+qb_7165,extractive,What,S,taxa,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7165,dense,What,S,Taxa,0,0.0,context_selection_or_truncation
+qb_7165,hybrid,What,S,Living organisms,0,0.0,retrieval_answer_string_missing
+qb_7165,rerank,What,S,Tropical,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7165,dense_new,What,S,Taxa,0,0.0,context_selection_or_truncation
+qb_7165,rerank_new,What,S,Rain forest,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4695,closed,Which,H,Spain,1,1.0,correct
+qb_4695,extractive,Which,H,Spain,1,1.0,correct
+qb_4695,dense,Which,H,Spain,1,1.0,correct
+qb_4695,hybrid,Which,H,Spain,1,1.0,correct
+qb_4695,rerank,Which,H,Spain,1,1.0,correct
+qb_4695,dense_new,Which,H,Spain,1,1.0,correct
+qb_4695,rerank_new,Which,H,Spain,1,1.0,correct
+qb_4612,closed,Who,T,Ben Stokes,0,0.0,answer_mismatch_no_retrieval
+qb_4612,extractive,Who,T,Sunil Gavaskar,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4612,dense,Who,T,Kapil Dev,0,0.0,retrieval_answer_string_missing
+qb_4612,hybrid,Who,T,Anil Kumble,0,0.0,context_selection_or_truncation
+qb_4612,rerank,Who,T,Charles Bannerman,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4612,dense_new,Who,T,Mohinder Amarnath,0,0.0,retrieval_answer_string_missing
+qb_4612,rerank_new,Who,T,Charles Bannerman,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4576,closed,Who,L,John Adams,0,0.0,answer_mismatch_no_retrieval
+qb_4576,extractive,Who,L,Oja Kodar,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4576,dense,Who,L,Kingsley Amis,0,0.0,retrieval_answer_string_missing
+qb_4576,hybrid,Who,L,Tim Rice,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4576,rerank,Who,L,James Jones,1,1.0,correct
+qb_4576,dense_new,Who,L,Orson Welles,0,0.0,retrieval_answer_string_missing
+qb_4576,rerank_new,Who,L,James Jones,1,1.0,correct
+qb_9102,closed,Which,A,The Thriller,0,0.0,answer_mismatch_no_retrieval
+qb_9102,extractive,Which,A,,0,0.0,extractive_abstained
+qb_9102,dense,Which,A,My Diary,0,0.0,corpus_answer_string_missing
+qb_9102,hybrid,Which,A,My Diary,0,0.0,corpus_answer_string_missing
+qb_9102,rerank,Which,A,Stagger Lee,0,0.0,corpus_answer_string_missing
+qb_9102,dense_new,Which,A,My Diary,0,0.0,corpus_answer_string_missing
+qb_9102,rerank_new,Which,A,Stagger Lee,0,0.0,corpus_answer_string_missing
+qb_5354,closed,Which,T,Football,0,0.0,answer_mismatch_no_retrieval
+qb_5354,extractive,Which,T,association football,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_5354,dense,Which,T,Football,0,0.0,retrieval_answer_string_missing
+qb_5354,hybrid,Which,T,Diving,0,0.0,context_selection_or_truncation
+qb_5354,rerank,Which,T,Swimming,0,0.0,retrieval_answer_string_missing
+qb_5354,dense_new,Which,T,Football,0,0.0,retrieval_answer_string_missing
+qb_5354,rerank_new,Which,T,Swimming,0,0.0,retrieval_answer_string_missing
+qb_9238,closed,Which,T,Football,0,0.0,answer_mismatch_no_retrieval
+qb_9238,extractive,Which,T,field hockey,0,0.0,retrieval_answer_string_missing
+qb_9238,dense,Which,T,Cricket,1,1.0,correct
+qb_9238,hybrid,Which,T,Cricket,1,1.0,correct
+qb_9238,rerank,Which,T,Cricket,1,1.0,correct
+qb_9238,dense_new,Which,T,Field hockey,0,0.0,generation_wrong_with_answer_string_in_context
+qb_9238,rerank_new,Which,T,Cricket,1,1.0,correct
+qb_8191,closed,Which,G,China,0,0.0,answer_mismatch_no_retrieval
+qb_8191,extractive,Which,G,Nepal,1,1.0,correct
+qb_8191,dense,Which,G,Nepal,1,1.0,correct
+qb_8191,hybrid,Which,G,Nepal,1,1.0,correct
+qb_8191,rerank,Which,G,Nepal,1,1.0,correct
+qb_8191,dense_new,Which,G,Nepal,1,1.0,correct
+qb_8191,rerank_new,Which,G,Nepal,1,1.0,correct
+qb_6233,closed,What,H,Michelle,0,0.0,answer_mismatch_no_retrieval
+qb_6233,extractive,What,H,Chelsea,0,0.0,retrieval_answer_string_missing
+qb_6233,dense,What,H,Martha Washington,0,0.0,retrieval_answer_string_missing
+qb_6233,hybrid,What,H,Diana,0,0.0,retrieval_answer_string_missing
+qb_6233,rerank,What,H,Martha Washington,0,0.0,retrieval_answer_string_missing
+qb_6233,dense_new,What,H,Michelle,0,0.0,retrieval_answer_string_missing
+qb_6233,rerank_new,What,H,Michelle,0,0.0,retrieval_answer_string_missing
+qb_9498,closed,Which,F,The Lion King,0,0.0,answer_mismatch_no_retrieval
+qb_9498,extractive,Which,F,Birds of Prey,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_9498,dense,Which,F,The Tinseltown Players,0,0.0,context_selection_or_truncation
+qb_9498,hybrid,Which,F,Mary Poppins,1,1.0,correct
+qb_9498,rerank,Which,F,Mary Poppins,1,1.0,correct
+qb_9498,dense_new,Which,F,Fear And Loathing In Las Vegas,0,0.0,context_selection_or_truncation
+qb_9498,rerank_new,Which,F,Mary Poppins,1,1.0,correct
+qb_7766,closed,Who,L,Shakespeare,0,0.0,answer_mismatch_no_retrieval
+qb_7766,extractive,Who,L,Cressida,1,1.0,correct
+qb_7766,dense,Who,L,Cressida,1,1.0,correct
+qb_7766,hybrid,Who,L,Othello,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7766,rerank,Who,L,King Lear,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7766,dense_new,Who,L,Cressida,1,1.0,correct
+qb_7766,rerank_new,Who,L,Cressida,1,1.0,correct
+qb_5539,closed,Which,G,Greece,0,0.0,answer_mismatch_no_retrieval
+qb_5539,extractive,Which,G,,0,0.0,extractive_abstained
+qb_5539,dense,Which,G,Turkey,0,0.0,retrieval_answer_string_missing
+qb_5539,hybrid,Which,G,Sicily,0,0.0,retrieval_answer_string_missing
+qb_5539,rerank,Which,G,Sicily,0,0.0,retrieval_answer_string_missing
+qb_5539,dense_new,Which,G,Turkey,0,0.0,retrieval_answer_string_missing
+qb_5539,rerank_new,Which,G,Italy,0,0.0,retrieval_answer_string_missing
+qb_8823,closed,Which,S,Italy,0,0.0,answer_mismatch_no_retrieval
+qb_8823,extractive,Which,S,Asia,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8823,dense,Which,S,Finland,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8823,hybrid,Which,S,Finland,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8823,rerank,Which,S,Finland,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8823,dense_new,Which,S,Scotland,1,1.0,correct
+qb_8823,rerank_new,Which,S,Scotland,1,1.0,correct
+qb_5752,closed,What,C,Black,0,0.0,answer_mismatch_no_retrieval
+qb_5752,extractive,What,C,white green,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5752,dense,What,C,Blue and red,0,0.5,generation_wrong_with_answer_string_in_context
+qb_5752,hybrid,What,C,Blue and red,0,0.5,generation_wrong_with_answer_string_in_context
+qb_5752,rerank,What,C,Blue and navy,0,0.5,generation_wrong_with_answer_string_in_context
+qb_5752,dense_new,What,C,Blue and red,0,0.5,generation_wrong_with_answer_string_in_context
+qb_5752,rerank_new,What,C,Blue and red,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4289,closed,Which,F,The Dark Knight,0,0.0,answer_mismatch_no_retrieval
+qb_4289,extractive,Which,F,The Last Castle,1,1.0,correct
+qb_4289,dense,Which,F,Captain America,0,0.0,context_selection_or_truncation
+qb_4289,hybrid,Which,F,The Last Castle,1,1.0,correct
+qb_4289,rerank,Which,F,The Last Castle,1,1.0,correct
+qb_4289,dense_new,Which,F,Captain America,0,0.0,context_selection_or_truncation
+qb_4289,rerank_new,Which,F,The Last Castle,1,1.0,correct
+qb_3822,closed,Which,S,Kuta,0,0.0,answer_mismatch_no_retrieval
+qb_3822,extractive,Which,S,Galunggung,0,0.0,retrieval_answer_string_missing
+qb_3822,dense,Which,S,Galunggung,0,0.0,retrieval_answer_string_missing
+qb_3822,hybrid,Which,S,Chinyero,0,0.0,retrieval_answer_string_missing
+qb_3822,rerank,Which,S,Mayon,0,0.0,retrieval_answer_string_missing
+qb_3822,dense_new,Which,S,Galunggung,0,0.0,retrieval_answer_string_missing
+qb_3822,rerank_new,Which,S,Sumbawa,0,0.0,retrieval_answer_string_missing
+qb_4446,closed,Which,C,Coca Cola,0,0.0,answer_mismatch_no_retrieval
+qb_4446,extractive,Which,C,,0,0.0,extractive_abstained
+qb_4446,dense,Which,C,Fenny,0,0.0,retrieval_answer_string_missing
+qb_4446,hybrid,Which,C,Fenny,0,0.0,retrieval_answer_string_missing
+qb_4446,rerank,Which,C,Red wine,0,0.0,retrieval_answer_string_missing
+qb_4446,dense_new,Which,C,Fenny,0,0.0,retrieval_answer_string_missing
+qb_4446,rerank_new,Which,C,Red wine,0,0.0,retrieval_answer_string_missing
+qb_6543,closed,Which,G,Newark,0,0.0,answer_mismatch_no_retrieval
+qb_6543,extractive,Which,G,John F. Kennedy International Airport,1,1.0,correct
+qb_6543,dense,Which,G,Idlewild,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6543,hybrid,Which,G,Idlewild,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6543,rerank,Which,G,Idlewild,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6543,dense_new,Which,G,LaGuardia,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6543,rerank_new,Which,G,New York,0,0.8,generation_wrong_with_answer_string_in_context
+qb_6000,closed,Which,L,London,0,0.0,answer_mismatch_no_retrieval
+qb_6000,extractive,Which,L,,0,0.0,extractive_abstained
+qb_6000,dense,Which,L,Plymouth Grove,0,0.0,context_selection_or_truncation
+qb_6000,hybrid,Which,L,Casterbridge,0,0.0,retrieval_answer_string_missing
+qb_6000,rerank,Which,L,Casterbridge,0,0.0,retrieval_answer_string_missing
+qb_6000,dense_new,Which,L,New York,0,0.0,context_selection_or_truncation
+qb_6000,rerank_new,Which,L,Romola,0,0.0,retrieval_answer_string_missing
+qb_7255,closed,What,F,James Bond,0,0.5,answer_mismatch_no_retrieval
+qb_7255,extractive,What,F,a runaway mini - Cleopatra,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7255,dense,What,F,Diamonds Are Forever,0,0.0,context_selection_or_truncation
+qb_7255,hybrid,What,F,Casino Royale,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7255,rerank,What,F,Casino Royale,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7255,dense_new,What,F,Casino Royale,0,0.0,context_selection_or_truncation
+qb_7255,rerank_new,What,F,Casino Royale,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4550,closed,What,G,Fraser,0,0.0,answer_mismatch_no_retrieval
+qb_4550,extractive,What,G,The Mackenzie River,1,1.0,correct
+qb_4550,dense,What,G,Mackenzie,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_4550,hybrid,What,G,Mackenzie,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_4550,rerank,What,G,Mackenzie,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_4550,dense_new,What,G,Mackenzie,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_4550,rerank_new,What,G,Mackenzie,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_3516,closed,Which,G,Portugal,0,0.0,answer_mismatch_no_retrieval
+qb_3516,extractive,Which,G,France,1,1.0,correct
+qb_3516,dense,Which,G,France,1,1.0,correct
+qb_3516,hybrid,Which,G,France,1,1.0,correct
+qb_3516,rerank,Which,G,France,1,1.0,correct
+qb_3516,dense_new,Which,G,France,1,1.0,correct
+qb_3516,rerank_new,Which,G,France,1,1.0,correct
+qb_6337,closed,What,A,Grace,0,0.0,answer_mismatch_no_retrieval
+qb_6337,extractive,What,A,André Breton,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_6337,dense,What,A,Teena Marie,0,0.0,retrieval_answer_string_missing
+qb_6337,hybrid,What,A,Teena Marie,0,0.0,retrieval_answer_string_missing
+qb_6337,rerank,What,A,Teena Marie,0,0.0,context_selection_or_truncation
+qb_6337,dense_new,What,A,Tina Turner,0,0.0,retrieval_answer_string_missing
+qb_6337,rerank_new,What,A,Grace Kelly,0,0.0,context_selection_or_truncation
+qb_8861,closed,What,G,Rupee,0,0.0,answer_mismatch_no_retrieval
+qb_8861,extractive,What,G,7. 5 %,0,0.0,corpus_answer_string_missing
+qb_8861,dense,What,G,Lithuania,0,0.0,corpus_answer_string_missing
+qb_8861,hybrid,What,G,Euro,0,0.0,corpus_answer_string_missing
+qb_8861,rerank,What,G,Euro,0,0.0,corpus_answer_string_missing
+qb_8861,dense_new,What,G,Lithuania,0,0.0,corpus_answer_string_missing
+qb_8861,rerank_new,What,G,Euro,0,0.0,corpus_answer_string_missing
+qb_4548,closed,Which,F,Lucy Ewing,0,0.0,answer_mismatch_no_retrieval
+qb_4548,extractive,Which,F,,0,0.0,extractive_abstained
+qb_4548,dense,Which,F,Laurie Lynn Myers,0,0.0,retrieval_answer_string_missing
+qb_4548,hybrid,Which,F,Steve Kanaly,0,0.0,retrieval_answer_string_missing
+qb_4548,rerank,Which,F,Steve Kanaly,0,0.0,retrieval_answer_string_missing
+qb_4548,dense_new,Which,F,Laurie Lynn Myers,0,0.0,retrieval_answer_string_missing
+qb_4548,rerank_new,Which,F,Susan Howard,0,0.0,retrieval_answer_string_missing
+qb_6123,closed,Which,F,Dr. Watson,0,0.5,answer_mismatch_no_retrieval
+qb_6123,extractive,Which,F,Dr. Finlay,1,1.0,correct
+qb_6123,dense,Which,F,Dr. Finlay,1,1.0,correct
+qb_6123,hybrid,Which,F,Dr. Finlay,1,1.0,correct
+qb_6123,rerank,Which,F,Dr. Finlay,1,1.0,correct
+qb_6123,dense_new,Which,F,Finlay,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6123,rerank_new,Which,F,Dr. Finlay,1,1.0,correct
+qb_4225,closed,What,G,Moscow,0,0.0,answer_mismatch_no_retrieval
+qb_4225,extractive,What,G,,0,0.0,extractive_abstained
+qb_4225,dense,What,G,Tajikistan,0,0.0,context_selection_or_truncation
+qb_4225,hybrid,What,G,Tajikistan,0,0.0,context_selection_or_truncation
+qb_4225,rerank,What,G,Tajikistan,0,0.0,retrieval_answer_string_missing
+qb_4225,dense_new,What,G,Kazakh,0,0.0,context_selection_or_truncation
+qb_4225,rerank_new,What,G,Kazakh,0,0.0,retrieval_answer_string_missing
+qb_4163,closed,What,T,Ironman,0,0.0,answer_mismatch_no_retrieval
+qb_4163,extractive,What,T,,0,0.0,extractive_abstained
+qb_4163,dense,What,T,Heptathlon,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4163,hybrid,What,T,Heptathlon,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4163,rerank,What,T,Heptathlon,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4163,dense_new,What,T,Heptathlon,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4163,rerank_new,What,T,Heptathlon,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7085,closed,Which,T,Football,0,0.0,answer_mismatch_no_retrieval
+qb_7085,extractive,Which,T,Basketball,1,1.0,correct
+qb_7085,dense,Which,T,Basketball,1,1.0,correct
+qb_7085,hybrid,Which,T,Basketball,1,1.0,correct
+qb_7085,rerank,Which,T,Football,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7085,dense_new,Which,T,Basketball,1,1.0,correct
+qb_7085,rerank_new,Which,T,Football,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7855,closed,Which,A,Portrait,0,0.0,answer_mismatch_no_retrieval
+qb_7855,extractive,Which,A,The Last Supper,1,1.0,correct
+qb_7855,dense,Which,A,The Last Supper,1,1.0,correct
+qb_7855,hybrid,Which,A,The Last Supper,1,1.0,correct
+qb_7855,rerank,Which,A,The Last Supper,1,1.0,correct
+qb_7855,dense_new,Which,A,The Last Supper,1,1.0,correct
+qb_7855,rerank_new,Which,A,The Last Supper,1,1.0,correct
+qb_6581,closed,How,C,Three,0,0.0,answer_mismatch_no_retrieval
+qb_6581,extractive,How,C,,0,0.0,extractive_abstained
+qb_6581,dense,How,C,Two,0,0.0,retrieval_answer_string_missing
+qb_6581,hybrid,How,C,Nine,0,0.0,retrieval_answer_string_missing
+qb_6581,rerank,How,C,Two,0,0.0,retrieval_answer_string_missing
+qb_6581,dense_new,How,C,3,0,0.0,retrieval_answer_string_missing
+qb_6581,rerank_new,How,C,1,0,0.0,retrieval_answer_string_missing
+qb_7894,closed,How,C,Three,0,0.0,answer_mismatch_no_retrieval
+qb_7894,extractive,How,C,,0,0.0,extractive_abstained
+qb_7894,dense,How,C,Two,0,0.0,retrieval_answer_string_missing
+qb_7894,hybrid,How,C,Two,0,0.0,retrieval_answer_string_missing
+qb_7894,rerank,How,C,Two,0,0.0,retrieval_answer_string_missing
+qb_7894,dense_new,How,C,2,0,0.0,retrieval_answer_string_missing
+qb_7894,rerank_new,How,C,Two,0,0.0,retrieval_answer_string_missing
+qb_4849,closed,Which,S,The intestine,0,0.0,answer_mismatch_no_retrieval
+qb_4849,extractive,Which,S,,0,0.0,extractive_abstained
+qb_4849,dense,Which,S,Tissue,0,0.0,retrieval_answer_string_missing
+qb_4849,hybrid,Which,S,Eye,1,1.0,correct
+qb_4849,rerank,Which,S,Eye,1,1.0,correct
+qb_4849,dense_new,Which,S,Tissue,0,0.0,retrieval_answer_string_missing
+qb_4849,rerank_new,Which,S,Ear,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5646,closed,What,L,New York,0,0.0,answer_mismatch_no_retrieval
+qb_5646,extractive,What,L,Casino Royale,0,0.0,corpus_answer_string_missing
+qb_5646,dense,What,L,Casino Royale,0,0.0,corpus_answer_string_missing
+qb_5646,hybrid,What,L,Casino Royale,0,0.0,corpus_answer_string_missing
+qb_5646,rerank,What,L,Pussy Galore,0,0.0,corpus_answer_string_missing
+qb_5646,dense_new,What,L,Casino Royale,0,0.0,corpus_answer_string_missing
+qb_5646,rerank_new,What,L,Pussy Galore,0,0.0,corpus_answer_string_missing
+qb_8762,closed,Which,C,Train,0,0.0,answer_mismatch_no_retrieval
+qb_8762,extractive,Which,C,"double arrow """,0,0.0,retrieval_answer_string_missing
+qb_8762,dense,Which,C,Beeching Axe,0,0.0,retrieval_answer_string_missing
+qb_8762,hybrid,Which,C,Crossrail,0,0.0,retrieval_answer_string_missing
+qb_8762,rerank,Which,C,Tubes,0,0.0,retrieval_answer_string_missing
+qb_8762,dense_new,Which,C,Beechingaxe,0,0.0,retrieval_answer_string_missing
+qb_8762,rerank_new,Which,C,The Axe,0,0.0,retrieval_answer_string_missing
+qb_7246,closed,How,C,Three,0,0.0,answer_mismatch_no_retrieval
+qb_7246,extractive,How,C,17,1,1.0,correct
+qb_7246,dense,How,C,Three,0,0.0,context_selection_or_truncation
+qb_7246,hybrid,How,C,12,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7246,rerank,How,C,Eight,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7246,dense_new,How,C,Two,0,0.0,context_selection_or_truncation
+qb_7246,rerank_new,How,C,17,1,1.0,correct
+qb_6828,closed,What,S,A hawk,0,0.0,answer_mismatch_no_retrieval
+qb_6828,extractive,What,S,,0,0.0,extractive_abstained
+qb_6828,dense,What,S,Hawkins,0,0.0,retrieval_answer_string_missing
+qb_6828,hybrid,What,S,Goshawk,0,0.0,retrieval_answer_string_missing
+qb_6828,rerank,What,S,Hawking,0,0.0,retrieval_answer_string_missing
+qb_6828,dense_new,What,S,Coot,0,0.0,retrieval_answer_string_missing
+qb_6828,rerank_new,What,S,Young,0,0.0,retrieval_answer_string_missing
+qb_6941,closed,Which,S,Cruiser,0,0.0,answer_mismatch_no_retrieval
+qb_6941,extractive,Which,S,submarine,1,1.0,correct
+qb_6941,dense,Which,S,Submarine,1,1.0,correct
+qb_6941,hybrid,Which,S,Submarine,1,1.0,correct
+qb_6941,rerank,Which,S,Submarine,1,1.0,correct
+qb_6941,dense_new,Which,S,Submarine,1,1.0,correct
+qb_6941,rerank_new,Which,S,Submarine,1,1.0,correct
+qb_4761,closed,Which,L,Poker,0,0.0,answer_mismatch_no_retrieval
+qb_4761,extractive,Which,L,,0,0.0,extractive_abstained
+qb_4761,dense,Which,L,The Man With The Golden Gun,0,0.0,retrieval_answer_string_missing
+qb_4761,hybrid,Which,L,Goldfinger,0,0.0,retrieval_answer_string_missing
+qb_4761,rerank,Which,L,Baccarat,0,0.0,retrieval_answer_string_missing
+qb_4761,dense_new,Which,L,Casino Royale,0,0.0,retrieval_answer_string_missing
+qb_4761,rerank_new,Which,L,Baccarat,0,0.0,retrieval_answer_string_missing
+qb_7441,closed,What,S,A snake,0,0.0,answer_mismatch_no_retrieval
+qb_7441,extractive,What,S,,0,0.0,extractive_abstained
+qb_7441,dense,What,S,Toad,0,0.0,context_selection_or_truncation
+qb_7441,hybrid,What,S,Snake,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7441,rerank,What,S,Amphibian,0,0.0,context_selection_or_truncation
+qb_7441,dense_new,What,S,Fish,0,0.0,context_selection_or_truncation
+qb_7441,rerank_new,What,S,Amphibian,0,0.0,context_selection_or_truncation
+qb_8937,closed,Which,G,Cairo,0,0.0,answer_mismatch_no_retrieval
+qb_8937,extractive,Which,G,,0,0.0,extractive_abstained
+qb_8937,dense,Which,G,Tunisia,0,0.0,context_selection_or_truncation
+qb_8937,hybrid,Which,G,Tangier,1,1.0,correct
+qb_8937,rerank,Which,G,Tangier,1,1.0,correct
+qb_8937,dense_new,Which,G,Utrecht,0,0.0,context_selection_or_truncation
+qb_8937,rerank_new,Which,G,Tangier,1,1.0,correct
+qb_7914,closed,What,L,Animals,0,0.0,answer_mismatch_no_retrieval
+qb_7914,extractive,What,L,"wells, heights",0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7914,dense,What,L,Spiders,0,0.0,retrieval_answer_string_missing
+qb_7914,hybrid,What,L,Fear,0,0.0,retrieval_answer_string_missing
+qb_7914,rerank,What,L,Fear,0,0.0,retrieval_answer_string_missing
+qb_7914,dense_new,What,L,Spiders,0,0.0,retrieval_answer_string_missing
+qb_7914,rerank_new,What,L,Fear,0,0.0,retrieval_answer_string_missing
+qb_3581,closed,Who,H,John Paul II,0,0.4,answer_mismatch_no_retrieval
+qb_3581,extractive,Who,H,Harold II,0,0.5,alias_in_pool_not_in_recorded_passages
+qb_3581,dense,Who,H,Elizabeth I,0,0.0,retrieval_answer_string_missing
+qb_3581,hybrid,Who,H,Elizabeth I,0,0.0,retrieval_answer_string_missing
+qb_3581,rerank,Who,H,Henry VIII,0,0.0,retrieval_answer_string_missing
+qb_3581,dense_new,Who,H,Henry VIII,0,0.0,retrieval_answer_string_missing
+qb_3581,rerank_new,Who,H,Henry VIII,0,0.0,retrieval_answer_string_missing
+qb_8254,closed,How,C,Three,0,0.0,answer_mismatch_no_retrieval
+qb_8254,extractive,How,C,four,1,1.0,correct
+qb_8254,dense,How,C,Four,1,1.0,correct
+qb_8254,hybrid,How,C,Four,1,1.0,correct
+qb_8254,rerank,How,C,Four,1,1.0,correct
+qb_8254,dense_new,How,C,Four,1,1.0,correct
+qb_8254,rerank_new,How,C,Four,1,1.0,correct
+qb_5204,closed,What,T,Fins,0,0.0,answer_mismatch_no_retrieval
+qb_5204,extractive,What,T,propeller ( or pump jet,0,0.0,corpus_answer_string_missing
+qb_5204,dense,What,T,The tail fin,0,0.0,corpus_answer_string_missing
+qb_5204,hybrid,What,T,Rudder,0,0.0,corpus_answer_string_missing
+qb_5204,rerank,What,T,Rudder,0,0.0,corpus_answer_string_missing
+qb_5204,dense_new,What,T,The tail fin,0,0.0,corpus_answer_string_missing
+qb_5204,rerank_new,What,T,Rudder,0,0.0,corpus_answer_string_missing
+qb_9469,closed,Which,S,Roses,0,0.0,answer_mismatch_no_retrieval
+qb_9469,extractive,Which,S,,0,0.0,extractive_abstained
+qb_9469,dense,Which,S,Euphorbia,0,0.0,retrieval_answer_string_missing
+qb_9469,hybrid,Which,S,Bellis,0,0.0,retrieval_answer_string_missing
+qb_9469,rerank,Which,S,Bellis,0,0.0,retrieval_answer_string_missing
+qb_9469,dense_new,Which,S,Acacia,0,0.0,retrieval_answer_string_missing
+qb_9469,rerank_new,Which,S,Tauride,0,0.0,retrieval_answer_string_missing
+qb_4949,closed,Which,L,The Queen,0,0.0,answer_mismatch_no_retrieval
+qb_4949,extractive,Which,L,Little Ladybirds ' Anthem,0,0.0,retrieval_answer_string_missing
+qb_4949,dense,Which,L,Ladybird,0,0.0,retrieval_answer_string_missing
+qb_4949,hybrid,Which,L,Ladybird,0,0.0,retrieval_answer_string_missing
+qb_4949,rerank,Which,L,Tweedledum,0,0.0,retrieval_answer_string_missing
+qb_4949,dense_new,Which,L,Ladybird,0,0.0,retrieval_answer_string_missing
+qb_4949,rerank_new,Which,L,Tweedledum,0,0.0,retrieval_answer_string_missing
+qb_8444,closed,Which,F,James and Kate,0,0.25,answer_mismatch_no_retrieval
+qb_8444,extractive,Which,F,,0,0.0,extractive_abstained
+qb_8444,dense,Which,F,Arthur Lowe,0,0.0,retrieval_answer_string_missing
+qb_8444,hybrid,Which,F,Peter and Gordon,0,0.25,retrieval_answer_string_missing
+qb_8444,rerank,Which,F,Arthur Lowe,0,0.0,retrieval_answer_string_missing
+qb_8444,dense_new,Which,F,Arthur Lowe,0,0.0,retrieval_answer_string_missing
+qb_8444,rerank_new,Which,F,Terry Ward,0,0.0,retrieval_answer_string_missing
+qb_4246,closed,Which,G,Thames,1,1.0,correct
+qb_4246,extractive,Which,G,Tigris and Euphrates,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_4246,dense,Which,G,Euphrates,0,0.0,context_selection_or_truncation
+qb_4246,hybrid,Which,G,Mekong,0,0.0,retrieval_answer_string_missing
+qb_4246,rerank,Which,G,Thames,1,1.0,correct
+qb_4246,dense_new,Which,G,Euphrates,0,0.0,context_selection_or_truncation
+qb_4246,rerank_new,Which,G,Thames,1,1.0,correct
+qb_6532,closed,What,F,Penrod,0,0.0,answer_mismatch_no_retrieval
+qb_6532,extractive,What,F,The Jigsaw,0,0.0,corpus_answer_string_missing
+qb_6532,dense,What,F,Donald Duck,0,0.0,corpus_answer_string_missing
+qb_6532,hybrid,What,F,Poopdeck Pappy,0,0.0,corpus_answer_string_missing
+qb_6532,rerank,What,F,Donald Duck,0,0.0,corpus_answer_string_missing
+qb_6532,dense_new,What,F,Ernest Penfold,0,0.0,corpus_answer_string_missing
+qb_6532,rerank_new,What,F,Donald Duck,0,0.0,corpus_answer_string_missing
+qb_4014,closed,Who,L,John Adams,0,0.0,answer_mismatch_no_retrieval
+qb_4014,extractive,Who,L,Robert Estienne,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_4014,dense,Who,L,Robert Estienne,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4014,hybrid,Who,L,Ernest H. Shepard,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4014,rerank,Who,L,Ernest H. Shepard,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4014,dense_new,Who,L,Robert Estienne,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4014,rerank_new,Who,L,Ernest H. Shepard,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6086,closed,Which,T,Italy,1,1.0,correct
+qb_6086,extractive,Which,T,Manchester United,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_6086,dense,Which,T,France,0,0.0,context_selection_or_truncation
+qb_6086,hybrid,Which,T,France,0,0.0,context_selection_or_truncation
+qb_6086,rerank,Which,T,Germany,0,0.0,retrieval_answer_string_missing
+qb_6086,dense_new,Which,T,France,0,0.0,context_selection_or_truncation
+qb_6086,rerank_new,Which,T,Uruguay,0,0.0,retrieval_answer_string_missing
+qb_8808,closed,Which,F,New York,0,0.0,answer_mismatch_no_retrieval
+qb_8808,extractive,Which,F,Caesar ' s Palace,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8808,dense,Which,F,Caesars Palace,0,0.0,context_selection_or_truncation
+qb_8808,hybrid,Which,F,Caesars Palace,0,0.0,retrieval_answer_string_missing
+qb_8808,rerank,Which,F,Los Angeles,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8808,dense_new,Which,F,Caesar's Palace,0,0.0,context_selection_or_truncation
+qb_8808,rerank_new,Which,F,Los Angeles,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7372,closed,How,C,Three,1,1.0,correct
+qb_7372,extractive,How,C,three,1,1.0,correct
+qb_7372,dense,How,C,Three,1,1.0,correct
+qb_7372,hybrid,How,C,Three,1,1.0,correct
+qb_7372,rerank,How,C,Three,1,1.0,correct
+qb_7372,dense_new,How,C,Three,1,1.0,correct
+qb_7372,rerank_new,How,C,Three,1,1.0,correct
+qb_9503,closed,Which,T,Jack Nicholson,0,0.0,answer_mismatch_no_retrieval
+qb_9503,extractive,Which,T,Bob Anderson,1,1.0,correct
+qb_9503,dense,Which,T,Phil Taylor,0,0.0,context_selection_or_truncation
+qb_9503,hybrid,Which,T,Bob Anderson,1,1.0,correct
+qb_9503,rerank,Which,T,Phil Taylor,0,0.0,context_selection_or_truncation
+qb_9503,dense_new,Which,T,Phil Taylor,0,0.0,context_selection_or_truncation
+qb_9503,rerank_new,Which,T,Phil Taylor,0,0.0,context_selection_or_truncation
+qb_5271,closed,Which,T,Chicago,0,0.0,answer_mismatch_no_retrieval
+qb_5271,extractive,Which,T,Lake Placid,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5271,dense,Which,T,Los Angeles,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5271,hybrid,Which,T,Seoul,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5271,rerank,Which,T,Seoul,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5271,dense_new,Which,T,Los Angeles,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5271,rerank_new,Which,T,Seoul,0,0.0,generation_wrong_with_answer_string_in_context
+qb_8996,closed,Who,F,Gordon Brown,0,0.0,answer_mismatch_no_retrieval
+qb_8996,extractive,Who,F,Tony Blackburn,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8996,dense,Who,F,Chris Moyles,0,0.0,context_selection_or_truncation
+qb_8996,hybrid,Who,F,Nick Grimshaw,0,0.0,retrieval_answer_string_missing
+qb_8996,rerank,Who,F,Tony Blackburn,0,0.0,retrieval_answer_string_missing
+qb_8996,dense_new,Who,F,Chris Evans,0,0.0,context_selection_or_truncation
+qb_8996,rerank_new,Who,F,Tony Blackburn,0,0.0,retrieval_answer_string_missing
+qb_5233,closed,Who,F,Tom Clancy,0,0.0,answer_mismatch_no_retrieval
+qb_5233,extractive,Who,F,Gilly Flower and Renee Roberts,0,0.0,corpus_answer_string_missing
+qb_5233,dense,Who,F,Gilly Flower,0,0.0,corpus_answer_string_missing
+qb_5233,hybrid,Who,F,Gilly Flower,0,0.0,corpus_answer_string_missing
+qb_5233,rerank,Who,F,Gilly Flower,0,0.0,corpus_answer_string_missing
+qb_5233,dense_new,Who,F,Gilly Flower,0,0.0,corpus_answer_string_missing
+qb_5233,rerank_new,Who,F,Gilly Flower,0,0.0,corpus_answer_string_missing
+qb_7132,closed,Where,A,The Fog,0,0.0,answer_mismatch_no_retrieval
+qb_7132,extractive,Where,A,Hyde Park,0,0.0,retrieval_answer_string_missing
+qb_7132,dense,Where,A,Blind Faith,0,0.0,retrieval_answer_string_missing
+qb_7132,hybrid,Where,A,The Memphis Sessions,0,0.0,retrieval_answer_string_missing
+qb_7132,rerank,Where,A,The Yes Album,0,0.0,retrieval_answer_string_missing
+qb_7132,dense_new,Where,A,Hyde Park,0,0.0,retrieval_answer_string_missing
+qb_7132,rerank_new,Where,A,UFO,0,0.0,retrieval_answer_string_missing
+qb_7241,closed,Which,S,Saturn,0,0.0,answer_mismatch_no_retrieval
+qb_7241,extractive,Which,S,Io,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_7241,dense,Which,S,Io,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7241,hybrid,Which,S,Mars,1,1.0,correct
+qb_7241,rerank,Which,S,Io,0,0.0,generation_wrong_with_answer_string_in_context
+qb_7241,dense_new,Which,S,Mars,1,1.0,correct
+qb_7241,rerank_new,Which,S,Mars,1,1.0,correct
+qb_5184,closed,Which,T,Australia and New Zealand,0,0.5714285714285714,answer_mismatch_no_retrieval
+qb_5184,extractive,Which,T,New Zealand and Australia,0,0.5714285714285714,alias_in_pool_not_in_recorded_passages
+qb_5184,dense,Which,T,Australia and South Africa,0,0.5714285714285714,retrieval_answer_string_missing
+qb_5184,hybrid,Which,T,Australia and South Africa,0,0.5714285714285714,retrieval_answer_string_missing
+qb_5184,rerank,Which,T,Australia and South Africa,0,0.5714285714285714,retrieval_answer_string_missing
+qb_5184,dense_new,Which,T,Australia and South Africa,0,0.5714285714285714,retrieval_answer_string_missing
+qb_5184,rerank_new,Which,T,Australia and South Africa,0,0.5714285714285714,retrieval_answer_string_missing
+qb_9196,closed,Which,G,Sussex,0,0.0,answer_mismatch_no_retrieval
+qb_9196,extractive,Which,G,,0,0.0,extractive_abstained
+qb_9196,dense,Which,G,Dover,0,0.0,retrieval_answer_string_missing
+qb_9196,hybrid,Which,G,Glamorgan,0,0.0,retrieval_answer_string_missing
+qb_9196,rerank,Which,G,Cornwall,0,0.0,retrieval_answer_string_missing
+qb_9196,dense_new,Which,G,Essex,0,0.0,retrieval_answer_string_missing
+qb_9196,rerank_new,Which,G,Cornwall,0,0.0,retrieval_answer_string_missing
+qb_4501,closed,Which,L,St Paul’s,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_4501,extractive,Which,L,,0,0.0,extractive_abstained
+qb_4501,dense,Which,L,The Rosie,0,0.0,retrieval_answer_string_missing
+qb_4501,hybrid,Which,L,Ladybird,0,0.0,retrieval_answer_string_missing
+qb_4501,rerank,Which,L,Bethlehem,0,0.0,retrieval_answer_string_missing
+qb_4501,dense_new,Which,L,New Bedford,0,0.0,retrieval_answer_string_missing
+qb_4501,rerank_new,Which,L,The lot was cast,0,0.0,retrieval_answer_string_missing
+qb_4284,closed,Which,C,Thameslink,0,0.0,answer_mismatch_no_retrieval
+qb_4284,extractive,Which,C,,0,0.0,extractive_abstained
+qb_4284,dense,Which,C,Thameslink,0,0.0,retrieval_answer_string_missing
+qb_4284,hybrid,Which,C,Thameslink,0,0.0,retrieval_answer_string_missing
+qb_4284,rerank,Which,C,Bakerloo,0,0.0,retrieval_answer_string_missing
+qb_4284,dense_new,Which,C,Euston,0,0.0,retrieval_answer_string_missing
+qb_4284,rerank_new,Which,C,Hammersmith,0,0.0,retrieval_answer_string_missing
+qb_8785,closed,Who,T,Italy,0,0.0,answer_mismatch_no_retrieval
+qb_8785,extractive,Who,T,West Germany,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_8785,dense,Who,T,Argentina,1,1.0,correct
+qb_8785,hybrid,Who,T,Argentina,1,1.0,correct
+qb_8785,rerank,Who,T,Argentina,1,1.0,correct
+qb_8785,dense_new,Who,T,Argentina,1,1.0,correct
+qb_8785,rerank_new,Who,T,Argentina,1,1.0,correct
+qb_4681,closed,Which,G,Bridge,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_4681,extractive,Which,G,Gordie Howe International Bridge,0,0.5714285714285714,mismatch_with_alias_in_recorded_passages
+qb_4681,dense,Which,G,Gordie Howe,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4681,hybrid,Which,G,MacArthur Bridge,0,0.5,generation_wrong_with_answer_string_in_context
+qb_4681,rerank,Which,G,Gordie Howe,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4681,dense_new,Which,G,Gordie Howe,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4681,rerank_new,Which,G,Ambassador Bridge,1,1.0,correct
+qb_6527,closed,How,C,Twice,0,0.0,answer_mismatch_no_retrieval
+qb_6527,extractive,How,C,,0,0.0,extractive_abstained
+qb_6527,dense,How,C,Two million,0,0.0,retrieval_answer_string_missing
+qb_6527,hybrid,How,C,Three,0,0.0,retrieval_answer_string_missing
+qb_6527,rerank,How,C,4,0,0.0,retrieval_answer_string_missing
+qb_6527,dense_new,How,C,Two million,0,0.0,retrieval_answer_string_missing
+qb_6527,rerank_new,How,C,3 times,0,0.0,retrieval_answer_string_missing
+qb_4673,closed,How,C,Three,0,0.0,answer_mismatch_no_retrieval
+qb_4673,extractive,How,C,151,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4673,dense,How,C,Twelve,0,0.0,retrieval_answer_string_missing
+qb_4673,hybrid,How,C,Twelve,0,0.0,retrieval_answer_string_missing
+qb_4673,rerank,How,C,Twelve,0,0.0,retrieval_answer_string_missing
+qb_4673,dense_new,How,C,Twelve,0,0.0,retrieval_answer_string_missing
+qb_4673,rerank_new,How,C,Twelve,0,0.0,retrieval_answer_string_missing
+qb_8316,closed,Which,C,Apple,0,0.6666666666666666,answer_mismatch_no_retrieval
+qb_8316,extractive,Which,C,,0,0.0,extractive_abstained
+qb_8316,dense,Which,C,Kodak,0,0.0,retrieval_answer_string_missing
+qb_8316,hybrid,Which,C,Pixar,0,0.0,retrieval_answer_string_missing
+qb_8316,rerank,Which,C,Sun Microsystems,0,0.0,retrieval_answer_string_missing
+qb_8316,dense_new,Which,C,Avon,0,0.0,retrieval_answer_string_missing
+qb_8316,rerank_new,Which,C,Motown,0,0.0,retrieval_answer_string_missing
+qb_9573,closed,What,C,18,0,0.0,answer_mismatch_no_retrieval
+qb_9573,extractive,What,C,25,0,0.0,retrieval_answer_string_missing
+qb_9573,dense,What,C,25,0,0.0,retrieval_answer_string_missing
+qb_9573,hybrid,What,C,18,0,0.0,retrieval_answer_string_missing
+qb_9573,rerank,What,C,13,0,0.0,retrieval_answer_string_missing
+qb_9573,dense_new,What,C,25,0,0.0,retrieval_answer_string_missing
+qb_9573,rerank_new,What,C,14,0,0.0,retrieval_answer_string_missing
+qb_3618,closed,Which,S,Tigers,0,0.0,answer_mismatch_no_retrieval
+qb_3618,extractive,Which,S,kingfishers and woodpeckers,0,0.2857142857142857,mismatch_with_alias_in_recorded_passages
+qb_3618,dense,Which,S,Ostriches,0,0.0,context_selection_or_truncation
+qb_3618,hybrid,Which,S,Ostriches,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3618,rerank,Which,S,Ostriches,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3618,dense_new,Which,S,Ostrich,0,0.0,context_selection_or_truncation
+qb_3618,rerank_new,Which,S,Ostriches,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4264,closed,What,G,English,1,1.0,correct
+qb_4264,extractive,What,G,,0,0.0,extractive_abstained
+qb_4264,dense,What,G,Jamaican,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4264,hybrid,What,G,English,1,1.0,correct
+qb_4264,rerank,What,G,Jamaican,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4264,dense_new,What,G,English,1,1.0,correct
+qb_4264,rerank_new,What,G,English,1,1.0,correct
+qb_8036,closed,Which,S,Beetle,0,0.0,answer_mismatch_no_retrieval
+qb_8036,extractive,Which,S,arthropod,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8036,dense,Which,S,Arachnid,0,0.0,retrieval_answer_string_missing
+qb_8036,hybrid,Which,S,Sheep,0,0.0,context_selection_or_truncation
+qb_8036,rerank,Which,S,Cats,0,0.0,context_selection_or_truncation
+qb_8036,dense_new,Which,S,Arthropod,0,0.0,retrieval_answer_string_missing
+qb_8036,rerank_new,Which,S,Cat,0,0.0,context_selection_or_truncation
+qb_5929,closed,Which,C,Charles Darwin,0,0.0,answer_mismatch_no_retrieval
+qb_5929,extractive,Which,C,,0,0.0,extractive_abstained
+qb_5929,dense,Which,C,William Penn,0,0.0,retrieval_answer_string_missing
+qb_5929,hybrid,Which,C,William Penn,0,0.0,retrieval_answer_string_missing
+qb_5929,rerank,Which,C,John Knox,0,0.0,retrieval_answer_string_missing
+qb_5929,dense_new,Which,C,William Penn,0,0.0,retrieval_answer_string_missing
+qb_5929,rerank_new,Which,C,Ignatius,0,0.0,retrieval_answer_string_missing
+qb_8014,closed,Which,F,The Lion King,0,0.0,answer_mismatch_no_retrieval
+qb_8014,extractive,Which,F,Epic Mickey,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8014,dense,Which,F,Kingdom Hearts,0,0.0,retrieval_answer_string_missing
+qb_8014,hybrid,Which,F,Tangled,1,1.0,correct
+qb_8014,rerank,Which,F,Toy Story 3,0,0.0,retrieval_answer_string_missing
+qb_8014,dense_new,Which,F,The Wind Rises,0,0.0,retrieval_answer_string_missing
+qb_8014,rerank_new,Which,F,Toy Story 3,0,0.0,retrieval_answer_string_missing
+qb_7360,closed,How,G,Three,0,0.0,answer_mismatch_no_retrieval
+qb_7360,extractive,How,G,,0,0.0,extractive_abstained
+qb_7360,dense,How,G,Two,0,0.0,retrieval_answer_string_missing
+qb_7360,hybrid,How,G,20,1,1.0,correct
+qb_7360,rerank,How,G,20,1,1.0,correct
+qb_7360,dense_new,How,G,Three,0,0.0,retrieval_answer_string_missing
+qb_7360,rerank_new,How,G,20,1,1.0,correct
+qb_4368,closed,What,C,Shorts,0,0.0,answer_mismatch_no_retrieval
+qb_4368,extractive,What,C,mining and construction,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_4368,dense,What,C,High Tops,0,0.0,retrieval_answer_string_missing
+qb_4368,hybrid,What,C,Boots,0,0.0,retrieval_answer_string_missing
+qb_4368,rerank,What,C,Boots,0,0.0,retrieval_answer_string_missing
+qb_4368,dense_new,What,C,Shoes,0,0.0,retrieval_answer_string_missing
+qb_4368,rerank_new,What,C,Boots,0,0.0,retrieval_answer_string_missing
+qb_8920,closed,Which,C,Birds,0,0.0,answer_mismatch_no_retrieval
+qb_8920,extractive,Which,C,Eagle,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8920,dense,Which,C,Eider,0,0.0,retrieval_answer_string_missing
+qb_8920,hybrid,Which,C,Eider,0,0.0,retrieval_answer_string_missing
+qb_8920,rerank,Which,C,Hoopoe,0,0.0,retrieval_answer_string_missing
+qb_8920,dense_new,Which,C,Geese,0,0.0,retrieval_answer_string_missing
+qb_8920,rerank_new,Which,C,Hoopoe,0,0.0,retrieval_answer_string_missing
+qb_7169,closed,Which,G,Paris,0,0.0,answer_mismatch_no_retrieval
+qb_7169,extractive,Which,G,Rennes,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_7169,dense,Which,G,Nantes,0,0.0,retrieval_answer_string_missing
+qb_7169,hybrid,Which,G,Saint Petersburg,0,0.0,retrieval_answer_string_missing
+qb_7169,rerank,Which,G,Paris,0,0.0,retrieval_answer_string_missing
+qb_7169,dense_new,Which,G,Nantes,0,0.0,retrieval_answer_string_missing
+qb_7169,rerank_new,Which,G,Paris,0,0.0,retrieval_answer_string_missing
+qb_7025,closed,Which,A,London,0,0.0,answer_mismatch_no_retrieval
+qb_7025,extractive,Which,A,Liverpool,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_7025,dense,Which,A,Manchester,1,1.0,correct
+qb_7025,hybrid,Which,A,Manchester,1,1.0,correct
+qb_7025,rerank,Which,A,Manchester,1,1.0,correct
+qb_7025,dense_new,Which,A,Manchester,1,1.0,correct
+qb_7025,rerank_new,Which,A,Manchester,1,1.0,correct
+qb_3768,closed,Which,T,Cricket,0,0.0,answer_mismatch_no_retrieval
+qb_3768,extractive,Which,T,rugby union,1,1.0,correct
+qb_3768,dense,Which,T,Rugby Union,1,1.0,correct
+qb_3768,hybrid,Which,T,Rugby Union,1,1.0,correct
+qb_3768,rerank,Which,T,Horse racing,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3768,dense_new,Which,T,Rugby,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_3768,rerank_new,Which,T,Rugby,0,0.6666666666666666,generation_wrong_with_answer_string_in_context
+qb_6583,closed,Which,T,Football,1,1.0,correct
+qb_6583,extractive,Which,T,football,1,1.0,correct
+qb_6583,dense,Which,T,Football,1,1.0,correct
+qb_6583,hybrid,Which,T,Hurling,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6583,rerank,Which,T,Tennis,0,0.0,context_selection_or_truncation
+qb_6583,dense_new,Which,T,Football,1,1.0,correct
+qb_6583,rerank_new,Which,T,Tennis,0,0.0,context_selection_or_truncation
+qb_8151,closed,What,F,Dr. Martin,0,0.5,answer_mismatch_no_retrieval
+qb_8151,extractive,What,F,Bada Bing,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_8151,dense,What,F,Bada Bing,0,0.0,retrieval_answer_string_missing
+qb_8151,hybrid,What,F,Parvati Wasatch,0,0.0,context_selection_or_truncation
+qb_8151,rerank,What,F,Parvati Wasatch,0,0.0,context_selection_or_truncation
+qb_8151,dense_new,What,F,Guy Caballero,0,0.0,retrieval_answer_string_missing
+qb_8151,rerank_new,What,F,Parvati Wasatch,0,0.0,context_selection_or_truncation
+qb_5688,closed,Which,A,Blues,0,0.0,answer_mismatch_no_retrieval
+qb_5688,extractive,Which,A,African Force,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_5688,dense,Which,A,The Shadow Chasers,0,0.0,retrieval_answer_string_missing
+qb_5688,hybrid,Which,A,Blondie,0,0.0,retrieval_answer_string_missing
+qb_5688,rerank,Which,A,Arctic Monkeys,0,0.0,retrieval_answer_string_missing
+qb_5688,dense_new,Which,A,The Shadow Chasers,0,0.0,retrieval_answer_string_missing
+qb_5688,rerank_new,Which,A,The Strokes,0,0.0,retrieval_answer_string_missing
+qb_5824,closed,How,H,Three,0,0.0,answer_mismatch_no_retrieval
+qb_5824,extractive,How,H,two,1,1.0,correct
+qb_5824,dense,How,H,Two,1,1.0,correct
+qb_5824,hybrid,How,H,Two,1,1.0,correct
+qb_5824,rerank,How,H,Two,1,1.0,correct
+qb_5824,dense_new,How,H,Two,1,1.0,correct
+qb_5824,rerank_new,How,H,Two,1,1.0,correct
+qb_6644,closed,Which,L,Red,0,0.0,answer_mismatch_no_retrieval
+qb_6644,extractive,Which,L,,0,0.0,extractive_abstained
+qb_6644,dense,Which,L,Italo,0,0.0,retrieval_answer_string_missing
+qb_6644,hybrid,Which,L,Horror,0,0.0,retrieval_answer_string_missing
+qb_6644,rerank,Which,L,Horror,0,0.0,retrieval_answer_string_missing
+qb_6644,dense_new,Which,L,Amico,0,0.0,retrieval_answer_string_missing
+qb_6644,rerank_new,Which,L,Horror,0,0.0,retrieval_answer_string_missing
+qb_5281,closed,Which,T,France,0,0.0,answer_mismatch_no_retrieval
+qb_5281,extractive,Which,T,Spain,0,0.0,retrieval_answer_string_missing
+qb_5281,dense,Which,T,Monaco,0,0.0,retrieval_answer_string_missing
+qb_5281,hybrid,Which,T,Shanghai,0,0.0,retrieval_answer_string_missing
+qb_5281,rerank,Which,T,Monaco,0,0.0,retrieval_answer_string_missing
+qb_5281,dense_new,Which,T,Monaco,0,0.0,retrieval_answer_string_missing
+qb_5281,rerank_new,Which,T,Monaco,0,0.0,retrieval_answer_string_missing
+qb_5182,closed,What,S,Frog,0,0.0,answer_mismatch_no_retrieval
+qb_5182,extractive,What,S,,0,0.0,extractive_abstained
+qb_5182,dense,What,S,Stone curlew,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5182,hybrid,What,S,Ogre,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5182,rerank,What,S,Abraxan,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5182,dense_new,What,S,Screamer,0,0.0,generation_wrong_with_answer_string_in_context
+qb_5182,rerank_new,What,S,Ghoul,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4016,closed,Who,F,Tom Cruise,0,0.0,answer_mismatch_no_retrieval
+qb_4016,extractive,Who,F,Beatty,0,0.6666666666666666,retrieval_answer_string_missing
+qb_4016,dense,Who,F,Julie Christie,0,0.0,retrieval_answer_string_missing
+qb_4016,hybrid,Who,F,Julie Christie,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4016,rerank,Who,F,Julie Christie,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4016,dense_new,Who,F,Julie Christie,0,0.0,retrieval_answer_string_missing
+qb_4016,rerank_new,Who,F,Julie Christie,0,0.0,generation_wrong_with_answer_string_in_context
+qb_3500,closed,Which,H,Italy,0,0.0,answer_mismatch_no_retrieval
+qb_3500,extractive,Which,H,England,0,0.0,alias_in_pool_not_in_recorded_passages
+qb_3500,dense,Which,H,England,0,0.0,retrieval_answer_string_missing
+qb_3500,hybrid,Which,H,England,0,0.0,retrieval_answer_string_missing
+qb_3500,rerank,Which,H,Scotland,1,1.0,correct
+qb_3500,dense_new,Which,H,England,0,0.0,retrieval_answer_string_missing
+qb_3500,rerank_new,Which,H,Scotland,1,1.0,correct
+qb_6561,closed,Which,S,Cancer,0,0.0,answer_mismatch_no_retrieval
+qb_6561,extractive,Which,S,scurvy,1,1.0,correct
+qb_6561,dense,Which,S,Scurvy,1,1.0,correct
+qb_6561,hybrid,Which,S,Scurvy,1,1.0,correct
+qb_6561,rerank,Which,S,Scurvy,1,1.0,correct
+qb_6561,dense_new,Which,S,Scurvy,1,1.0,correct
+qb_6561,rerank_new,Which,S,Scurvy,1,1.0,correct
+qb_5388,closed,Which,A,The Man Who,0,0.0,answer_mismatch_no_retrieval
+qb_5388,extractive,Which,A,,0,0.0,extractive_abstained
+qb_5388,dense,Which,A,Fleetwood Mac,0,0.0,retrieval_answer_string_missing
+qb_5388,hybrid,Which,A,The Composer,0,0.0,retrieval_answer_string_missing
+qb_5388,rerank,Which,A,Money Mafia,0,0.0,retrieval_answer_string_missing
+qb_5388,dense_new,Which,A,Fleetwood Mac,0,0.0,retrieval_answer_string_missing
+qb_5388,rerank_new,Which,A,The Healing Game,0,0.0,retrieval_answer_string_missing
+qb_3320,closed,Which,F,Olympic and Olympic,0,0.25,answer_mismatch_no_retrieval
+qb_3320,extractive,Which,F,Hudson,0,0.0,corpus_answer_string_missing
+qb_3320,dense,Which,F,The Archers,0,0.0,corpus_answer_string_missing
+qb_3320,hybrid,Which,F,Hugh Hudson,0,0.0,corpus_answer_string_missing
+qb_3320,rerank,Which,F,Hugh Hudson,0,0.0,corpus_answer_string_missing
+qb_3320,dense_new,Which,F,Hugh Hudson and Alan Parker,0,0.2,corpus_answer_string_missing
+qb_3320,rerank_new,Which,F,Sebastian Coe,0,0.0,corpus_answer_string_missing
+qb_7436,closed,Which,G,Nairobi,0,0.0,answer_mismatch_no_retrieval
+qb_7436,extractive,Which,G,,0,0.0,extractive_abstained
+qb_7436,dense,Which,G,Tanzania,0,0.0,retrieval_answer_string_missing
+qb_7436,hybrid,Which,G,Ethiopia,0,0.5,generation_wrong_with_answer_string_in_context
+qb_7436,rerank,Which,G,Addis Ababa,1,1.0,correct
+qb_7436,dense_new,Which,G,Tanganyika,0,0.0,retrieval_answer_string_missing
+qb_7436,rerank_new,Which,G,Addis Ababa,1,1.0,correct
+qb_9397,closed,Which,G,London,0,0.0,answer_mismatch_no_retrieval
+qb_9397,extractive,Which,G,Waterside,0,0.0,retrieval_answer_string_missing
+qb_9397,dense,Which,G,Derry,0,0.0,retrieval_answer_string_missing
+qb_9397,hybrid,Which,G,Cardiff,0,0.0,retrieval_answer_string_missing
+qb_9397,rerank,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_9397,dense_new,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_9397,rerank_new,Which,G,London,0,0.0,retrieval_answer_string_missing
+qb_8971,closed,Which,A,Kelly Clarkson,0,0.0,answer_mismatch_no_retrieval
+qb_8971,extractive,Which,A,Cyrus Villanueva,0,0.0,retrieval_answer_string_missing
+qb_8971,dense,Which,A,Cyrus Villanueva,0,0.0,retrieval_answer_string_missing
+qb_8971,hybrid,Which,A,Cyrus Villanueva,0,0.0,retrieval_answer_string_missing
+qb_8971,rerank,Which,A,Iron Maiden,0,0.0,retrieval_answer_string_missing
+qb_8971,dense_new,Which,A,Cyrus Villanueva,0,0.0,retrieval_answer_string_missing
+qb_8971,rerank_new,Which,A,U2,0,0.0,retrieval_answer_string_missing
+qb_6822,closed,What,F,Mickey Mouse,0,0.0,answer_mismatch_no_retrieval
+qb_6822,extractive,What,F,Steamboat Willie,1,1.0,correct
+qb_6822,dense,What,F,The Cactus Kid,0,0.0,context_selection_or_truncation
+qb_6822,hybrid,What,F,The Band Concert,0,0.0,generation_wrong_with_answer_string_in_context
+qb_6822,rerank,What,F,Steamboat Willie,1,1.0,correct
+qb_6822,dense_new,What,F,The Karnival Kid,0,0.0,context_selection_or_truncation
+qb_6822,rerank_new,What,F,Steamboat Willie,1,1.0,correct
+qb_3300,closed,Who,F,Richard Branson,0,0.0,answer_mismatch_no_retrieval
+qb_3300,extractive,Who,F,John Huston,1,1.0,correct
+qb_3300,dense,Who,F,John Huston,1,1.0,correct
+qb_3300,hybrid,Who,F,John Huston,1,1.0,correct
+qb_3300,rerank,Who,F,John Huston,1,1.0,correct
+qb_3300,dense_new,Who,F,John Huston,1,1.0,correct
+qb_3300,rerank_new,Who,F,John Huston,1,1.0,correct
+qb_5898,closed,Which,H,Chile,0,0.0,answer_mismatch_no_retrieval
+qb_5898,extractive,Which,H,Chile,0,0.0,mismatch_with_alias_in_recorded_passages
+qb_5898,dense,Which,H,Chile,0,0.0,context_selection_or_truncation
+qb_5898,hybrid,Which,H,Chile,0,0.0,retrieval_answer_string_missing
+qb_5898,rerank,Which,H,Chile,0,0.0,context_selection_or_truncation
+qb_5898,dense_new,Which,H,Chile,0,0.0,context_selection_or_truncation
+qb_5898,rerank_new,Which,H,Chile,0,0.0,context_selection_or_truncation
+qb_4011,closed,What,A,The Blues,0,0.0,answer_mismatch_no_retrieval
+qb_4011,extractive,What,A,Bridge Over Troubled Water,1,1.0,correct
+qb_4011,dense,What,A,Easy Lover,0,0.0,context_selection_or_truncation
+qb_4011,hybrid,What,A,Camden Town,0,0.0,retrieval_answer_string_missing
+qb_4011,rerank,What,A,Cecilia,0,0.0,generation_wrong_with_answer_string_in_context
+qb_4011,dense_new,What,A,Take Me Home,0,0.2222222222222222,context_selection_or_truncation
+qb_4011,rerank_new,What,A,Bridge Over Troubled Water,1,1.0,correct

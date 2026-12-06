@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "started_at": "2026-11-13T16:20:55.579397+00:00",
+  "split": "dev",
+  "test_lock_sha256": null,
+  "pilot": false,
+  "dataset_sha256": "4095bbdb9eb609b03663a524d173bd1076f01a44eb3964eaf088896c3e93d032",
+  "rag_model_sha256": "afc2c6bc0ffc06d2d97b77256eddf27824bc8df02bc04ab8be2425505cdab5bd",
+  "configs": [
+    {
+      "name": "dense_top2_512",
+      "ranking": "dense",
+      "passages": 2,
+      "max_input_tokens": 512
+    },
+    {
+      "name": "rerank_top2_512",
+      "ranking": "rerank",
+      "passages": 2,
+      "max_input_tokens": 512
+    }
+  ],
+  "baseline": "dense_top2_512",
+  "reranker": {
+    "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "local_dir": "checkpoints/rerankers/ms-marco-MiniLM-L6-v2",
+    "model_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+    "pool": 30,
+    "input": "title + newline + chunk text"
+  },
+  "generation": {
+    "max_input_tokens": 512,
+    "max_new_tokens": 32,
+    "num_beams": 4,
+    "length_penalty": 0.8,
+    "no_repeat_ngram_size": 3
+  },
+  "seed": 42,
+  "source_sha256": {
+    "experiments/research_ablation.py": "40b02300fc522761a3a1070386fbaea89dac75e4d857b89af136f0c25dd3b164",
+    "experiments/research_pipeline.py": "38b2fe940c8139ab00fc5c23fd187c6c53520447fec96117c46d0de396ac1ff4",
+    "experiments/metrics.py": "47781c94a385973794a4c257773626273609403b50884ab923abc65c0b7ab241"
+  },
+  "python": "3.13.1",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "faiss-cpu": "1.15.1"
+  },
+  "source_snapshot_sha256": "b237d2f93ab3a050d8a53af70bf049fe560f120801606bf898e8b1b848b170b3",
+  "scope": "Dev diagnostics only; the locked test split is not evaluated.",
+  "n": 200,
+  "finished_at": "2026-11-13T16:22:36.885069+00:00",
+  "predictions_sha256": "977f7aaffcab488a001eed430a9537e4986cc62570c9e2888239f93d1fd34fdb"
+}

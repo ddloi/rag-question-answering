@@ -38,6 +38,7 @@ generate_reports.py
 test_clean.docx
 
 # IDE / System
+.claude/
 .impeccable/
 .taste-skill/
 .ipynb_checkpoints/
@@ -67,6 +68,8 @@ data/demo_v3/*.jsonl
 data/demo_v3/faiss.index
 data/research_v1/*.jsonl
 data/research_v1/faiss.index
+data/research_train_dev_v2/*.jsonl
+data/research_train_dev_v2/faiss.index
 checkpoints/
 outputs/
 data/research_colab_v1/*.jsonl

@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "started_at": "2026-11-07T14:35:52.602633+00:00",
+  "split": "test",
+  "test_lock_sha256": "f67a1d2b2d4df0da22930242bc4644d06144ae984420c59cf316a108b7d09c31",
+  "pilot": false,
+  "dataset_sha256": "b2abb8c2f7c17064d4c6656aad00c8f1e01f419b404323664c13d445e7563ffa",
+  "rag_model_sha256": "4909c3007546c81e3523429b6e64cedca816ba3f0281348124a5a2444d5e693e",
+  "configs": [
+    {
+      "name": "dense_top2_512",
+      "ranking": "dense",
+      "passages": 2,
+      "max_input_tokens": 512
+    },
+    {
+      "name": "rerank_top2_512",
+      "ranking": "rerank",
+      "passages": 2,
+      "max_input_tokens": 512
+    }
+  ],
+  "baseline": "dense_top2_512",
+  "reranker": {
+    "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "local_dir": "checkpoints/rerankers/ms-marco-MiniLM-L6-v2",
+    "model_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+    "pool": 30,
+    "input": "title + newline + chunk text"
+  },
+  "generation": {
+    "max_input_tokens": 512,
+    "max_new_tokens": 32,
+    "num_beams": 4,
+    "length_penalty": 0.8,
+    "no_repeat_ngram_size": 3
+  },
+  "seed": 42,
+  "source_sha256": {
+    "experiments/research_ablation.py": "b86d5049badc893b3429e0d7472681c5f7f54670bf60b4524b7423b305c5ee22",
+    "experiments/research_pipeline.py": "5ef58881ed3f15be788fe07267211b419bc99c7a8994c332efdc326ce8c2d036",
+    "experiments/metrics.py": "47781c94a385973794a4c257773626273609403b50884ab923abc65c0b7ab241"
+  },
+  "python": "3.13.1",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "faiss-cpu": "1.15.1"
+  },
+  "source_snapshot_sha256": "af57eaeee00bb58cd03026343241387b544c8cc554e911ecf8a0299c5aba7193",
+  "scope": "Single pre-registered test run of the configurations listed in the lock.",
+  "n": 300,
+  "finished_at": "2026-11-07T14:38:36.340754+00:00",
+  "predictions_sha256": "807e4a9a22ed025b092c72af55d2a245f2b95130f257d0dcc231eb79b8f49218"
+}

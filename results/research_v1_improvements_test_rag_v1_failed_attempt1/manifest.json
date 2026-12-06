@@ -1,0 +1,56 @@
+{
+  "status": "failed",
+  "started_at": "2026-11-07T14:31:43.098204+00:00",
+  "split": "test",
+  "test_lock_sha256": "804012c11cd5738927ce7d8564a469563f405fc7a970e48bceebb77ab6e40a9a",
+  "pilot": false,
+  "dataset_sha256": "b2abb8c2f7c17064d4c6656aad00c8f1e01f419b404323664c13d445e7563ffa",
+  "rag_model_sha256": "4909c3007546c81e3523429b6e64cedca816ba3f0281348124a5a2444d5e693e",
+  "configs": [
+    {
+      "name": "dense_top2_512",
+      "ranking": "dense",
+      "passages": 2,
+      "max_input_tokens": 512
+    },
+    {
+      "name": "rerank_top2_512",
+      "ranking": "rerank",
+      "passages": 2,
+      "max_input_tokens": 512
+    }
+  ],
+  "baseline": "dense_top2_512",
+  "reranker": {
+    "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "local_dir": "checkpoints/rerankers/ms-marco-MiniLM-L6-v2",
+    "model_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+    "pool": 30,
+    "input": "title + newline + chunk text"
+  },
+  "generation": {
+    "max_input_tokens": 512,
+    "max_new_tokens": 32,
+    "num_beams": 4,
+    "length_penalty": 0.8,
+    "no_repeat_ngram_size": 3
+  },
+  "seed": 42,
+  "source_sha256": {
+    "experiments/research_ablation.py": "8f124184771bb2fb284bae9f74f2af93cb30f56cf215434bb64606c86361b4d9",
+    "experiments/research_pipeline.py": "5ef58881ed3f15be788fe07267211b419bc99c7a8994c332efdc326ce8c2d036",
+    "experiments/metrics.py": "47781c94a385973794a4c257773626273609403b50884ab923abc65c0b7ab241"
+  },
+  "python": "3.13.1",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.1.0",
+    "faiss-cpu": "1.15.1"
+  },
+  "source_snapshot_sha256": "d692dbbf660cf41355fe68ff31a69e939f94cf9f96fe5ba3c22cfe5ca602d9ce",
+  "scope": "Single pre-registered test run of the configurations listed in the lock.",
+  "n": 300,
+  "error": "ValueError: too many values to unpack (expected 4)"
+}

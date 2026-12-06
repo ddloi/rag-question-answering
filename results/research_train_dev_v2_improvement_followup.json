@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "comparison": "Retrieved-context T5 minus original T5 with reranker held fixed",
+  "scores": {
+    "official": {
+      "em": {
+        "n": 300,
+        "candidate": 0.2633333333333333,
+        "baseline": 0.24,
+        "delta": 0.023333333333333334,
+        "ci95": [
+          -0.006666666666666667,
+          0.05333333333333334
+        ],
+        "wins": 14,
+        "losses": 7,
+        "ties": 279,
+        "seed": 42,
+        "resamples": 2000,
+        "unit": "question"
+      },
+      "f1": {
+        "n": 300,
+        "candidate": 0.2992936507936508,
+        "baseline": 0.2682784992784993,
+        "delta": 0.031015151515151516,
+        "ci95": [
+          0.001997222222222221,
+          0.061779924242424226
+        ],
+        "wins": 22,
+        "losses": 10,
+        "ties": 268,
+        "seed": 42,
+        "resamples": 2000,
+        "unit": "question"
+      }
+    },
+    "canonical": {
+      "em": {
+        "n": 300,
+        "candidate": 0.23333333333333334,
+        "baseline": 0.22333333333333333,
+        "delta": 0.01,
+        "ci95": [
+          -0.023333333333333334,
+          0.043333333333333335
+        ],
+        "wins": 13,
+        "losses": 10,
+        "ties": 277,
+        "seed": 42,
+        "resamples": 2000,
+        "unit": "question"
+      },
+      "f1": {
+        "n": 300,
+        "candidate": 0.27526190476190476,
+        "baseline": 0.25665079365079363,
+        "delta": 0.018611111111111113,
+        "ci95": [
+          -0.011280555555555552,
+          0.04756249999999996
+        ],
+        "wins": 16,
+        "losses": 11,
+        "ties": 273,
+        "seed": 42,
+        "resamples": 2000,
+        "unit": "question"
+      }
+    }
+  },
+  "identical_input_context_counts": {
+    "dense_top2_512": 300,
+    "rerank_top2_512": 300
+  },
+  "n": 300,
+  "input_sha256": {
+    "results\\research_train_dev_v2_improvements_test_rag\\predictions.jsonl.gz": "95f9d6d23b42e5648c7f3a7d97b80dd876d6ff675bf59b6fcf528568dd92e937",
+    "results\\research_train_dev_v2_improvements_test_rag_retrieved\\predictions.jsonl.gz": "9f951dd1cb85f4a1994f65a66301104496342c3361751d912d03d1c552b779b4"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "n_questions": 100,
+  "split": "test",
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "python": "3.13.1",
+  "torch": "2.6.0+cu124",
+  "components": {
+    "dense_retrieval": {
+      "mean_ms": 12.536280999865994,
+      "median_ms": 12.392600000566745,
+      "p90_ms": 13.908000000810716,
+      "n": 100
+    },
+    "bm25_and_rrf": {
+      "mean_ms": 405.5513570002404,
+      "median_ms": 381.93275000048743,
+      "p90_ms": 539.4719000014447,
+      "n": 100
+    },
+    "rerank_30": {
+      "mean_ms": 110.09803900005863,
+      "median_ms": 105.20544999963022,
+      "p90_ms": 136.72409999890078,
+      "n": 100
+    },
+    "t5_closed_book": {
+      "mean_ms": 73.45888600000762,
+      "median_ms": 72.1174999989671,
+      "p90_ms": 98.30529999999271,
+      "n": 100
+    },
+    "distilbert_top3": {
+      "mean_ms": 32.27910999996311,
+      "median_ms": 32.383699999627424,
+      "p90_ms": 35.54540000004636,
+      "n": 100
+    },
+    "t5_rag_v1_top2": {
+      "mean_ms": 131.47784600001614,
+      "median_ms": 125.86984999961714,
+      "p90_ms": 166.64489999857324,
+      "n": 100
+    },
+    "t5_rag_new_top2": {
+      "mean_ms": 132.49231499989037,
+      "median_ms": 128.6151999993308,
+      "p90_ms": 168.42890000043553,
+      "n": 100
+    }
+  },
+  "systems_mean_ms": {
+    "baseline_1_closed_book": 73.45888600000762,
+    "baseline_2_dense_distilbert": 44.815390999829106,
+    "paper_dense_rag_t5": 144.01412699988214,
+    "hybrid_rrf_t5": 549.5654840001225,
+    "proposed_rerank_t5_new": 255.126634999815
+  },
+  "note": "Batch size 1, one warm-up question excluded. BM25+RRF time is all_rankings minus dense retrieval."
+}

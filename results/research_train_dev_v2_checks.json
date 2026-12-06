@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "test_count": 86,
+  "groups": [
+    {
+      "command": "python -m unittest discover -s tests -p 'test_research*.py'",
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "observed_runtime_seconds": 0.663
+    },
+    {
+      "command": "python -m unittest tests.test_train_dev_corpus tests.test_train_dev_report",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "observed_runtime_seconds": 0.232
+    }
+  ],
+  "scope": "Software protocol, data conversion, scoring and report aggregation checks; not an answer accuracy guarantee. Results transcribed from successful local test commands in this task.",
+  "source_sha256": {
+    "experiments/research_evaluate.py": "9319c702ce2af12865b1b8a961f2f87fb97991b39e5545287d335269f81acac5",
+    "experiments/research_ablation.py": "40b02300fc522761a3a1070386fbaea89dac75e4d857b89af136f0c25dd3b164",
+    "scripts/build_train_dev_corpus.py": "7d83455c4ec6266b1a90dbfd316665f7fdc931dd37ff7e86ddfb5c81ca8e6c3d",
+    "scripts/report_train_dev_research.py": "78bffb6ad1da0d015ab16e335e19b76fca5d0dc189c36fcde2afb23f71070d62"
+  }
+}

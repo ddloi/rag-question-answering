@@ -1,0 +1,58 @@
+{
+  "locked_at": "2026-11-07T14:31:32.480390+00:00",
+  "test_state_at_lock": "Improvement configurations NOT RUN on test. The research_v1 test run (five frozen arms) was already reported on 2026-11-01.",
+  "git_head_at_lock": "e723316177eff310bbfa060ae7d488fe4080047a",
+  "selection": "Configurations chosen on dev only (results/research_v1_ablation_dev, results/research_v1_ablation_dev_rag_retrieved).",
+  "primary_hypothesis": "Proposed model (T5 trained on retrieved context + cross-encoder rerank, top-2, 512 tokens) has higher official EM on test than the paper-style Dense RAG T5 v1 (dense_top2_512). Paired bootstrap, 2000 resamples, seed 42.",
+  "secondary": [
+    "Reranker only: T5 v1 rerank_top2_512 vs dense_top2_512.",
+    "Retrieved-context training only: T5 retrieved dense_top2_512 vs T5 v1 dense_top2_512."
+  ],
+  "reporting": "All four arms are reported whatever the outcome; no further test runs or configuration changes for these claims.",
+  "test_n": 300,
+  "dataset_manifest_sha256": "b2abb8c2f7c17064d4c6656aad00c8f1e01f419b404323664c13d445e7563ffa",
+  "test_qa_sha256": "e856ea0b2f98848955707cdeadc8e7dbc88b5da65af3c057b680bdea41007db4",
+  "reranker_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+  "runs": [
+    {
+      "name": "rag_v1",
+      "rag_model_sha256": "4909c3007546c81e3523429b6e64cedca816ba3f0281348124a5a2444d5e693e",
+      "configs": [
+        "dense_top2_512",
+        "rerank_top2_512"
+      ],
+      "run_dir": "results/research_v1_improvements_test_rag_v1"
+    },
+    {
+      "name": "rag_retrieved",
+      "rag_model_sha256": "a51ba0a9e200222564391e305466f5d2a6e4c7a1785851cb23f5f4c31d367e8e",
+      "configs": [
+        "dense_top2_512",
+        "rerank_top2_512"
+      ],
+      "run_dir": "results/research_v1_improvements_test_rag_retrieved"
+    }
+  ],
+  "source_sha256": {
+    "experiments/research_ablation.py": "b86d5049badc893b3429e0d7472681c5f7f54670bf60b4524b7423b305c5ee22",
+    "experiments/research_pipeline.py": "5ef58881ed3f15be788fe07267211b419bc99c7a8994c332efdc326ce8c2d036",
+    "experiments/metrics.py": "47781c94a385973794a4c257773626273609403b50884ab923abc65c0b7ab241",
+    "scripts/compare_ablation_runs.py": "03e7181cd15345101468cfcb280a534fc7b956730c2860588ad30fce74ecf6b2"
+  },
+  "amendments": [
+    {
+      "at": "2026-11-07T14:35:51.124398+00:00",
+      "reason": "First test attempt crashed after 1/300 questions: the config list variable was shadowed by the passage list inside the loop. Fixed by renaming the variable; no change to configurations, models, metrics or selection. Only the first question's two answers were printed before the crash.",
+      "failed_attempt_dir": "results/research_v1_improvements_test_rag_v1_failed_attempt1",
+      "changed_files": [
+        "experiments/research_ablation.py"
+      ],
+      "source_sha256_before": {
+        "experiments/research_ablation.py": "8f124184771bb2fb284bae9f74f2af93cb30f56cf215434bb64606c86361b4d9"
+      },
+      "source_sha256_after": {
+        "experiments/research_ablation.py": "b86d5049badc893b3429e0d7472681c5f7f54670bf60b4524b7423b305c5ee22"
+      }
+    }
+  ]
+}

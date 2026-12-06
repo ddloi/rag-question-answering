@@ -1,0 +1,657 @@
+{
+  "seed": 42,
+  "selected_question_ids": [
+    "qb_7586",
+    "qb_8947",
+    "qb_5408",
+    "qb_8043",
+    "qb_8277",
+    "qb_3644",
+    "qb_7768",
+    "qb_7339",
+    "qb_6149",
+    "qb_3798",
+    "qb_9245",
+    "qb_7658",
+    "qb_8138",
+    "qb_8834",
+    "qb_4738",
+    "qb_8660",
+    "qb_4151",
+    "qb_3510",
+    "qb_6653",
+    "qb_6092",
+    "qb_4106",
+    "qb_8222",
+    "qb_6635",
+    "qb_3296",
+    "qb_6105",
+    "qb_8494",
+    "qb_4395",
+    "qb_5979",
+    "qb_4697",
+    "qb_8182",
+    "qb_5224",
+    "qb_9334",
+    "qb_7207",
+    "qb_3553",
+    "qb_4664",
+    "qb_7812",
+    "qb_8298",
+    "qb_5070",
+    "qb_3821",
+    "qb_5618",
+    "qb_4289",
+    "qb_4446",
+    "qb_7855",
+    "qb_7246",
+    "qb_7132",
+    "qb_8014",
+    "qb_7025",
+    "qb_8151",
+    "qb_5182",
+    "qb_8971"
+  ],
+  "mapping": [
+    {
+      "review_id": "review_001",
+      "question_id": "qb_7586",
+      "system": "rag_hybrid",
+      "payload_sha256": "4b503f49c8bfa807b3b07509a84a2da3cfd9176a015d30ecece36b33389844e3"
+    },
+    {
+      "review_id": "review_002",
+      "question_id": "qb_7586",
+      "system": "rag_full",
+      "payload_sha256": "7793eb04007876df726aae8d544af95eda4764b5b6801c83e10e3d4fdcf93cd8"
+    },
+    {
+      "review_id": "review_003",
+      "question_id": "qb_8947",
+      "system": "rag_full",
+      "payload_sha256": "b902015395e85ddcba0b6b0e92cdc859eccb0058846d2c4178b0825c8417d295"
+    },
+    {
+      "review_id": "review_004",
+      "question_id": "qb_8947",
+      "system": "rag_hybrid",
+      "payload_sha256": "ec461c0085defe9fc25f7187d78f9b057d783e2a3e189311eded9444d91fefe2"
+    },
+    {
+      "review_id": "review_005",
+      "question_id": "qb_5408",
+      "system": "rag_hybrid",
+      "payload_sha256": "539afcae8fe0df8127079616f7386a22a0ac845584ebbc85d4959fb3f37c7ec0"
+    },
+    {
+      "review_id": "review_006",
+      "question_id": "qb_5408",
+      "system": "rag_full",
+      "payload_sha256": "da3d6e23592a615f6511782e1e419ed2623e33cbc5eb2eb1332121da4dbefdac"
+    },
+    {
+      "review_id": "review_007",
+      "question_id": "qb_8043",
+      "system": "rag_full",
+      "payload_sha256": "dd37ccefde5b9f92a76e2047e907c7d36cb7e48add81fbb3f013ef13f7ec0232"
+    },
+    {
+      "review_id": "review_008",
+      "question_id": "qb_8043",
+      "system": "rag_hybrid",
+      "payload_sha256": "51c1b36ffcca5f66724a94c0e5bcd6f60d5d8b7584782539b12ac31476c496df"
+    },
+    {
+      "review_id": "review_009",
+      "question_id": "qb_8277",
+      "system": "rag_full",
+      "payload_sha256": "fd599d7f5eef7e8ac8074a5875f95c41e5d5098e51c75a33792077aa68927356"
+    },
+    {
+      "review_id": "review_010",
+      "question_id": "qb_8277",
+      "system": "rag_hybrid",
+      "payload_sha256": "9d7369b5b34eba8f439efc3b903669f49736f214d758648f53e2b375e4e93e78"
+    },
+    {
+      "review_id": "review_011",
+      "question_id": "qb_3644",
+      "system": "rag_hybrid",
+      "payload_sha256": "d253e844254a1784887af4ae8d9c17d4a72ca7490b5ec76f25a3b95da6cfd37c"
+    },
+    {
+      "review_id": "review_012",
+      "question_id": "qb_3644",
+      "system": "rag_full",
+      "payload_sha256": "62147df00f6b146a1691ff6ce5f4366ac1ca312d6e95804e9640094e144e5b7a"
+    },
+    {
+      "review_id": "review_013",
+      "question_id": "qb_7768",
+      "system": "rag_full",
+      "payload_sha256": "f1f7e598e83de774a06ae29ae8bc3f210cf9d289b645116585b9187d41892f50"
+    },
+    {
+      "review_id": "review_014",
+      "question_id": "qb_7768",
+      "system": "rag_hybrid",
+      "payload_sha256": "9fa8c7a2ef82ca43d605daa962ec1ab09dfbc565dabfd9828b08b286b8e6b02d"
+    },
+    {
+      "review_id": "review_015",
+      "question_id": "qb_7339",
+      "system": "rag_full",
+      "payload_sha256": "104cf7750dc850c2fea388db1b75a093f5b3b10e8ea8380fc6c2d6dd8bbc19ad"
+    },
+    {
+      "review_id": "review_016",
+      "question_id": "qb_7339",
+      "system": "rag_hybrid",
+      "payload_sha256": "10a9ca2206d36f1dccb23cb9099f3961fd8a5aae9df8fd673b50273407d0faab"
+    },
+    {
+      "review_id": "review_017",
+      "question_id": "qb_6149",
+      "system": "rag_hybrid",
+      "payload_sha256": "b3a57461606cb27e8fe8e2af954db8e53422a430951ec6dba2f8676b8ac273e1"
+    },
+    {
+      "review_id": "review_018",
+      "question_id": "qb_6149",
+      "system": "rag_full",
+      "payload_sha256": "2993b93c816def87b8f4e29b7e86e4dfcb90136d0b022ea793f6482e970c89e0"
+    },
+    {
+      "review_id": "review_019",
+      "question_id": "qb_3798",
+      "system": "rag_full",
+      "payload_sha256": "953b92e7c51e465c8cc965297248d958396d057e3268c28f61c15025abdcd943"
+    },
+    {
+      "review_id": "review_020",
+      "question_id": "qb_3798",
+      "system": "rag_hybrid",
+      "payload_sha256": "89840a5349897d76b625d5678f8a4c16e0c9b3349cef6072d5b07ba50c42a0d6"
+    },
+    {
+      "review_id": "review_021",
+      "question_id": "qb_9245",
+      "system": "rag_full",
+      "payload_sha256": "979512b57bde2e339da0d935abc617472d85059f2171ab899fc33d2340219d0b"
+    },
+    {
+      "review_id": "review_022",
+      "question_id": "qb_9245",
+      "system": "rag_hybrid",
+      "payload_sha256": "bc77f7fe6007a1fc1448497fe86f0bee1b6798bf1750a518fd8c6bdfefdb457b"
+    },
+    {
+      "review_id": "review_023",
+      "question_id": "qb_7658",
+      "system": "rag_full",
+      "payload_sha256": "fc02a802c0bac61280c8a69103835bb51566c48664170feea96e209f3f9b9244"
+    },
+    {
+      "review_id": "review_024",
+      "question_id": "qb_7658",
+      "system": "rag_hybrid",
+      "payload_sha256": "982fc2bb8ed02a63eb3c8c853cb2d19e78afd72f19d89bb98b97770d124f85c4"
+    },
+    {
+      "review_id": "review_025",
+      "question_id": "qb_8138",
+      "system": "rag_full",
+      "payload_sha256": "120895afc2190a0f36b99261c46b7465148eefce01e4922af996272c9e3ae989"
+    },
+    {
+      "review_id": "review_026",
+      "question_id": "qb_8138",
+      "system": "rag_hybrid",
+      "payload_sha256": "6c1c7abdd972117550253ff00f51534eac607587b0a3aade6a0a06e3505aa102"
+    },
+    {
+      "review_id": "review_027",
+      "question_id": "qb_8834",
+      "system": "rag_hybrid",
+      "payload_sha256": "f38d9d7e5189565235b1da332ef7f4593550a94babfeb100e39b825e79845058"
+    },
+    {
+      "review_id": "review_028",
+      "question_id": "qb_8834",
+      "system": "rag_full",
+      "payload_sha256": "995b393069775117bf57818cd206ddc6c97a18450d74e56b454311285add134f"
+    },
+    {
+      "review_id": "review_029",
+      "question_id": "qb_4738",
+      "system": "rag_hybrid",
+      "payload_sha256": "afa9d2be2aeef66052495842c1bc7175099efa726e7823117d0464373c4e4f11"
+    },
+    {
+      "review_id": "review_030",
+      "question_id": "qb_4738",
+      "system": "rag_full",
+      "payload_sha256": "c6208d80e9412d70b4a7b85c6eac6df927a54b2c742030ef39961011776b7e5b"
+    },
+    {
+      "review_id": "review_031",
+      "question_id": "qb_8660",
+      "system": "rag_hybrid",
+      "payload_sha256": "f573d0e941bc65632c1eac760243cbf3ef0536d00f953449d11636f0f3c99eff"
+    },
+    {
+      "review_id": "review_032",
+      "question_id": "qb_8660",
+      "system": "rag_full",
+      "payload_sha256": "670b77e8111b6fafcc0630c6120a70d1cf87784946c48c50dd9c5764056dd00c"
+    },
+    {
+      "review_id": "review_033",
+      "question_id": "qb_4151",
+      "system": "rag_hybrid",
+      "payload_sha256": "6970ad4b98da304a3ca91e8c06bc6d6de7638c9a7a17ea339fdcc821c768db68"
+    },
+    {
+      "review_id": "review_034",
+      "question_id": "qb_4151",
+      "system": "rag_full",
+      "payload_sha256": "07335acf8f2644956cb13318d457f34ef5994ec656d0c684104289c55de5464c"
+    },
+    {
+      "review_id": "review_035",
+      "question_id": "qb_3510",
+      "system": "rag_full",
+      "payload_sha256": "9e5bc792682376cb2d4dd44b8efff23d99f4eec8d5a47c3cca427fba7cbded1c"
+    },
+    {
+      "review_id": "review_036",
+      "question_id": "qb_3510",
+      "system": "rag_hybrid",
+      "payload_sha256": "36072592d9bd130190ce38d5bb4f70724c0a38e28140b427ddefa530411e12a5"
+    },
+    {
+      "review_id": "review_037",
+      "question_id": "qb_6653",
+      "system": "rag_hybrid",
+      "payload_sha256": "9ef8a4671a961633231e143af451c9f7ecc0fb81bbc70be6abe301c0579bc148"
+    },
+    {
+      "review_id": "review_038",
+      "question_id": "qb_6653",
+      "system": "rag_full",
+      "payload_sha256": "505052938dc403293632baee083dcb40f299c17c5b11511ae3bc320f634517cd"
+    },
+    {
+      "review_id": "review_039",
+      "question_id": "qb_6092",
+      "system": "rag_hybrid",
+      "payload_sha256": "1b6a9c2330caa2beb1889f628eb9fad005ca3ddde7bd59b3748a35a27ceaf55e"
+    },
+    {
+      "review_id": "review_040",
+      "question_id": "qb_6092",
+      "system": "rag_full",
+      "payload_sha256": "1b6a9c2330caa2beb1889f628eb9fad005ca3ddde7bd59b3748a35a27ceaf55e"
+    },
+    {
+      "review_id": "review_041",
+      "question_id": "qb_4106",
+      "system": "rag_hybrid",
+      "payload_sha256": "7a894f249654e9c3a91afbf58bb0daee5867e510dfd22ebeaa8e10da1510bba1"
+    },
+    {
+      "review_id": "review_042",
+      "question_id": "qb_4106",
+      "system": "rag_full",
+      "payload_sha256": "e2329533e48b705a82b1719c8b11cf57a25cc1581d7e8c8e715e75def1501d80"
+    },
+    {
+      "review_id": "review_043",
+      "question_id": "qb_8222",
+      "system": "rag_full",
+      "payload_sha256": "2132e39400ae9e40ee0d90542473b4a9d9d5bcc4aa70ece301b006e2392da727"
+    },
+    {
+      "review_id": "review_044",
+      "question_id": "qb_8222",
+      "system": "rag_hybrid",
+      "payload_sha256": "e201c71f4daec61a0891a09ebfaf2b3603260c4ee55543b8a000fa297509d896"
+    },
+    {
+      "review_id": "review_045",
+      "question_id": "qb_6635",
+      "system": "rag_hybrid",
+      "payload_sha256": "f3d74aa0aac53a520f58fdb0486dfa6ffa40e695f1aeedfcfe549b922fc8fb21"
+    },
+    {
+      "review_id": "review_046",
+      "question_id": "qb_6635",
+      "system": "rag_full",
+      "payload_sha256": "4342f2823ba764df67224e13d894fa4fb0fccc6357ef3bfa3cbdd6dd4196d04f"
+    },
+    {
+      "review_id": "review_047",
+      "question_id": "qb_3296",
+      "system": "rag_full",
+      "payload_sha256": "8cc18108740dd996f50047294131e282b1c15f7440e049da115224664fb2cda2"
+    },
+    {
+      "review_id": "review_048",
+      "question_id": "qb_3296",
+      "system": "rag_hybrid",
+      "payload_sha256": "4f363e917041d7bd9cd7b5799c3afb5961688ca2a38683cd2d04cb78d418e7ca"
+    },
+    {
+      "review_id": "review_049",
+      "question_id": "qb_6105",
+      "system": "rag_full",
+      "payload_sha256": "3b9015ee6e005a314e2ee6fad9944ddabf6eff8a249975f246b79c41a0141fea"
+    },
+    {
+      "review_id": "review_050",
+      "question_id": "qb_6105",
+      "system": "rag_hybrid",
+      "payload_sha256": "3b9015ee6e005a314e2ee6fad9944ddabf6eff8a249975f246b79c41a0141fea"
+    },
+    {
+      "review_id": "review_051",
+      "question_id": "qb_8494",
+      "system": "rag_hybrid",
+      "payload_sha256": "14aa94ce711490671ea10f3c04388fd23e5d8366992bfba4f8e246f74bf487ac"
+    },
+    {
+      "review_id": "review_052",
+      "question_id": "qb_8494",
+      "system": "rag_full",
+      "payload_sha256": "11a6ef034e6bbb951d490f9b091745f3eb4d76be8a20b66b85b06e92adb05274"
+    },
+    {
+      "review_id": "review_053",
+      "question_id": "qb_4395",
+      "system": "rag_full",
+      "payload_sha256": "03f7ec32280530d2857867764bf3a2557e1bb97580e6e3bc839b30a5ad1b8325"
+    },
+    {
+      "review_id": "review_054",
+      "question_id": "qb_4395",
+      "system": "rag_hybrid",
+      "payload_sha256": "3f730afb9b9b774b4e93d7fefa6a98613087cf83f9d4c8f3d4ed6d85df807478"
+    },
+    {
+      "review_id": "review_055",
+      "question_id": "qb_5979",
+      "system": "rag_hybrid",
+      "payload_sha256": "30cc93e066dfd89dcded68018df1de2a692648df6c8dbe1fae0ffedb7f5c4029"
+    },
+    {
+      "review_id": "review_056",
+      "question_id": "qb_5979",
+      "system": "rag_full",
+      "payload_sha256": "aa17c6bce31b1cf04c57562e2eb140ca4ffb996b43e51c33ddd61e6d07d18c73"
+    },
+    {
+      "review_id": "review_057",
+      "question_id": "qb_4697",
+      "system": "rag_hybrid",
+      "payload_sha256": "84ae64fbcf9a65d17604551b1837cb542f6b95738c3dd76460b83d825cefd831"
+    },
+    {
+      "review_id": "review_058",
+      "question_id": "qb_4697",
+      "system": "rag_full",
+      "payload_sha256": "cd71cd868ad383712c0b2ed08678d585f3c13049dd55ea10a4f4e32ca6584e6d"
+    },
+    {
+      "review_id": "review_059",
+      "question_id": "qb_8182",
+      "system": "rag_hybrid",
+      "payload_sha256": "44045cc55fc63bb4c292f8de356d60a4e0b205844052eddf04d2e3c8de4a50a7"
+    },
+    {
+      "review_id": "review_060",
+      "question_id": "qb_8182",
+      "system": "rag_full",
+      "payload_sha256": "e8ca787ac877ecfee0d3243c82b0bb51ea66ba98346cf8ebfa71de98929f51b8"
+    },
+    {
+      "review_id": "review_061",
+      "question_id": "qb_5224",
+      "system": "rag_hybrid",
+      "payload_sha256": "5b9519b72af9db7a6f6ee0b15066929f68fac2df7151844f97c1720ad9ad5522"
+    },
+    {
+      "review_id": "review_062",
+      "question_id": "qb_5224",
+      "system": "rag_full",
+      "payload_sha256": "c197c55ec98bc67eb7b5dc2dc687eabaa26d8fe7fd5038bf6e0fa9ace32dc8b4"
+    },
+    {
+      "review_id": "review_063",
+      "question_id": "qb_9334",
+      "system": "rag_hybrid",
+      "payload_sha256": "4bb2c9cad7affde199ebf8bf68fcb0ab5b35354f1a5708cf7660ec374c9d3d47"
+    },
+    {
+      "review_id": "review_064",
+      "question_id": "qb_9334",
+      "system": "rag_full",
+      "payload_sha256": "72dcbd3e52670c83d04eb864db575785e8e5726fb1af36f477a6a93cbb3298e9"
+    },
+    {
+      "review_id": "review_065",
+      "question_id": "qb_7207",
+      "system": "rag_hybrid",
+      "payload_sha256": "2855f4c78eca6247d14098f1644b05ea38c927f3e0dd6210891430f4b471bfba"
+    },
+    {
+      "review_id": "review_066",
+      "question_id": "qb_7207",
+      "system": "rag_full",
+      "payload_sha256": "41a59ef4d79452896bb0839905abf5c657e6ceae3cd27612c489382c47ebba61"
+    },
+    {
+      "review_id": "review_067",
+      "question_id": "qb_3553",
+      "system": "rag_full",
+      "payload_sha256": "16deb407ad969b4058ce9e8d88640ef6a2ea6a7eeb633efc3d354298e7e7f65a"
+    },
+    {
+      "review_id": "review_068",
+      "question_id": "qb_3553",
+      "system": "rag_hybrid",
+      "payload_sha256": "672788b56f15bc3c4003b0236c9b724a439bddcecdf2c3fa005bfc681c07727e"
+    },
+    {
+      "review_id": "review_069",
+      "question_id": "qb_4664",
+      "system": "rag_full",
+      "payload_sha256": "905444327192106a17c7c06576765d92c93475638c4a648372ed806958035038"
+    },
+    {
+      "review_id": "review_070",
+      "question_id": "qb_4664",
+      "system": "rag_hybrid",
+      "payload_sha256": "4260275cb1074cb31331ca1177f73e710dfcc01fcf64cb18ea1739d140ef0ff1"
+    },
+    {
+      "review_id": "review_071",
+      "question_id": "qb_7812",
+      "system": "rag_hybrid",
+      "payload_sha256": "c4206098eda3799165ff5c7e2e79ef82ad2283186ebee3f1aa171e18336bbf08"
+    },
+    {
+      "review_id": "review_072",
+      "question_id": "qb_7812",
+      "system": "rag_full",
+      "payload_sha256": "709ef5a04a3a92f5af1fe9eb9033e2e242f9d5e24ad5a8af5af361aafe243700"
+    },
+    {
+      "review_id": "review_073",
+      "question_id": "qb_8298",
+      "system": "rag_hybrid",
+      "payload_sha256": "4c10e998fd6e017a9f443c8c43c2da5b0d35e93398e21fb4e7ee44bc0bde4284"
+    },
+    {
+      "review_id": "review_074",
+      "question_id": "qb_8298",
+      "system": "rag_full",
+      "payload_sha256": "aff3341e2c7d05f5b9cad39af4ba0a298f6c7e2a6678ff060b1a8b33c8e37e7d"
+    },
+    {
+      "review_id": "review_075",
+      "question_id": "qb_5070",
+      "system": "rag_hybrid",
+      "payload_sha256": "6366e94b1608e79dcdbfce059fe93a6a67007efd0cd6767877ad240447c1c052"
+    },
+    {
+      "review_id": "review_076",
+      "question_id": "qb_5070",
+      "system": "rag_full",
+      "payload_sha256": "6366e94b1608e79dcdbfce059fe93a6a67007efd0cd6767877ad240447c1c052"
+    },
+    {
+      "review_id": "review_077",
+      "question_id": "qb_3821",
+      "system": "rag_hybrid",
+      "payload_sha256": "61bbd69990954015a61cb83230f4c4c03dd367adad8cde92f7fa5103c19338cf"
+    },
+    {
+      "review_id": "review_078",
+      "question_id": "qb_3821",
+      "system": "rag_full",
+      "payload_sha256": "2634b04aaad926e9f42a747a1b95a1356b3bc6ebad55fb456531581bcfb58690"
+    },
+    {
+      "review_id": "review_079",
+      "question_id": "qb_5618",
+      "system": "rag_full",
+      "payload_sha256": "d09648ac02aedc3ebad94dffdeca2c4c96d8685de107137ae1f624b2164cd430"
+    },
+    {
+      "review_id": "review_080",
+      "question_id": "qb_5618",
+      "system": "rag_hybrid",
+      "payload_sha256": "e66e9eda69033a61944f544aa66f77b83403568a698b1183830ccb4d08660838"
+    },
+    {
+      "review_id": "review_081",
+      "question_id": "qb_4289",
+      "system": "rag_full",
+      "payload_sha256": "56426a1e7cce71499d5f3dc1ec4fd8885cc03874be6d510f7840fc8ea559c77d"
+    },
+    {
+      "review_id": "review_082",
+      "question_id": "qb_4289",
+      "system": "rag_hybrid",
+      "payload_sha256": "a5e72731e6bdab60b074592c4d33e98833857f79d4ffa0de67e235ec0a759f2a"
+    },
+    {
+      "review_id": "review_083",
+      "question_id": "qb_4446",
+      "system": "rag_full",
+      "payload_sha256": "e3f95567a3160704f28c75ada80b2138a14be6899309252546a3bf115f12357d"
+    },
+    {
+      "review_id": "review_084",
+      "question_id": "qb_4446",
+      "system": "rag_hybrid",
+      "payload_sha256": "e3f95567a3160704f28c75ada80b2138a14be6899309252546a3bf115f12357d"
+    },
+    {
+      "review_id": "review_085",
+      "question_id": "qb_7855",
+      "system": "rag_full",
+      "payload_sha256": "4a9623980e644e19a653de365612bacebbc0a907ca2877d501da2a34913de513"
+    },
+    {
+      "review_id": "review_086",
+      "question_id": "qb_7855",
+      "system": "rag_hybrid",
+      "payload_sha256": "1898e93b76afa2eda89e9bd3ded0896e99a463763e48415e8aebc2345df726bb"
+    },
+    {
+      "review_id": "review_087",
+      "question_id": "qb_7246",
+      "system": "rag_hybrid",
+      "payload_sha256": "7a2d5d8070181227bb581a94a89b8982a38a221de35102bfe10543e728410bf7"
+    },
+    {
+      "review_id": "review_088",
+      "question_id": "qb_7246",
+      "system": "rag_full",
+      "payload_sha256": "d22a8d178463e0aff52f05ab15575c6cf89155da9fb2db005a5b48dbdcf5707b"
+    },
+    {
+      "review_id": "review_089",
+      "question_id": "qb_7132",
+      "system": "rag_hybrid",
+      "payload_sha256": "e786428ce3a02082145356108042ad8b8bcf1ee89cf9c2a22eadf65c5ee9976a"
+    },
+    {
+      "review_id": "review_090",
+      "question_id": "qb_7132",
+      "system": "rag_full",
+      "payload_sha256": "c65baa92798c0d68dffa14566dfcde31883668acd73993d957e41f5f55c0defb"
+    },
+    {
+      "review_id": "review_091",
+      "question_id": "qb_8014",
+      "system": "rag_hybrid",
+      "payload_sha256": "5a61031248bfaac06139bcf8e18e2da13866e2a9576b7338b225ee5053fa057b"
+    },
+    {
+      "review_id": "review_092",
+      "question_id": "qb_8014",
+      "system": "rag_full",
+      "payload_sha256": "3f104b18c8fd1387cfc5f393326bd3488d83984de0839ba3c8a89327b1a4f791"
+    },
+    {
+      "review_id": "review_093",
+      "question_id": "qb_7025",
+      "system": "rag_full",
+      "payload_sha256": "944c49af20804eb1097f5aaedd93fc8d83f1b3d85bbc7908a2e8db9c22b566a5"
+    },
+    {
+      "review_id": "review_094",
+      "question_id": "qb_7025",
+      "system": "rag_hybrid",
+      "payload_sha256": "cb9aaa7093c8b0b971bd84fad6d68d3697dd136d7a189df48073bba89b29a23a"
+    },
+    {
+      "review_id": "review_095",
+      "question_id": "qb_8151",
+      "system": "rag_hybrid",
+      "payload_sha256": "52a47c813cb0f2d8d10248ff842bc085f2ba234bde8f57d34b429c0c088d44af"
+    },
+    {
+      "review_id": "review_096",
+      "question_id": "qb_8151",
+      "system": "rag_full",
+      "payload_sha256": "639dc791a188d65bd6d5ef467269b18a47cec082b558ef5d5b004e91954a71e1"
+    },
+    {
+      "review_id": "review_097",
+      "question_id": "qb_5182",
+      "system": "rag_full",
+      "payload_sha256": "a8ea165427857ef7ead51a385934b355a4f5fd930239db5580b6a3eb731197b4"
+    },
+    {
+      "review_id": "review_098",
+      "question_id": "qb_5182",
+      "system": "rag_hybrid",
+      "payload_sha256": "6a6d8d910ec2d62047774649e95a99b02442796ef10bc9720515b01c1dec82c5"
+    },
+    {
+      "review_id": "review_099",
+      "question_id": "qb_8971",
+      "system": "rag_full",
+      "payload_sha256": "4cf210d6091fe0e533d74a5bb8409f226fadb59290d0d7771313dcb6c4d7ecdd"
+    },
+    {
+      "review_id": "review_100",
+      "question_id": "qb_8971",
+      "system": "rag_hybrid",
+      "payload_sha256": "162fdcaeca2489363ffa8a674530c1600b80e18d93ed1b4a0925ac6a4f062b25"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "n": 300,
+  "unit": "question",
+  "comparison": {
+    "dense_top2_512": {
+      "official": {
+        "em": {
+          "base": 0.5766666666666667,
+          "candidate": 0.57,
+          "delta": -0.006666666666666667,
+          "ci95": [
+            -0.043333333333333335,
+            0.02666666666666667
+          ],
+          "wins": 15,
+          "losses": 17
+        },
+        "f1": {
+          "base": 0.6268174603174603,
+          "candidate": 0.6196296296296296,
+          "delta": -0.007187830687830689,
+          "ci95": [
+            -0.038610912698412686,
+            0.02268009259259259
+          ],
+          "wins": 21,
+          "losses": 22
+        }
+      },
+      "canonical": {
+        "em": {
+          "base": 0.5366666666666666,
+          "candidate": 0.53,
+          "delta": -0.006666666666666667,
+          "ci95": [
+            -0.043333333333333335,
+            0.03
+          ],
+          "wins": 15,
+          "losses": 17
+        },
+        "f1": {
+          "base": 0.6038766233766233,
+          "candidate": 0.5976851851851851,
+          "delta": -0.006191438191438191,
+          "ci95": [
+            -0.03748687469937469,
+            0.024482425444925397
+          ],
+          "wins": 23,
+          "losses": 21
+        }
+      }
+    },
+    "rerank_top2_512": {
+      "official": {
+        "em": {
+          "base": 0.6133333333333333,
+          "candidate": 0.6333333333333333,
+          "delta": 0.02,
+          "ci95": [
+            -0.016666666666666666,
+            0.056666666666666664
+          ],
+          "wins": 20,
+          "losses": 14
+        },
+        "f1": {
+          "base": 0.6568253968253968,
+          "candidate": 0.6806931216931217,
+          "delta": 0.023867724867724868,
+          "ci95": [
+            -0.008143650793650793,
+            0.056978240740740725
+          ],
+          "wins": 26,
+          "losses": 17
+        }
+      },
+      "canonical": {
+        "em": {
+          "base": 0.5766666666666667,
+          "candidate": 0.59,
+          "delta": 0.013333333333333334,
+          "ci95": [
+            -0.023333333333333334,
+            0.05
+          ],
+          "wins": 18,
+          "losses": 14
+        },
+        "f1": {
+          "base": 0.6378845598845598,
+          "candidate": 0.6581613756613757,
+          "delta": 0.02027681577681578,
+          "ci95": [
+            -0.012124152236652237,
+            0.0552223484848485
+          ],
+          "wins": 28,
+          "losses": 18
+        }
+      }
+    }
+  },
+  "base": {
+    "run": "results/research_v1_improvements_test_rag_v1",
+    "rag_model_sha256": "4909c3007546c81e3523429b6e64cedca816ba3f0281348124a5a2444d5e693e",
+    "predictions_sha256": "807e4a9a22ed025b092c72af55d2a245f2b95130f257d0dcc231eb79b8f49218"
+  },
+  "candidate": {
+    "run": "results/research_v1_improvements_test_rag_retrieved",
+    "rag_model_sha256": "a51ba0a9e200222564391e305466f5d2a6e4c7a1785851cb23f5f4c31d367e8e",
+    "predictions_sha256": "ba1ce243d2d0c83c3fccca45ee1d2ccdc8864ba1fd0ae0d792b2b1185bfbac26"
+  },
+  "scope": "Same dev questions and retrieval configs; only the RAG T5 checkpoint differs."
+}

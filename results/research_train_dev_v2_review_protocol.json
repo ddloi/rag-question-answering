@@ -1,0 +1,42 @@
+{
+  "reviewer_kind": "agent_self_review",
+  "engine": "Codex assistant; exact deployed model identifier not recorded",
+  "question_count": 50,
+  "annotation_count": 100,
+  "source_count": 198,
+  "batch_sizes": [
+    34,
+    34,
+    32
+  ],
+  "labels_per_item": 1,
+  "cross_annotation_agreement": "not_measured",
+  "human_annotation_status": "NOT RUN",
+  "blinding": "Grading agents received no system name, reference answer or review mapping; only question, prediction, actual visible evidence and rubric.",
+  "scope": "Automatic evidence-support judgment, not independent human evaluation and not exact reproducibility across model deployments.",
+  "rubric": {
+    "purpose": "Judge whether the predicted short answer to this specific question follows from the visible evidence, not whether it matches an unseen reference or outside knowledge.",
+    "faithfulness": {
+      "supported": "The context supports the prediction in the relation asked by the question.",
+      "unsupported": "No visible evidence supports that answer to this question, or the evidence contradicts it.",
+      "unclear": "Evidence is genuinely ambiguous or truncated such that support cannot be determined."
+    },
+    "citations": {
+      "supports_answer": "This individual source supports the prediction as an answer to the specific question.",
+      "does_not_support": "This source does not establish the required relation or contradicts it.",
+      "unclear": "Ambiguous/truncated source prevents deciding support."
+    },
+    "instructions": [
+      "Read every item; answer-string occurrence alone is insufficient.",
+      "Use only provided visible evidence. No web, hidden references, model/system mapping, or external facts.",
+      "Return one record per review_id, all source chunk IDs covered, short Vietnamese rationale.",
+      "Record reviewer_kind=agent_self_review; do not label this human or independent-human review."
+    ]
+  },
+  "sha256": {
+    "results/research_train_dev_v2_test/human_review_blinded.csv": "0e34f9fa431906e1396c9398bb7be4c54431c0fe0790b78f7fe65c9322d69b3a",
+    "results/research_train_dev_v2_test/review_key.json": "f8efbb0f63a85aa5f5dfda0087be49f0172a1901e30300dfcb940d32d34b5c00",
+    "results/research_train_dev_v2_review_agent.csv": "41828faacbe57e10e51dcc28c97a480f61defc31e9810358820577bdc3adc460",
+    "results/research_train_dev_v2_review_summary.json": "745a75972669df98212bc04a9bafb5f182f3b7053d44aced2ea0bf2430b79eaa"
+  }
+}

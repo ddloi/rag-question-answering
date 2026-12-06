@@ -1,0 +1,22 @@
+{
+  "grader_agreement_dense": {
+    "n": 50,
+    "faithfulness_agreement": 0.88,
+    "cohen_kappa": 0.7986577181208053,
+    "citation_agreement": 0.8775510204081632,
+    "citation_pairs": 98,
+    "previous_grader": "gpt-6.1-sol (2026-11-02)",
+    "new_grader": "claude_opus_5_5"
+  },
+  "paired_supported_proposed_minus_dense": {
+    "delta": 0.18,
+    "ci95": [
+      0.06,
+      0.3
+    ],
+    "wins": 10,
+    "losses": 1,
+    "resamples": 2000,
+    "seed": 42
+  }
+}

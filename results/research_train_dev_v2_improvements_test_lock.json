@@ -1,0 +1,32 @@
+{
+  "locked_at": "2026-11-13T16:22:37.925730+00:00",
+  "test_state_at_lock": "The same 300 questions were previously inspected under research_v1. This is a protocol-correction re-evaluation, not an unseen test claim.",
+  "selection": "Fixed top2/512 configurations retained from approved design; all arms reported.",
+  "dataset_manifest_sha256": "4095bbdb9eb609b03663a524d173bd1076f01a44eb3964eaf088896c3e93d032",
+  "test_qa_sha256": "e856ea0b2f98848955707cdeadc8e7dbc88b5da65af3c057b680bdea41007db4",
+  "test_n": 300,
+  "reranker_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+  "runs": [
+    {
+      "name": "rag",
+      "rag_model_sha256": "77aa1efe7111594cd29da6dab0e1879148622156723d0496d8c7142a5f4d7c73",
+      "configs": [
+        "dense_top2_512",
+        "rerank_top2_512"
+      ]
+    },
+    {
+      "name": "rag_retrieved",
+      "rag_model_sha256": "afc2c6bc0ffc06d2d97b77256eddf27824bc8df02bc04ab8be2425505cdab5bd",
+      "configs": [
+        "dense_top2_512",
+        "rerank_top2_512"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "experiments/research_ablation.py": "40b02300fc522761a3a1070386fbaea89dac75e4d857b89af136f0c25dd3b164",
+    "experiments/research_pipeline.py": "38b2fe940c8139ab00fc5c23fd187c6c53520447fec96117c46d0de396ac1ff4",
+    "experiments/metrics.py": "47781c94a385973794a4c257773626273609403b50884ab923abc65c0b7ab241"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "independent_human_status": "NOT RUN",
+  "metric_unit": "annotation and cited source; multiple reviewers are not additional independent QA samples",
+  "groups": {
+    "agent_self_review/rag_full": {
+      "completed": 50,
+      "faithfulness": {
+        "unsupported": 20,
+        "supported": 26,
+        "unclear": 4
+      },
+      "citations": {
+        "does_not_support": 51,
+        "supports_answer": 34,
+        "unclear": 13
+      },
+      "citation_precision_assessed": 0.4,
+      "citation_unclear": 13,
+      "faithfulness_supported_fraction_all": 0.52,
+      "faithfulness_supported_fraction_assessed": 0.5652173913043478,
+      "faithfulness_unclear": 4
+    },
+    "agent_self_review/proposed": {
+      "completed": 50,
+      "faithfulness": {
+        "supported": 35,
+        "unsupported": 12,
+        "unclear": 3
+      },
+      "citations": {
+        "supports_answer": 45,
+        "does_not_support": 39,
+        "unclear": 15
+      },
+      "citation_precision_assessed": 0.5357142857142857,
+      "citation_unclear": 15,
+      "faithfulness_supported_fraction_all": 0.7,
+      "faithfulness_supported_fraction_assessed": 0.7446808510638298,
+      "faithfulness_unclear": 3
+    }
+  },
+  "incomplete_review_ids": [],
+  "note": "Human-independent, human-author and agent-self-review counts are separate; no empty form is treated as a scored evaluation.",
+  "reviews_sha256": "879bd3a88b053107527f0d0bf5967c9ae65053d14396a8762cf14247eb6feee0",
+  "key_sha256": "77dcef30b663603d255b9d0d852b0fdeac770b5884a481983d9936e96849c27c",
+  "aggregator_sha256": "c50fa3d5b22d8a069b6f98dd5a69408fa39d0f8b8c3121ca63afa72d37b28d90"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "version": "research_train_dev_v2",
+  "source_manifest_sha256": "b2abb8c2f7c17064d4c6656aad00c8f1e01f419b404323664c13d445e7563ffa",
+  "counts": {
+    "documents_before": 3157,
+    "documents_after": 2761,
+    "documents_removed": 396,
+    "chunks_before": 90667,
+    "chunks_after": 81205,
+    "chunks_removed": 9462,
+    "train": 2000,
+    "dev": 200,
+    "test": 300,
+    "training_accepted": 1866,
+    "training_rejected": 134
+  },
+  "checks": {
+    "all_qa_and_train_positives_unchanged": true,
+    "only_train_dev_corpus_provenance": true,
+    "all_index_vectors_identical_to_frozen_source": true,
+    "test_questions_not_dropped": true
+  },
+  "source_document_coverage": {
+    "train": {
+      "questions": 2000,
+      "any_source_document_present": 2000,
+      "all_source_documents_present": 2000,
+      "no_source_document_present": 0
+    },
+    "dev": {
+      "questions": 200,
+      "any_source_document_present": 200,
+      "all_source_documents_present": 200,
+      "no_source_document_present": 0
+    },
+    "test": {
+      "questions": 300,
+      "any_source_document_present": 100,
+      "all_source_documents_present": 43,
+      "no_source_document_present": 200
+    }
+  },
+  "coverage_interpretation": "Source-document coverage only. Missing reference pages do not prove the answer absent from other corpus pages; lexical occurrence does not establish semantic support.",
+  "source_qa_sha256_unchanged": {
+    "train_qa.jsonl": true,
+    "dev_qa.jsonl": true,
+    "test_qa.jsonl": true,
+    "training_accepted.jsonl": true,
+    "training_rejected.jsonl": true
+  }
+}
